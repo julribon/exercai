@@ -1,24 +1,12 @@
+## Exemple 3
 
-# Prompt utilisateur (sous-prompt)
+Objectifs :
+- introduire, entraîner puis approfondir la notion de fonction,
+- permettre à l’élève d’écrire, d’appeler et de comprendre une fonction,
+- améliorer progressivement l’autonomie de l’élève.
 
-## Exemple 3 – Génération d’une série d’exercices avec variation
-
-Génère une série progressive de 3 exercices sur les fonctions en Python.
-
-Contraintes :
-- progression pédagogique : (1) introduction, (2) entraînement, (3) approfondissement,
-- différentiation : diminuer progressivement le niveau d’étayage,
-- contextualisation : garder un même contexte de la vie courante.
-
-Spécifications :
-- Exercice 1 : étayage fort, consignes très guidées, exemples d’appels détaillés.
-- Exercice 2 : étayage moyen, moins d’étapes intermédiaires.
-- Exercice 3 : étayage faible, plus d’autonomie pour l’élève.
-
-Chaque exercice doit :
-- respecter la structure en 4 parties,
-- rester cohérent avec un niveau débutant,
-- conserver une base commune (même type de fonction ou objectif similaire),
-- faire varier uniquement les dimensions demandées.
-
-Respecte strictement le format de sortie défini dans le prompt système.
+Paramètres :
+- type d’exercice : série d’exercices,
+- étayage : étayage fort,
+- contexte : contexte de la vie courante,
+- progression : croissante.
