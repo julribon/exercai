@@ -1,0 +1,92 @@
+---
+title: "Calculer l'aire d'un rectangle"
+format: html
+---
+
+## Consignes
+
+En géométrie, l'aire d'un rectangle se calcule en multipliant sa longueur par sa largeur :
+
+$$\text{aire} = \text{longueur} \times \text{largeur}$$
+
+Ton objectif est d'écrire une fonction Python qui calcule l'aire d'un rectangle à partir de sa longueur et de sa largeur, puis de l'utiliser pour afficher l'aire de plusieurs rectangles.
+
+**Étapes à suivre :**
+
+1. Définis une fonction nommée `aire_rectangle` qui prend deux paramètres : `longueur` et `largeur`.
+2. Dans le corps de la fonction, calcule l'aire en multipliant `longueur` par `largeur` et stocke le résultat dans une variable appelée `aire`.
+3. Retourne la valeur de `aire` à l'aide du mot-clé `return`.
+4. Appelle ta fonction avec différentes valeurs de longueur et de largeur.
+5. Affiche les résultats obtenus à l'aide de la fonction `print`.
+
+**Exemples de résultats attendus :**
+
+- Pour un rectangle de longueur 5 et de largeur 3, l'aire affichée doit être : `15`
+- Pour un rectangle de longueur 10 et de largeur 4, l'aire affichée doit être : `40`
+- Pour un rectangle de longueur 7.5 et de largeur 2, l'aire affichée doit être : `15.0`
+
+## Scaffold
+```python
+# Étape 1 : Définis la fonction aire_rectangle avec deux paramètres : longueur et largeur
+def aire_rectangle(longueur, largeur):
+    # Étape 2 : Calcule l'aire en multipliant longueur par largeur
+    aire = ...
+    # Étape 3 : Retourne la valeur de l'aire
+    return ...
+
+# Étape 4 : Appelle la fonction avec différentes valeurs et stocke le résultat
+aire1 = aire_rectangle(5, 3)
+aire2 = aire_rectangle(10, 4)
+aire3 = aire_rectangle(7.5, 2)
+
+# Étape 5 : Affiche les résultats
+print(aire1)
+print(aire2)
+print(aire3)
+```
+
+## Solution
+```python
+# Définition de la fonction qui calcule l'aire d'un rectangle
+def aire_rectangle(longueur, largeur):
+    # Calcul de l'aire : produit de la longueur par la largeur
+    aire = longueur * largeur
+    # La fonction retourne la valeur de l'aire calculée
+    return aire
+
+# Appels de la fonction avec différentes valeurs
+aire1 = aire_rectangle(5, 3)
+aire2 = aire_rectangle(10, 4)
+aire3 = aire_rectangle(7.5, 2)
+
+# Affichage des résultats
+print(aire1)   # Affiche 15
+print(aire2)   # Affiche 40
+print(aire3)   # Affiche 15.0
+```
+
+## Explication
+
+### Structure de la fonction
+
+La fonction `aire_rectangle` est composée de plusieurs éléments importants :
+
+- **Le mot-clé `def`** indique à Python que l'on définit une nouvelle fonction.
+- **Le nom de la fonction** est `aire_rectangle`. Il a été choisi pour décrire clairement ce que fait la fonction.
+- **La signature** `aire_rectangle(longueur, largeur)` précise le nom de la fonction et la liste de ses paramètres entre parenthèses.
+- **Les paramètres** `longueur` et `largeur` sont les deux valeurs que la fonction attend pour pouvoir effectuer son calcul. Ce sont des variables locales à la fonction.
+- **Le corps de la fonction** (le code indenté après les `:`) contient les instructions exécutées lors de l'appel. Ici, une seule opération : la multiplication `longueur * largeur`.
+- **La valeur retournée**, indiquée par le mot-clé `return`, correspond à l'aire calculée. C'est le résultat que la fonction renvoie à celui qui l'a appelée.
+
+### Appels de la fonction
+
+Une fois la fonction définie, on peut l'utiliser autant de fois que nécessaire en fournissant des valeurs différentes. Par exemple, `aire_rectangle(5, 3)` appelle la fonction avec `longueur = 5` et `largeur = 3`, ce qui retourne `15`. Cette valeur est ensuite stockée dans la variable `aire1`, puis affichée avec `print`.
+
+### Pourquoi utiliser une fonction ?
+
+Utiliser une fonction présente deux grands avantages :
+
+1. **La réutilisation** : une fois la fonction `aire_rectangle` écrite, on peut l'appeler autant de fois que l'on veut, avec n'importe quelles valeurs de longueur et de largeur, sans avoir à réécrire le calcul à chaque fois.
+2. **La modularité** : le code est mieux organisé. Le calcul de l'aire est isolé dans un "bloc" qui porte un nom clair. Le programme principal devient plus lisible : on lit `aire_rectangle(5, 3)` et on comprend immédiatement ce qui est calculé, sans avoir à relire les détails du calcul.
+
+Ces deux idées — réutilisation et modularité — sont au cœur de l'intérêt des fonctions en programmation.

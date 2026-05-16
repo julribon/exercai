@@ -1,0 +1,64 @@
+## Consignes
+### Calcul de la vitesse moyenne
+
+**Contexte :**
+En physique, la vitesse moyenne d'un objet est calculée en divisant la distance totale parcourue par le temps total mis pour parcourir cette distance. Tu vas créer une fonction pour calculer la vitesse moyenne d'un objet en mouvement.
+
+**Consignes :**
+1. Crée une fonction nommée `calculer_vitesse_moyenne` qui prend trois paramètres : `distance`, `temps_depart` et `temps_arrivee`.
+2. La fonction doit calculer la vitesse moyenne en utilisant la formule : `vitesse_moyenne = distance / (temps_arrivee - temps_depart)`.
+3. La fonction doit retourner la vitesse moyenne calculée.
+
+**Exemples d'appels de la fonction :**
+- `calculer_vitesse_moyenne(100, 10, 20)` doit retourner `10.0`.
+- `calculer_vitesse_moyenne(150, 5, 15)` doit retourner `12.5`.
+
+---
+
+## Code de base
+```python
+# Définis la fonction calculer_vitesse_moyenne ici
+
+# Exemple d'utilisation de la fonction
+distance = 100
+temps_depart = 10
+temps_arrivee = 20
+
+vitesse = calculer_vitesse_moyenne(distance, temps_depart, temps_arrivee)
+print("La vitesse moyenne est :", vitesse)
+```
+
+---
+
+## Solution
+```python
+def calculer_vitesse_moyenne(distance, temps_depart, temps_arrivee):
+    temps_total = temps_arrivee - temps_depart
+    vitesse_moyenne = distance / temps_total
+    return vitesse_moyenne
+
+# Exemple d'utilisation de la fonction
+distance = 100
+temps_depart = 10
+temps_arrivee = 20
+
+vitesse = calculer_vitesse_moyenne(distance, temps_depart, temps_arrivee)
+print("La vitesse moyenne est :", vitesse)
+```
+
+---
+
+## Explication
+### Rôle de la fonction
+La fonction `calculer_vitesse_moyenne` permet de calculer la vitesse moyenne d'un objet en mouvement en utilisant la distance parcourue et les temps de départ et d'arrivée. Elle encapsule la logique de calcul dans une seule unité réutilisable.
+
+### Rôle des paramètres
+- `distance` : La distance totale parcourue par l'objet.
+- `temps_depart` : Le temps de départ du mouvement.
+- `temps_arrivee` : Le temps d'arrivée du mouvement.
+
+### Valeur retournée
+La fonction retourne la vitesse moyenne calculée en divisant la distance par la différence entre le temps d'arrivée et le temps de départ.
+
+### Intérêt de la fonction
+La fonction permet de structurer le code en séparant la logique de calcul de la vitesse moyenne du reste du programme. Elle peut être réutilisée dans différents contextes où le calcul de la vitesse moyenne est nécessaire, ce qui rend le code plus modulaire et facile à maintenir.

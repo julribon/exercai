@@ -1,0 +1,240 @@
+### Exercice 1 : Introduction à la fonction (étayage fort)
+
+## Consignes
+
+### 1. Contexte
+Vous travaillez dans une petite librairie où vous devez gérer le stock de livres. Votre tâche est de créer une fonction qui calcule le nombre total de livres dans l'inventaire.
+
+### 2. Consigne générale
+Votre fonction doit prendre en entrée une liste de livres (chacun étant représenté par un dictionnaire contenant au moins les clés "titre" et "quantité") et retourner le nombre total de livres.
+
+### 3. Étapes du développement
+1. Créez une fonction nommée `compter_livres` qui prend en paramètres une liste de livres.
+2. Implémentez l'algorithme pour compter le nombre total de livres.
+3. Testez votre fonction avec des exemples d'appels fournis.
+
+### 4. Exemples d'appels
+- `compter_livres([{"titre": "Le Petit Prince", "quantité": 2}, {"titre": "1984", "quantité": 1}])` devrait retourner `3`.
+- `compter_livres([])` devrait retourner `0`.
+
+### 5. Output attendu
+Votre programme doit afficher le nombre total de livres pour chaque exemple d'appel fourni.
+
+### 6. Explication
+Expliquez le rôle de la fonction `compter_livres`, comment elle est utilisée dans le programme et pourquoi elle est utile.
+
+---
+
+## Code de base
+
+```python
+# Exemple de liste de livres
+livres = [
+    {"titre": "Le Petit Prince", "quantité": 2},
+    {"titre": "1984", "quantité": 1},
+    {"titre": "Harry Potter et la Pierre Philosophale", "quantité": 3}
+]
+
+# Code de base pour tester la fonction
+def compter_livres(livres):
+    return sum(volume["quantité"] for volume in livres)
+
+# Exemple d'appel
+total = compter_livres(livres)
+print(f"Le nombre total de livres est : {total}")
+```
+
+---
+
+## Solution
+
+```python
+def compter_livres(livres):
+    return sum(volume["quantité"] for volume in livres)
+
+# Exemple d'appel
+total = compter_livres(livres)
+print(f"Le nombre total de livres est : {total}")
+```
+
+---
+
+## Explication
+
+La fonction `compter_livres` prend en entrée une liste de dictionnaires, où chaque dictionnaire représente un livre avec ses caractéristiques (titre et quantité). Cette fonction utilise une compréhension de liste pour parcourir chaque dictionnaire et additionner la quantité de chaque livre. Elle retourne le nombre total de livres.
+
+Cette fonction est utile pour gérer le stock de livres dans une librairie. Elle permet de facilement calculer le nombre total de livres disponibles sans avoir à écrire du code répétitif.
+
+---
+
+### Exercice 2 : Entraînement à la fonction (étayage moyen)
+
+## Consignes
+
+### 1. Contexte
+Continuez à travailler dans la librairie, mais cette fois vous devez également calculer le nombre total de pages dans les livres.
+
+### 2. Consigne générale
+Créez une nouvelle fonction qui prend en paramètres la même liste de livres et retourne un dictionnaire contenant :
+- le nombre total de livres,
+- le nombre total de pages.
+
+### 3. Étapes du développement
+1. Créez une fonction nommée `compter_livres_pages` qui prend en paramètres la liste de livres.
+2. Utilisez la fonction `compter_livres` pour obtenir le nombre total de livres.
+3. Pour chaque livre, multipliez sa quantité par la moyenne des pages d'un livre (supposée constante pour cet exercice).
+4. Additionnez le nombre total de pages pour obtenir la valeur finale.
+5. Testez votre fonction avec des exemples d'appels fournis.
+
+### 4. Exemples d'appels
+- `compter_livres_pages([{"titre": "Le Petit Prince", "quantité": 2}, {"titre": "1984", "quantité": 1}])` devrait retourner `{"total_livres": 3, "total_pages": 12}` (moyenne de 6 pages par livre).
+- `compter_livres_pages([])` devrait retourner `{"total_livres": 0, "total_pages": 0}`.
+
+### 5. Output attendu
+Votre programme doit afficher le dictionnaire de résultats pour chaque exemple d'appel fourni.
+
+### 6. Explication
+Expliquez comment la fonction `compter_livres_pages` utilise la fonction `compter_livres` pour obtenir le nombre total de livres, puis comment elle calcule le nombre total de pages en utilisant une estimation raisonnable.
+
+---
+
+## Code de base
+
+```python
+# Exemple de liste de livres avec une estimation de la moyenne de pages par livre
+livres = [
+    {"titre": "Le Petit Prince", "quantité": 2, "pages": 200},
+    {"titre": "1984", "quantité": 1, "pages": 300},
+    {"titre": "Harry Potter et la Pierre Philosophale", "quantité": 3, "pages": 300}
+]
+
+# Code de base pour tester la fonction
+def compter_livres_pages(livres):
+    total_livres = compter_livres(livres)
+    total_pages = sum(volume["quantité"] * (volume.get("pages", 300) / 3) for volume in livres)
+    return {"total_livres": total_livres, "total_pages": total_pages}
+
+# Exemple d'appel
+resultat = compter_livres_pages(livres)
+print(f"Résultat : {resultat}")
+```
+
+---
+
+## Solution
+
+```python
+def compter_livres_pages(livres):
+    total_livres = compter_livres(livres)
+    total_pages = sum(volume["quantité"] * (volume.get("pages", 300) / 3) for volume in livres)
+    return {"total_livres": total_livres, "total_pages": total_pages}
+
+# Exemple d'appel
+resultat = compter_livres_pages(livres)
+print(f"Résultat : {resultat}")
+```
+
+---
+
+## Explication
+
+La fonction `compter_livres_pages` utilise la fonction `compter_livres` pour obtenir le nombre total de livres. Pour calculer le nombre total de pages, elle fait une estimation raisonnable : elle multiplie la quantité de chaque livre par la moyenne des pages d'un livre, qui est supposée constante (300 pages par livre dans cet exemple). Cette estimation est faite en utilisant la clé `pages` si elle est présente dans le dictionnaire du livre, sinon elle utilise une valeur par défaut de 300 pages. La somme de ces estimations donne le nombre total de pages.
+
+Cette fonction est utile pour calculer des statistiques sur le stock de livres dans une librairie, en utilisant une estimation raisonnable pour éviter des calculs complexes.
+
+---
+
+### Exercice 3 : Approfondissement à la fonction (étayage faible)
+
+## Consignes
+
+### 1. Contexte
+Continuez à travailler dans la librairie, mais cette fois vous devez également calculer le nombre total de pages par livre et le nombre total de livres par page.
+
+### 2. Consigne générale
+Créez une nouvelle fonction qui prend en paramètres la même liste de livres et retourne un dictionnaire contenant :
+- le nombre total de livres,
+- le nombre total de pages,
+- le nombre total de livres par page,
+- le nombre total de pages par livre.
+
+### 3. Étapes du développement
+1. Créez une fonction nommée `analyser_livres` qui prend en paramètres la liste de livres.
+2. Utilisez la fonction `compter_livres_pages` pour obtenir le nombre total de livres et le nombre total de pages.
+3. Calculez le nombre total de livres par page en divisant le nombre total de livres par le nombre total de pages.
+4. Calculez le nombre total de pages par livre en divisant le nombre total de pages par le nombre total de livres.
+5. Testez votre fonction avec des exemples d'appels fournis.
+
+### 4. Exemples d'appels
+- `analyser_livres([{"titre": "Le Petit Prince", "quantité": 2}, {"titre": "1984", "quantité": 1}])` devrait retourner `{"total_livres": 3, "total_pages": 12, "total_livres_par_page": 1, "total_pages_par_livre": 4}` (3 livres et 12 pages).
+- `analyser_livres([])` devrait retourner `{"total_livres": 0, "total_pages": 0, "total_livres_par_page": 0, "total_pages_par_livre": 0}`.
+
+### 5. Output attendu
+Votre programme doit afficher le dictionnaire de résultats pour chaque exemple d'appel fourni.
+
+### 6. Explication
+Expliquez comment la fonction `analyser_livres` utilise les fonctions précédentes pour obtenir des statistiques sur le stock de livres et comment ces statistiques sont utiles pour la gestion de la librairie.
+
+---
+
+## Code de base
+
+```python
+# Exemple de liste de livres avec des statistiques
+livres = [
+    {"titre": "Le Petit Prince", "quantité": 2, "pages": 200},
+    {"titre": "1984", "quantité": 1, "pages": 300},
+    {"titre": "Harry Potter et la Pierre Philosophale", "quantité": 3, "pages": 300}
+]
+
+# Code de base pour tester la fonction
+def analyser_livres(livres):
+    total_livres, total_pages = compter_livres_pages(livres)
+    total_livres_par_page = total_livres / total_pages if total_pages != 0 else 0
+    total_pages_par_livre = total_pages / total_livres if total_livres != 0 else 0
+    return {
+        "total_livres": total_livres,
+        "total_pages": total_pages,
+        "total_livres_par_page": total_livres_par_page,
+        "total_pages_par_livre": total_pages_par_livre
+    }
+
+# Exemple d'appel
+resultat = analyser_livres(livres)
+print(f"Résultat : {resultat}")
+```
+
+---
+
+## Solution
+
+```python
+def analyser_livres(livres):
+    total_livres, total_pages = compter_livres_pages(livres)
+    total_livres_par_page = total_livres / total_pages if total_pages != 0 else 0
+    total_pages_par_livre = total_pages / total_livres if total_livres != 0 else 0
+    return {
+        "total_livres": total_livres,
+        "total_pages": total_pages,
+        "total_livres_par_page": total_livres_par_page,
+        "total_pages_par_livre": total_pages_par_livre
+    }
+
+# Exemple d'appel
+resultat = analyser_livres(livres)
+print(f"Résultat : {resultat}")
+```
+
+---
+
+## Explication
+
+La fonction `analyser_livres` utilise la fonction `compter_livres_pages` pour obtenir le nombre total de livres et le nombre total de pages. Elle calcule ensuite le nombre total de livres par page et le nombre total de pages par livre en utilisant des divisions simples. Ces statistiques sont utiles pour la gestion de la librairie, par exemple pour savoir combien de livres correspondent à une page ou combien de pages correspondent à un livre.
+
+Cette fonction est un exemple d'approfondissement, car elle utilise des concepts de base pour calculer des statistiques plus avancées sur le stock de livres.
+
+---
+
+## Conclusion
+
+Cette série d’exercices vise à introduire progressivement les élèves à l’utilisation des fonctions en Python, en commençant par une fonction simple, puis en ajoutant des calculs et des statistiques plus complexes. Chaque exercice est structuré pour guider l’élève tout en lui laissant suffisamment d’autonomie pour développer sa compréhension de la notion de fonction.

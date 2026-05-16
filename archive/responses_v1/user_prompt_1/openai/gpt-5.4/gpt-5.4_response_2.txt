@@ -1,0 +1,76 @@
+## Consignes
+
+### Calculer l’aire d’un rectangle avec une fonction
+
+Dans un cours de géométrie, on souhaite automatiser le calcul de l’aire de plusieurs rectangles.  
+Plutôt que de réécrire le même calcul à chaque fois, on va créer une fonction en Python. Cela permettra de réutiliser facilement ce calcul dans un programme.
+
+Consigne générale :  
+Écris une fonction nommée **aire_rectangle** qui calcule l’aire d’un rectangle à partir de ses dimensions.
+
+Étapes de développement :
+
+1. Crée une fonction appelée **aire_rectangle**.
+2. Cette fonction doit recevoir deux informations :
+   - la longueur du rectangle,
+   - la largeur du rectangle.
+3. Dans la fonction, calcule l’aire du rectangle en multipliant la longueur par la largeur.
+4. La fonction doit **retourner** le résultat du calcul.
+5. Dans le programme, appelle la fonction avec plusieurs exemples.
+6. Affiche les résultats obtenus pour vérifier que la fonction fonctionne correctement.
+
+Résultat attendu :  
+Le programme doit afficher l’aire de plusieurs rectangles.
+
+Exemples d’appels de la fonction :
+- `aire_rectangle(5, 3)` retourne `15`
+- `aire_rectangle(8, 2)` retourne `16`
+- `aire_rectangle(4.5, 2)` retourne `9.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Écris ici la fonction aire_rectangle
+
+
+# Appels de la fonction à compléter
+print(aire_rectangle(5, 3))
+print(aire_rectangle(8, 2))
+print(aire_rectangle(4.5, 2))
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+def aire_rectangle(longueur, largeur):
+    aire = longueur * largeur
+    return aire
+
+
+print(aire_rectangle(5, 3))
+print(aire_rectangle(8, 2))
+print(aire_rectangle(4.5, 2))
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+La fonction **aire_rectangle** sert à regrouper dans un seul bloc de code le calcul de l’aire d’un rectangle.
+
+Les **paramètres** représentent les dimensions du rectangle :
+- `longueur` : la longueur,
+- `largeur` : la largeur.
+
+À chaque appel de la fonction, on donne deux valeurs. La fonction effectue alors le calcul `longueur * largeur`.
+
+La **valeur retournée** est l’aire du rectangle. Cette valeur peut ensuite être affichée avec `print()` ou réutilisée ailleurs dans le programme.
+
+L’intérêt d’utiliser une fonction est de rendre le programme plus **modulaire** et plus **réutilisable** :
+- on écrit le calcul une seule fois ;
+- on peut l’utiliser pour plusieurs rectangles ;
+- le code est plus clair et plus facile à comprendre.

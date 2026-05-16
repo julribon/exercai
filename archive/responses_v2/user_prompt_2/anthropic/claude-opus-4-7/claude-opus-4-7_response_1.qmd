@@ -1,0 +1,40 @@
+---
+title: "Conversion de température"
+format: html
+---
+
+## Consignes
+
+Un scientifique relève des températures en degrés Celsius et souhaite les convertir en degrés Fahrenheit. La formule de conversion est : F = C × 1,8 + 32.
+
+Écrivez une fonction qui effectue cette conversion, puis testez-la.
+
+**Exemples de résultats attendus :**
+
+```
+0 °C correspond à 32.0 °F
+100 °C correspond à 212.0 °F
+25 °C correspond à 77.0 °F
+```
+
+## Scaffold
+```python
+
+```
+
+## Solution
+```python
+def celsius_vers_fahrenheit(celsius):
+    fahrenheit = celsius * 1.8 + 32
+    return fahrenheit
+
+print(celsius_vers_fahrenheit(0))
+print(celsius_vers_fahrenheit(100))
+print(celsius_vers_fahrenheit(25))
+```
+
+## Explication
+
+La fonction `celsius_vers_fahrenheit` prend un paramètre `celsius` (la température à convertir). Dans son corps, elle calcule la température équivalente en degrés Fahrenheit en appliquant la formule `celsius * 1.8 + 32`, puis retourne le résultat grâce à l'instruction `return`.
+
+Les appels `celsius_vers_fahrenheit(0)`, `celsius_vers_fahrenheit(100)` et `celsius_vers_fahrenheit(25)` permettent d'utiliser la fonction avec différentes valeurs d'entrée. Chaque appel renvoie la valeur correspondante, qui est ensuite affichée avec `print`.

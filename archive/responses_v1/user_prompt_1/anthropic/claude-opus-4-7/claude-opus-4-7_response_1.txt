@@ -1,0 +1,130 @@
+## Consignes
+
+### Calculer l'aire d'un rectangle
+
+**Contexte**
+
+Tu travailles comme apprenti dans une entreprise de menuiserie. Ton patron doit régulièrement calculer l'aire de plaques de bois rectangulaires pour estimer la quantité de vernis nécessaire. Il te demande de créer un petit programme qui calcule automatiquement l'aire d'un rectangle à partir de sa longueur et de sa largeur.
+
+**Consigne générale**
+
+Tu dois créer une fonction Python qui calcule l'aire d'un rectangle, puis l'utiliser pour calculer l'aire de plusieurs plaques de bois différentes.
+
+**Rappel mathématique**
+
+L'aire d'un rectangle se calcule avec la formule : `aire = longueur × largeur`
+
+**Étapes du développement**
+
+1. Crée une fonction nommée `aire_rectangle` qui prend deux paramètres :
+   - `longueur` : la longueur du rectangle (un nombre)
+   - `largeur` : la largeur du rectangle (un nombre)
+2. À l'intérieur de la fonction, calcule l'aire en multipliant la longueur par la largeur.
+3. Retourne le résultat du calcul avec l'instruction `return`.
+4. En dehors de la fonction, utilise la fonction `aire_rectangle` pour calculer l'aire de trois plaques différentes.
+5. Affiche chaque résultat avec `print`.
+
+**Nom de la fonction à créer**
+
+`aire_rectangle`
+
+**Ce que la fonction doit faire**
+
+La fonction `aire_rectangle` reçoit une longueur et une largeur, calcule l'aire du rectangle correspondant, et retourne cette aire.
+
+**Résultat attendu**
+
+Le programme doit afficher :
+
+```
+L'aire de la plaque 1 est : 15
+L'aire de la plaque 2 est : 24.5
+L'aire de la plaque 3 est : 100
+```
+
+**Exemples d'appels de la fonction**
+
+- `aire_rectangle(5, 3)` retourne `15`
+- `aire_rectangle(7, 3.5)` retourne `24.5`
+- `aire_rectangle(10, 10)` retourne `100`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Définition de la fonction
+def aire_rectangle(longueur, largeur):
+    # 1. Calcule l'aire du rectangle (longueur × largeur)
+    aire = ...
+    # 2. Retourne le résultat
+    return ...
+
+
+# Utilisation de la fonction pour calculer l'aire de trois plaques
+
+# Plaque 1 : longueur = 5, largeur = 3
+resultat1 = aire_rectangle(..., ...)
+print("L'aire de la plaque 1 est :", resultat1)
+
+# Plaque 2 : longueur = 7, largeur = 3.5
+resultat2 = ...
+print("L'aire de la plaque 2 est :", resultat2)
+
+# Plaque 3 : longueur = 10, largeur = 10
+# À compléter...
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# Définition de la fonction
+def aire_rectangle(longueur, largeur):
+    aire = longueur * largeur
+    return aire
+
+
+# Utilisation de la fonction pour calculer l'aire de trois plaques
+
+# Plaque 1
+resultat1 = aire_rectangle(5, 3)
+print("L'aire de la plaque 1 est :", resultat1)
+
+# Plaque 2
+resultat2 = aire_rectangle(7, 3.5)
+print("L'aire de la plaque 2 est :", resultat2)
+
+# Plaque 3
+resultat3 = aire_rectangle(10, 10)
+print("L'aire de la plaque 3 est :", resultat3)
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+**Rôle de la fonction**
+
+La fonction `aire_rectangle` a pour rôle de calculer l'aire d'un rectangle. Elle encapsule (c'est-à-dire « met dans une boîte ») le calcul mathématique `longueur × largeur`, afin qu'on puisse le réutiliser facilement chaque fois qu'on en a besoin, sans avoir à réécrire la formule.
+
+**Rôle des paramètres**
+
+La fonction possède deux paramètres :
+- `longueur` : représente la longueur du rectangle à traiter.
+- `largeur` : représente la largeur du rectangle à traiter.
+
+Ces paramètres sont comme des « cases d'entrée » : à chaque appel de la fonction, on y dépose des valeurs concrètes (par exemple `5` et `3`). La fonction utilise ensuite ces valeurs pour effectuer son calcul.
+
+**Valeur retournée**
+
+L'instruction `return aire` renvoie le résultat du calcul vers le code qui a appelé la fonction. Cette valeur peut alors être stockée dans une variable (comme `resultat1`) ou affichée directement.
+
+**Intérêt : modularité et réutilisation**
+
+Cette fonction illustre deux avantages importants des fonctions en programmation :
+
+1. **Réutilisation** : on écrit la formule une seule fois, mais on peut l'utiliser autant de fois qu'on veut avec des valeurs différentes (ici, trois plaques de bois). Sans fonction, il faudrait réécrire `longueur * largeur` à chaque calcul.
+
+2. **Modularité** : le programme est découpé en petits morceaux (« modules ») qui ont chacun un rôle bien précis. Ici, le rôle de `aire_rectangle` est clair : calculer une aire. Cela rend le programme plus lisible et plus facile à modifier. Par exemple, si un jour on voulait calculer l'aire en centimètres carrés au lieu de mètres carrés, il suffirait de modifier la fonction à un seul endroit.

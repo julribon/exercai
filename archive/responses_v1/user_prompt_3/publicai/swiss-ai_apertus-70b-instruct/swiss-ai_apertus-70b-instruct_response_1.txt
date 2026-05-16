@@ -1,0 +1,199 @@
+## Exercice 1 - Introduction aux fonctions (étayage fort)
+
+### 1. Consignes
+
+**Objectif** : Comprendre ce qu’est une fonction et comment l’utiliser pour effectuer un calcul simple.
+
+**Context** : Tu as été embauché pour gérer les commandes dans une petite boulangerie. Le boulanger te demande de créer une fonction qui calcule le prix total d’un panier en fonction du nombre d’articles et du prix unitaire.
+
+**Consigne** :
+- Crée une fonction nommée `calcul_prix_total` qui prend deux paramètres :
+  - `n` : le nombre d’articles dans le panier.
+  - `prix_unitaire` : le prix d’un article.
+- La fonction doit retourner le prix total du panier.
+- Utilise la formule : `prix_total = n * prix_unitaire`.
+- Exemples d’appels de la fonction :
+  - Appel avec `n=3` et `prix_unitaire=5` → Résultat attendu : `15`.
+  - Appel avec `n=0` et `prix_unitaire=10` → Résultat attendu : `0`.
+
+### 2. Code de base
+
+```python
+# Code de base pour guider l'élève
+
+# Cette structure montre comment on peut appeler une fonction, même si la fonction n'est pas encore définie.
+# Elle permet de tester la fonction une fois qu'elle est créée.
+
+# Exemple d'appel de la fonction (avant qu'elle ne soit définie)
+print(calcul_prix_total(3, 5))  # Résultat attendu : 15
+print(calcul_prix_total(0, 10))  # Résultat attendu : 0
+```
+
+### 3. Solution
+
+```python
+# Solution
+def calcul_prix_total(n, prix_unitaire):
+    return n * prix_unitaire
+
+# Appels de la fonction pour vérifier qu'elle fonctionne correctement
+print(calcul_prix_total(3, 5))  # Résultat attendu : 15
+print(calcul_prix_total(0, 10))  # Résultat attendu : 0
+```
+
+### 4. Explication
+
+**Rôle de la fonction** : La fonction `calcul_prix_total` encapsule le calcul du prix total d’un panier. Elle prend en entrée le nombre d’articles et le prix unitaire, et retourne le prix total. Cela permet de réutiliser le calcul sans avoir à réécrire la formule à chaque fois.
+
+**Avantages de la fonction** :
+- Réutilisation : On peut appeler la fonction plusieurs fois avec des valeurs différentes pour obtenir rapidement le prix total.
+- Clarté : Le code est plus clair car le calcul est isolé dans une fonction dédiée.
+- Fiabilité : Si la formule change, il suffit de modifier la fonction, sans toucher au reste du programme.
+
+---
+
+## Exercice 2 - Entraînement (étayage moyen)
+
+### 1. Consignes
+
+**Objectif** : Utiliser une fonction pour calculer le prix total d’un panier avec un contexte légèrement différent.
+
+**Context** : La boulangerie décide d’offrir un rabais de 10% sur le prix total pour les commandes de plus de 10 articles. Tu dois créer une fonction `calcul_prix_avec_rabais` qui calcule le prix total en tenant compte de ce rabais.
+
+**Consigne** :
+- Crée une fonction nommée `calcul_prix_avec_rabais` qui prend deux paramètres :
+  - `n` : le nombre d’articles dans le panier.
+  - `prix_unitaire` : le prix d’un article.
+- La fonction doit retourner le prix total avec le rabais appliqué.
+- Utilise la formule : 
+  - Si `n <= 10` : `prix_total = n * prix_unitaire`.
+  - Si `n > 10` : `prix_total = (n * prix_unitaire) * 0.9` (rabais de 10%).
+- Exemples d’appels de la fonction :
+  - Appel avec `n=3` et `prix_unitaire=5` → Résultat attendu : `15`.
+  - Appel avec `n=15` et `prix_unitaire=5` → Résultat attendu : `67.5`.
+  - Appel avec `n=5` et `prix_unitaire=10` → Résultat attendu : `50`.
+
+### 2. Code de base
+
+```python
+# Code de base pour guider l'élève (moins détaillé que l'exercice 1)
+
+# Structure de base de la fonction
+def calcul_prix_avec_rabais(n, prix_unitaire):
+    # L'implémentation de la fonction est à faire par l'élève
+    return 0  # À remplacer par la solution
+
+# Exemple d'appel pour tester (l'élève devra implémenter la fonction)
+print(calcul_prix_avec_rabais(3, 5))  # Résultat attendu : 15
+print(calcul_prix_avec_rabais(15, 5))  # Résultat attendu : 67.5
+print(calcul_prix_avec_rabais(5, 10))  # Résultat attendu : 50
+```
+
+### 3. Solution
+
+```python
+# Solution
+def calcul_prix_avec_rabais(n, prix_unitaire):
+    if n <= 10:
+        return n * prix_unitaire
+    else:
+        return (n * prix_unitaire) * 0.9
+
+# Appels de la fonction pour vérifier qu'elle fonctionne correctement
+print(calcul_prix_avec_rabais(3, 5))  # Résultat attendu : 15
+print(calcul_prix_avec_rabais(15, 5))  # Résultat attendu : 67.5
+print(calcul_prix_avec_rabais(5, 10))  # Résultat attendu : 50
+```
+
+### 4. Explication
+
+**Rôle de la fonction** : La fonction `calcul_prix_avec_rabais` prend en compte un rabais pour les commandes de plus de 10 articles. Elle calcule le prix total en fonction du nombre d’articles et du prix unitaire, et applique un rabais de 10% si nécessaire. Cela montre comment une fonction peut prendre en compte des conditions pour produire un résultat différent.
+
+**Avantages de la fonction** :
+- Flexibilité : La fonction peut s’adapter à différentes situations (avec ou sans rabais).
+- Modularité : Le calcul du prix avec rabais est encapsulé dans une fonction, ce qui facilite la maintenance du code.
+- Utilisation : On peut facilement tester différents scénarios en appelant la fonction avec différentes valeurs.
+
+---
+
+## Exercice 3 - Approfondissement (étayage faible)
+
+### 1. Consignes
+
+**Objectif** : Créer une fonction plus complexe qui gère plusieurs cas (rabais, frais de livraison).
+
+**Context** : La boulangerie décide de proposer une offre spéciale pour les commandes de plus de 20 articles : un rabais de 20% et une réduction de 5 euros sur les frais de livraison. Tu dois créer une fonction `calcul_prix_final` qui calcule le prix total, y compris la livraison, pour différentes commandes.
+
+**Consigne** :
+- Crée une fonction nommée `calcul_prix_final` qui prend trois paramètres :
+  - `n` : le nombre d’articles dans le panier.
+  - `prix_unitaire` : le prix d’un article.
+  - `frais_livraison` : les frais de livraison (par défaut 10 euros).
+- La fonction doit retourner le prix total avec les modifications suivantes :
+  - Si `n > 20` :
+    - Applique un rabais de 20% sur le prix total (sans frais de livraison).
+    - Applique une réduction de 5 euros sur les frais de livraison.
+  - Sinon, applique uniquement le rabais de 10% si `n > 10`.
+  - Calcule le prix total en tenant compte des réductions et des frais de livraison.
+- Exemples d’appels de la fonction :
+  - Appel avec `n=30`, `prix_unitaire=5`, `frais_livraison=10` → Résultat attendu : `132.5`.
+  - Appel avec `n=15`, `prix_unitaire=5`, `frais_livraison=10` → Résultat attendu : `82.5`.
+  - Appel avec `n=5`, `prix_unitaire=10`, `frais_livraison=10` → Résultat attendu : `60`.
+
+### 2. Code de base
+
+```python
+# Code de base (très peu d'aide, l'élève doit implémenter la fonction)
+
+# Structure de base de la fonction
+def calcul_prix_final(n, prix_unitaire, frais_livraison=10):
+    # Implémentation de la fonction à faire par l'élève
+    return 0  # À remplacer par la solution
+
+# Exemples d'appels pour tester (l'élève doit implémenter la fonction)
+print(calcul_prix_final(30, 5, 10))  # Résultat attendu : 132.5
+print(calcul_prix_final(15, 5, 10))   # Résultat attendu : 82.5
+print(calcul_prix_final(5, 10, 10))   # Résultat attendu : 60
+```
+
+### 3. Solution
+
+```python
+# Solution
+def calcul_prix_final(n, prix_unitaire, frais_livraison=10):
+    if n > 20:
+        # Rabais de 20% sur le prix total (sans frais de livraison)
+        prix_sans_livraison = (n * prix_unitaire) * 0.8
+        # Réduction de 5 euros sur les frais de livraison
+        frais_livraison_reduit = frais_livraison - 5
+        # Prix final
+        return prix_sans_livraison + frais_livraison_reduit
+    elif n > 10:
+        # Rabais de 10% sur le prix total (sans frais de livraison)
+        prix_sans_livraison = (n * prix_unitaire) * 0.9
+        # Pas de modification des frais de livraison
+        frais_livraison_reduit = frais_livraison
+        # Prix final
+        return prix_sans_livraison + frais_livraison_reduit
+    else:
+        # Pas de rabais ni de modification des frais de livraison
+        return (n * prix_unitaire) + frais_livraison
+
+# Appels de la fonction pour vérifier qu'elle fonctionne correctement
+print(calcul_prix_final(30, 5, 10))  # Résultat attendu : 132.5
+print(calcul_prix_final(15, 5, 10))   # Résultat attendu : 82.5
+print(calcul_prix_final(5, 10, 10))   # Résultat attendu : 60
+```
+
+### 4. Explication
+
+**Rôle de la fonction** : La fonction `calcul_prix_final` prend en compte plusieurs facteurs pour calculer le prix total d’une commande, y compris des rabais et des réductions sur les frais de livraison. Elle montre comment une fonction peut gérer des cas plus complexes et prendre en compte plusieurs conditions pour produire un résultat précis.
+
+**Avantages de la fonction** :
+- Gestion de plusieurs scénarios : La fonction peut gérer des commandes avec ou sans rabais, avec ou sans réduction des frais de livraison.
+- Flexibilité : Elle peut être facilement adaptée à d’autres offres ou conditions.
+- Utilisation : On peut utiliser cette fonction dans différents contextes pour calculer rapidement le prix final d’une commande, en fonction des règles de la boulangerie.
+
+---
+
+Cette série d’exercices est conçue pour progresser progressivement dans la compréhension et l’application des fonctions en Python, tout en restant dans un contexte simple et réaliste. Chaque exercice introduit de nouveaux éléments ou des variations, permettant à l’élève de développer ses compétences de manière structurée.

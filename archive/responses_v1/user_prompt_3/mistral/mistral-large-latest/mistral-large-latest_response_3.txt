@@ -1,0 +1,236 @@
+Voici une série progressive de 3 exercices sur les fonctions en Python, centrée sur un contexte de la vie courante (gestion d'une épicerie) avec une diminution progressive de l'étayage.
+
+---
+
+## Exercice 1 : Calcul du prix total d'un produit (Introduction)
+*Contexte : Étayage fort - Consignes très guidées*
+
+---
+
+### 1. Consignes
+**Contexte**
+Dans une épicerie, le prix d'un produit est affiché au kilogramme. Pour calculer le prix total à payer, il faut multiplier le prix au kilogramme par la quantité achetée (en kg).
+
+**Objectif**
+Créer une fonction qui calcule le prix total d'un produit en fonction de son prix au kilogramme et de la quantité achetée.
+
+**Étapes**
+1. Définir une fonction nommée `calculer_prix_total`.
+2. Cette fonction prend **deux paramètres** :
+   - `prix_kg` (float) : le prix au kilogramme du produit.
+   - `quantite` (float) : la quantité achetée en kilogrammes.
+3. La fonction doit **retourner** le prix total (prix_kg × quantite).
+4. Tester la fonction avec les exemples ci-dessous.
+
+**Exemples d'appels**
+```python
+# Exemple 1 : 2 kg de pommes à 3.5 €/kg → 7.0 €
+print(calculer_prix_total(3.5, 2))
+
+# Exemple 2 : 0.5 kg de fraises à 8.0 €/kg → 4.0 €
+print(calculer_prix_total(8.0, 0.5))
+```
+
+---
+
+### 2. Code de base
+```python
+# Complète la fonction ci-dessous
+def calculer_prix_total(prix_kg, quantite):
+    # Calcule le prix total ici
+    return ...
+
+# Tests (ne pas modifier)
+print(calculer_prix_total(3.5, 2))  # Doit afficher 7.0
+print(calculer_prix_total(8.0, 0.5))  # Doit afficher 4.0
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_prix_total(prix_kg, quantite):
+    return prix_kg * quantite
+
+# Tests
+print(calculer_prix_total(3.5, 2))  # Affiche 7.0
+print(calculer_prix_total(8.0, 0.5))  # Affiche 4.0
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : Calculer le prix total d'un produit en multipliant son prix au kilogramme par la quantité achetée.
+- **Paramètres** :
+  - `prix_kg` : Prix unitaire du produit (ex: 3.5 €/kg).
+  - `quantite` : Quantité achetée en kilogrammes (ex: 2 kg).
+- **Valeur retournée** : Le prix total (ex: 7.0 €).
+- **Intérêt** : Cette fonction évite de répéter le calcul manuellement et peut être réutilisée pour différents produits.
+
+---
+
+---
+
+## Exercice 2 : Calcul du prix avec réduction (Entraînement)
+*Contexte : Étayage moyen - Moins d'étapes intermédiaires*
+
+---
+
+### 1. Consignes
+**Contexte**
+L'épicerie propose une réduction de 10% sur certains produits. Pour calculer le prix final après réduction, il faut :
+1. Calculer le prix total (comme dans l'exercice 1).
+2. Appliquer la réduction de 10% (multiplier par 0.9).
+
+**Objectif**
+Créer une fonction `calculer_prix_reduit` qui prend en entrée le prix au kilogramme, la quantité achetée et un booléen indiquant si la réduction s'applique.
+
+**Étapes**
+1. Définir la fonction `calculer_prix_reduit` avec **trois paramètres** :
+   - `prix_kg` (float) : prix au kilogramme.
+   - `quantite` (float) : quantité en kilogrammes.
+   - `reduction` (bool) : `True` si la réduction s'applique, `False` sinon.
+2. Si `reduction` est `True`, appliquer une réduction de 10% au prix total.
+3. Retourner le prix final.
+
+**Exemples d'appels**
+```python
+# Exemple 1 : 2 kg à 3.5 €/kg sans réduction → 7.0 €
+print(calculer_prix_reduit(3.5, 2, False))
+
+# Exemple 2 : 0.5 kg à 8.0 €/kg avec réduction → 3.6 €
+print(calculer_prix_reduit(8.0, 0.5, True))
+```
+
+---
+
+### 2. Code de base
+```python
+def calculer_prix_reduit(prix_kg, quantite, reduction):
+    prix_total = prix_kg * quantite
+    if reduction:
+        # Appliquer la réduction ici
+        ...
+    return ...
+
+# Tests (ne pas modifier)
+print(calculer_prix_reduit(3.5, 2, False))  # Doit afficher 7.0
+print(calculer_prix_reduit(8.0, 0.5, True))  # Doit afficher 3.6
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_prix_reduit(prix_kg, quantite, reduction):
+    prix_total = prix_kg * quantite
+    if reduction:
+        prix_total = prix_total * 0.9
+    return prix_total
+
+# Tests
+print(calculer_prix_reduit(3.5, 2, False))  # Affiche 7.0
+print(calculer_prix_reduit(8.0, 0.5, True))  # Affiche 3.6
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : Calculer le prix final d'un produit, avec ou sans réduction de 10%.
+- **Paramètres** :
+  - `prix_kg` et `quantite` : comme dans l'exercice 1.
+  - `reduction` : Booléen indiquant si la réduction s'applique.
+- **Valeur retournée** : Le prix final après réduction (si applicable).
+- **Intérêt** : La fonction gère automatiquement la réduction, ce qui simplifie le code et évite les erreurs.
+
+---
+
+---
+
+## Exercice 3 : Calcul du ticket de caisse (Approfondissement)
+*Contexte : Étayage faible - Autonomie de l'élève*
+
+---
+
+### 1. Consignes
+**Contexte**
+Pour imprimer un ticket de caisse, il faut calculer le prix total de plusieurs produits, avec ou sans réduction, puis afficher le montant total à payer.
+
+**Objectif**
+Créer une fonction `calculer_ticket_caisse` qui prend en entrée une liste de produits et retourne le montant total. Chaque produit est représenté par un dictionnaire (simplifié) avec les clés suivantes :
+- `"prix_kg"` (float) : prix au kilogramme.
+- `"quantite"` (float) : quantité en kilogrammes.
+- `"reduction"` (bool) : `True` si la réduction s'applique.
+
+**Étapes**
+1. Définir la fonction `calculer_ticket_caisse` avec **un paramètre** :
+   - `produits` (list) : liste de dictionnaires représentant les produits.
+2. Pour chaque produit, calculer son prix final (avec ou sans réduction).
+3. Additionner les prix de tous les produits pour obtenir le montant total.
+4. Retourner le montant total.
+
+**Exemple d'appel**
+```python
+produits = [
+    {"prix_kg": 3.5, "quantite": 2, "reduction": False},
+    {"prix_kg": 8.0, "quantite": 0.5, "reduction": True}
+]
+print(calculer_ticket_caisse(produits))  # Doit afficher 10.6 (7.0 + 3.6)
+```
+
+---
+
+### 2. Code de base
+```python
+def calculer_ticket_caisse(produits):
+    total = 0
+    for produit in produits:
+        # Calcule le prix du produit et ajoute-le à total
+        ...
+    return total
+
+# Test (ne pas modifier)
+produits = [
+    {"prix_kg": 3.5, "quantite": 2, "reduction": False},
+    {"prix_kg": 8.0, "quantite": 0.5, "reduction": True}
+]
+print(calculer_ticket_caisse(produits))  # Doit afficher 10.6
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_ticket_caisse(produits):
+    total = 0
+    for produit in produits:
+        prix_produit = produit["prix_kg"] * produit["quantite"]
+        if produit["reduction"]:
+            prix_produit = prix_produit * 0.9
+        total += prix_produit
+    return total
+
+# Test
+produits = [
+    {"prix_kg": 3.5, "quantite": 2, "reduction": False},
+    {"prix_kg": 8.0, "quantite": 0.5, "reduction": True}
+]
+print(calculer_ticket_caisse(produits))  # Affiche 10.6
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : Calculer le montant total d'un ticket de caisse en additionnant les prix de plusieurs produits, avec gestion des réductions.
+- **Paramètre** :
+  - `produits` : Liste de dictionnaires, où chaque dictionnaire représente un produit avec son prix, sa quantité et son statut de réduction.
+- **Valeur retournée** : Le montant total à payer.
+- **Intérêt** : La fonction centralise le calcul du ticket de caisse, ce qui permet de gérer facilement plusieurs produits et réductions. Elle réutilise la logique des exercices précédents.
+
+---
+
+**Note pédagogique** :
+Cette série permet une progression naturelle :
+1. **Exercice 1** : Introduction aux fonctions avec un calcul simple.
+2. **Exercice 2** : Ajout d'une condition (réduction) pour complexifier légèrement la logique.
+3. **Exercice 3** : Utilisation d'une structure de données (liste de dictionnaires) pour gérer plusieurs produits, tout en réutilisant les concepts des exercices précédents.

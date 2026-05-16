@@ -1,0 +1,75 @@
+---
+title: "Calculer l'aire d'un rectangle avec une fonction"
+format: html
+---
+
+## Consignes  
+On souhaite écrire une fonction en Python pour calculer l’aire d’un rectangle.  
+En géométrie, l’aire d’un rectangle se calcule en multipliant sa longueur par sa largeur.
+
+Tu vas créer une fonction nommée `aire_rectangle` qui prend **deux arguments** :
+1. `longueur`
+2. `largeur`
+
+Cette fonction devra **retourner** l’aire du rectangle.
+
+Étapes à suivre :
+
+1. Écris la définition de la fonction `aire_rectangle(longueur, largeur)`.
+2. Dans le corps de la fonction, calcule l’aire en multipliant `longueur` par `largeur`.
+3. Retourne le résultat avec `return`.
+4. Appelle ensuite la fonction avec plusieurs exemples.
+5. Affiche les résultats avec `print`.
+
+Résultat attendu avec ces exemples :
+
+- `aire_rectangle(5, 3)` doit retourner `15`
+- `aire_rectangle(7, 2)` doit retourner `14`
+
+
+## Solution
+```python
+# Définition de la fonction qui calcule l'aire d'un rectangle
+def aire_rectangle(longueur, largeur):
+    # On multiplie la longueur par la largeur
+    aire = longueur * largeur
+    # On retourne le résultat obtenu
+    return aire
+
+# Appel de la fonction avec un premier rectangle
+print(aire_rectangle(5, 3))
+
+# Appel de la fonction avec un deuxième rectangle
+print(aire_rectangle(7, 2))
+```
+  
+## Explication  
+Une fonction permet de regrouper des instructions sous un nom pour pouvoir les réutiliser plusieurs fois dans un programme.
+
+Ici, la **signature** de la fonction est :
+
+`aire_rectangle(longueur, largeur)`
+
+- `aire_rectangle` est le **nom** de la fonction.
+- `longueur` et `largeur` sont les **paramètres** de la fonction.
+- Le **corps** de la fonction contient les instructions qui réalisent le calcul.
+- La ligne `return aire` indique la **valeur retournée** par la fonction.
+
+Dans le corps de la fonction, l’algorithme est très simple :
+
+1. on multiplie la longueur par la largeur ;
+2. on stocke le résultat dans la variable `aire` ;
+3. on retourne cette valeur.
+
+Les appels :
+
+- `aire_rectangle(5, 3)`
+- `aire_rectangle(7, 2)`
+
+montrent comment utiliser la fonction avec différentes valeurs.
+
+L’intérêt d’une fonction est de rendre le code plus **modulaire** et plus **réutilisable** :
+
+- on écrit le calcul une seule fois ;
+- on peut ensuite l’utiliser autant de fois que nécessaire ;
+- le programme est plus clair et mieux organisé.

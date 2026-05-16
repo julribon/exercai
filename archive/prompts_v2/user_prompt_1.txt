@@ -1,0 +1,10 @@
+## Exemple 1
+
+Objectifs :
+- introduire la notion de fonction,
+- permettre à l’élève d’écrire, d’appeler sa propre fonction.
+
+Paramètres :
+- type d’exercice : exercice unitaire,
+- étayage : étayage fort,
+- contexte : contexte en géométrie.

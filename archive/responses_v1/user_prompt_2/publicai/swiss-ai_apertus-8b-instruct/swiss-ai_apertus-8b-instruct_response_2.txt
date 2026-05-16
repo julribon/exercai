@@ -1,0 +1,53 @@
+```markdown
+## Consignes  
+Votre tâche est de créer un programme qui calcule la surface d'un cercle. Pour cela, vous devez écrire une fonction qui prend en paramètres le rayon du cercle et retourne la surface. Ensuite, vous devez utiliser cette fonction dans un programme pour calculer la surface de plusieurs cercles avec des rayons différents.  
+
+### Exemple d'appel de la fonction  
+```python
+radius = 5
+surface = calculer_surface_cercle(radius)
+print(f"La surface du cercle avec un rayon de {radius} est {surface}")
+```
+
+### Output attendu  
+Pour chaque cercle, le programme doit afficher la surface calculée. Par exemple :  
+```python
+La surface du cercle avec un rayon de 5 est 78.53981633974483
+La surface du cercle avec un rayon de 10 est 785.3981633974483
+La surface du cercle avec un rayon de 15 est 4713.5053600127016
+```
+
+## Code de base  
+```python
+# Définition de la fonction pour calculer la surface d'un cercle
+def calculer_surface_cercle(rayon):
+    # Formule pour calculer la surface d'un cercle : π * rayon²
+    return 3.14 * rayon ** 2
+
+# Exemple d'utilisation de la fonction
+radii = [5, 10, 15]
+for rayon in radii:
+    surface = calculer_surface_cercle(rayon)
+    print(f"La surface du cercle avec un rayon de {rayon} est {surface}")
+```
+
+## Solution  
+```python
+def calculer_surface_cercle(rayon):
+    return 3.14 * rayon ** 2
+
+# Exemple d'utilisation de la fonction
+radii = [5, 10, 15]
+for rayon in radii:
+    surface = calculer_surface_cercle(rayon)
+    print(f"La surface du cercle avec un rayon de {rayon} est {surface}")
+```
+
+## Explication  
+La fonction `calculer_surface_cercle` prend en paramètre le rayon du cercle et retourne la surface calculée à l'aide de la formule π * rayon². Cette fonction est ensuite utilisée dans un programme pour calculer la surface de plusieurs cercles avec des rayons différents.  
+
+Le rôle de la fonction est de structurer le code en le rendant plus lisible et réutilisable. Elle permet de séparer la logique de calcul de la surface de l'exécution principale du programme, ce qui facilite la maintenance et l'expansion du code.  
+
+La fonction est également un exemple de modularité et de réutilisation, car elle peut être utilisée dans différents contextes où il est nécessaire de calculer la surface d'un cercle.  
+
+En résumé, la fonction permet de résoudre le problème de calcul de la surface d'un cercle de manière efficace et structurée, ce qui est un excellent exemple d'application de la notion de fonction en programmation.

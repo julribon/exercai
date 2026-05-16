@@ -1,0 +1,18 @@
+
+# Prompt utilisateur (sous-prompt)
+
+## Exemple 1 – Génération d’un exercice unitaire (paramètres par défaut)
+
+Génère un exercice unitaire sur les fonctions en Python pour des élèves débutants.
+
+Utilise les paramètres par défaut du modèle, notamment :
+- étayage fort,
+- un exercice introductif,
+- contexte en géométrie.
+
+L’exercice doit :
+- introduire la notion de fonction,
+- être simple,
+- permettre à l’élève d’écrire une fonction et de l’utiliser dans un programme.
+
+Respecte strictement la structure définie dans le prompt système.

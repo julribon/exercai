@@ -1,0 +1,199 @@
+---
+title: "Exercice 1 — Calculer un prix total avec une fonction"
+format: html
+---
+
+## Consignes  
+
+Dans un magasin, on veut calculer rapidement le prix total à payer pour plusieurs articles identiques.
+
+Tu vas écrire une fonction nommée `prix_total` qui reçoit :
+- `prix_unitaire` : le prix d’un article,
+- `quantite` : le nombre d’articles achetés.
+
+Cette fonction devra retourner le prix total.
+
+### Étapes à suivre
+1. Définis une fonction appelée `prix_total`.
+2. Donne-lui deux paramètres : `prix_unitaire` et `quantite`.
+3. Dans le corps de la fonction, calcule le total en multipliant `prix_unitaire` par `quantite`.
+4. Retourne le résultat avec `return`.
+5. Utilise ensuite la fonction avec plusieurs appels pour vérifier qu’elle fonctionne.
+
+### Résultats attendus
+- `prix_total(4, 3)` doit retourner `12`
+- `prix_total(2.5, 4)` doit retourner `10.0`
+
+## Scaffold  
+```python
+# Définir la fonction prix_total avec deux paramètres :
+# prix_unitaire et quantite
+def prix_total(prix_unitaire, quantite):
+    # Calculer le prix total
+    total = ...
+    # Retourner le résultat
+    return ...
+
+# Tester la fonction avec un premier exemple
+print(prix_total(4, 3))
+
+# Tester la fonction avec un deuxième exemple
+print(prix_total(2.5, 4))
+```
+
+## Solution
+```python
+# Cette fonction calcule le prix total pour plusieurs articles identiques.
+# Elle reçoit le prix d'un article et la quantité achetée.
+def prix_total(prix_unitaire, quantite):
+    # On multiplie le prix unitaire par la quantité.
+    total = prix_unitaire * quantite
+    # On retourne le résultat calculé.
+    return total
+
+# Premier test
+print(prix_total(4, 3))
+
+# Deuxième test
+print(prix_total(2.5, 4))
+```
+  
+## Explication  
+
+La fonction est définie avec la ligne `def prix_total(prix_unitaire, quantite):`.
+
+- `prix_total` est le **nom de la fonction**.
+- `prix_unitaire` et `quantite` sont les **paramètres**.
+- Le bloc indenté en dessous est le **corps de la fonction**.
+- L’instruction `return total` renvoie la **valeur retournée**.
+
+Dans le corps de la fonction, l’algorithme est simple :
+1. on calcule `prix_unitaire * quantite`,
+2. on stocke le résultat dans `total`,
+3. on retourne `total`.
+
+L’intérêt d’une fonction est de ne pas réécrire le même calcul plusieurs fois. On peut la réutiliser chaque fois qu’on a besoin de calculer un prix total. Cela rend le programme plus clair, plus organisé et plus facile à modifier.
+
+---
+title: "Exercice 2 — Calculer un montant après une réduction"
+format: html
+---
+
+## Consignes  
+
+Pendant les soldes, un magasin applique une réduction fixe sur certains produits.
+
+Écris une fonction nommée `prix_apres_reduction` qui reçoit :
+- `prix_initial` : le prix avant réduction,
+- `reduction` : le montant retiré.
+
+La fonction doit retourner le prix après réduction.
+
+### Étapes à suivre
+1. Définis une fonction appelée `prix_apres_reduction`.
+2. Donne-lui deux paramètres : `prix_initial` et `reduction`.
+3. Dans le corps de la fonction, calcule le prix final en soustrayant la réduction au prix initial.
+4. Retourne le résultat.
+5. Utilise ensuite cette fonction dans plusieurs appels.
+6. Observe que la fonction permet de refaire le même calcul facilement avec d’autres valeurs.
+
+### Résultats attendus
+- `prix_apres_reduction(30, 5)` doit retourner `25`
+- `prix_apres_reduction(19.9, 2)` doit retourner `17.9`
+
+## Scaffold  
+```python
+# Définir une fonction qui calcule un prix après réduction
+def prix_apres_reduction(prix_initial, reduction):
+    # Calculer le prix final
+    prix_final = ...
+    # Retourner le résultat final
+    return ...
+
+# Exemple 1
+print(prix_apres_reduction(30, 5))
+
+# Exemple 2
+print(prix_apres_reduction(19.9, 2))
+```
+
+## Solution
+```python
+# Cette fonction calcule le prix après une réduction.
+def prix_apres_reduction(prix_initial, reduction):
+    # On enlève le montant de la réduction au prix de départ.
+    prix_final = prix_initial - reduction
+    # On retourne le prix obtenu.
+    return prix_final
+
+# Exemple 1
+print(prix_apres_reduction(30, 5))
+
+# Exemple 2
+print(prix_apres_reduction(19.9, 2))
+```
+  
+## Explication  
+
+La signature de la fonction est `prix_apres_reduction(prix_initial, reduction)`.
+
+- Le **nom** de la fonction indique ce qu’elle fait.
+- Les **arguments** transmis lors des appels remplacent les paramètres `prix_initial` et `reduction`.
+- Le **corps** de la fonction contient le calcul.
+- La **valeur retournée** est le prix final.
+
+Quand on écrit :
+
+```python
+print(prix_apres_reduction(30, 5))
+```
+
+la fonction reçoit `30` comme `prix_initial` et `5` comme `reduction`. Elle calcule `30 - 5`, puis retourne `25`.
+
+Une fonction est utile car elle permet de regrouper un calcul dans un seul bloc réutilisable. Si plusieurs produits ont une réduction, il suffit d’appeler la même fonction avec d’autres valeurs. Le code est donc plus modulaire et plus facile à comprendre.
+
+---
+title: "Exercice 3 — Calculer le montant d’une facture avec autonomie"
+format: html
+---
+
+## Consignes  
+
+Dans la vie courante, on effectue souvent des calculs répétés, par exemple pour connaître le montant total d’une facture simple.
+
+Écris une fonction qui calcule le montant total à partir d’un prix et de frais ajoutés.
+
+### Résultats attendus
+- avec `18` et `2`, le résultat attendu est `20`
+- avec `7.5` et `1.5`, le résultat attendu est `9.0`
+
+## Scaffold  
+```python
+
+```
+
+## Solution
+```python
+def montant_total(prix, frais):
+    total = prix + frais
+    return total
+
+print(montant_total(18, 2))
+print(montant_total(7.5, 1.5))
+```
+  
+## Explication  
+
+La fonction `montant_total` est définie avec deux paramètres : `prix` et `frais`.
+
+Sa structure est la suivante :
+- `def montant_total(prix, frais):` est la définition de la fonction,
+- `prix` et `frais` sont les paramètres,
+- `total = prix + frais` est le calcul dans le corps de la fonction,
+- `return total` renvoie le résultat.
+
+Cette fonction additionne simplement les deux valeurs reçues puis retourne le montant final.
+
+Par rapport aux exercices précédents, l’aide est plus réduite : il faut reconnaître seul la structure d’une fonction, choisir un nom adapté, écrire le calcul et utiliser des appels.
+
+Une fonction permet ici d’éviter de refaire manuellement le même calcul. On peut la réutiliser chaque fois qu’on veut calculer un nouveau montant total avec d’autres valeurs.

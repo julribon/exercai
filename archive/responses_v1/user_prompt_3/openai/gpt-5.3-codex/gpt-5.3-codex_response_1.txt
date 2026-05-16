@@ -1,0 +1,223 @@
+## Consignes  
+### Exercice 1 — Introduction (étayage fort) : Calculer le prix TTC d’un article
+
+**Contexte (vie courante)**  
+Dans un magasin, on affiche souvent le prix **hors taxe (HT)** et on a besoin de calculer le prix **toutes taxes comprises (TTC)**.
+
+**Consigne générale**  
+Tu vas créer une fonction Python nommée **calculer_ttc** qui calcule le prix TTC à partir d’un prix HT et d’un taux de TVA.
+
+**Étapes à suivre**
+1. Crée une fonction appelée `calculer_ttc`.
+2. La fonction doit recevoir :
+   - un prix HT (nombre décimal),
+   - un taux de TVA en pourcentage (nombre décimal).
+3. Dans la fonction, calcule le montant de la TVA avec la formule :  
+   `montant_tva = prix_ht * taux_tva / 100`
+4. Calcule ensuite le prix TTC :  
+   `prix_ttc = prix_ht + montant_tva`
+5. La fonction doit **retourner** le prix TTC.
+6. Teste la fonction avec plusieurs appels et affiche les résultats avec `print()`.
+
+**Résultat attendu**  
+La fonction renvoie un seul nombre : le prix TTC correspondant aux valeurs données.
+
+**Exemples d’appels attendus**
+- `calculer_ttc(100, 20)` retourne `120.0`
+- `calculer_ttc(50, 5.5)` retourne `52.75`
+- `calculer_ttc(12, 20)` retourne `14.4`
+
+--------------------------------------------------------------------------------
+
+## Code de base  
+```python
+# Exercice 1 : calcul du prix TTC
+
+def calculer_ttc(prix_ht, taux_tva):
+    # Étape 1 : calculer le montant de la TVA
+    montant_tva = prix_ht * taux_tva / 100
+    
+    # Étape 2 : calculer le prix TTC
+    prix_ttc = prix_ht + montant_tva
+    
+    # Étape 3 : retourner le résultat
+    return prix_ttc
+
+# Tests demandés
+print(calculer_ttc(100, 20))   # 120.0
+print(calculer_ttc(50, 5.5))   # 52.75
+print(calculer_ttc(12, 20))    # 14.4
+```
+
+## Solution
+```python
+def calculer_ttc(prix_ht, taux_tva):
+    montant_tva = prix_ht * taux_tva / 100
+    prix_ttc = prix_ht + montant_tva
+    return prix_ttc
+
+print(calculer_ttc(100, 20))
+print(calculer_ttc(50, 5.5))
+print(calculer_ttc(12, 20))
+```
+  
+## Explication  
+La fonction `calculer_ttc` sert à automatiser un calcul fréquent dans la vie courante : passer d’un prix HT à un prix TTC.
+
+- **Rôle des paramètres** :
+  - `prix_ht` : le prix de départ,
+  - `taux_tva` : le pourcentage de TVA à appliquer.
+- **Valeur retournée** : le prix TTC (un seul résultat numérique).
+- **Modularité et réutilisation** : au lieu de refaire la formule à chaque fois dans le programme, on l’écrit une seule fois dans la fonction et on la réutilise avec des valeurs différentes.
+
+## Consignes  
+### Exercice 2 — Entraînement (étayage moyen) : Calculer le prix TTC puis le total d’achats
+
+**Contexte (vie courante)**  
+Tu dois préparer le ticket de caisse d’un client. Pour chaque article, tu connais son prix HT et le taux de TVA.
+
+**Consigne générale**  
+Réutilise une fonction nommée **calculer_ttc** pour calculer le TTC de plusieurs articles, puis calcule le total payé.
+
+**Étapes**
+1. Écris la fonction `calculer_ttc` qui renvoie le prix TTC à partir du prix HT et du taux de TVA.
+2. Utilise cette fonction pour 3 articles :
+   - article 1 : 80 € HT, TVA 20 %
+   - article 2 : 35 € HT, TVA 5.5 %
+   - article 3 : 12 € HT, TVA 20 %
+3. Affiche le TTC de chaque article.
+4. Calcule et affiche le total TTC des 3 articles.
+
+**Résultat attendu**  
+Le programme affiche les 3 prix TTC puis une seule valeur correspondant au total TTC.
+
+**Exemples d’appels**
+- `calculer_ttc(80, 20)` retourne `96.0`
+- `calculer_ttc(35, 5.5)` retourne `36.925`
+- `calculer_ttc(12, 20)` retourne `14.4`
+
+--------------------------------------------------------------------------------
+
+## Code de base  
+```python
+# Exercice 2 : ticket de caisse
+
+def calculer_ttc(prix_ht, taux_tva):
+    # À compléter
+    return 0
+
+ttc_article1 = calculer_ttc(80, 20)
+ttc_article2 = calculer_ttc(35, 5.5)
+ttc_article3 = calculer_ttc(12, 20)
+
+print("Article 1 TTC :", ttc_article1)
+print("Article 2 TTC :", ttc_article2)
+print("Article 3 TTC :", ttc_article3)
+
+total_ttc = ttc_article1 + ttc_article2 + ttc_article3
+print("Total TTC :", total_ttc)
+```
+
+## Solution
+```python
+def calculer_ttc(prix_ht, taux_tva):
+    return prix_ht + (prix_ht * taux_tva / 100)
+
+ttc_article1 = calculer_ttc(80, 20)
+ttc_article2 = calculer_ttc(35, 5.5)
+ttc_article3 = calculer_ttc(12, 20)
+
+print("Article 1 TTC :", ttc_article1)
+print("Article 2 TTC :", ttc_article2)
+print("Article 3 TTC :", ttc_article3)
+
+total_ttc = ttc_article1 + ttc_article2 + ttc_article3
+print("Total TTC :", total_ttc)
+```
+  
+## Explication  
+Ici, la même fonction `calculer_ttc` est appelée plusieurs fois pour différents articles.
+
+- **Paramètres** : prix HT et taux de TVA de chaque article.
+- **Retour** : un prix TTC pour un article.
+- **Intérêt** : la formule n’est écrite qu’une fois, ce qui évite les répétitions et facilite la vérification du code quand on calcule plusieurs produits.
+
+## Consignes  
+### Exercice 3 — Approfondissement (étayage faible) : Générer un mini récapitulatif de caisse
+
+**Contexte (vie courante)**  
+Tu développes un petit programme de caisse qui affiche le prix TTC d’un article et la différence avec le prix HT.
+
+**Consigne générale**  
+Crée une fonction nommée **calculer_ttc** puis utilise-la pour produire un récapitulatif simple.
+
+**Travail demandé**
+- Définis la fonction `calculer_ttc`.
+- Utilise-la pour les articles suivants :
+  - 19.99 € HT avec TVA 20 %
+  - 5.50 € HT avec TVA 5.5 %
+  - 120 € HT avec TVA 20 %
+- Affiche, pour chaque article, le HT, le TTC, puis l’écart `TTC - HT`.
+- Affiche enfin la somme des TTC.
+
+**Résultat attendu**  
+Un affichage cohérent des valeurs calculées à partir d’appels de la fonction.
+
+**Exemples d’appels**
+- `calculer_ttc(19.99, 20)` retourne `23.988`
+- `calculer_ttc(5.50, 5.5)` retourne `5.8025`
+- `calculer_ttc(120, 20)` retourne `144.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base  
+```python
+# Exercice 3 : mini récapitulatif de caisse
+
+def calculer_ttc(prix_ht, taux_tva):
+    # À compléter
+    pass
+
+a1_ht = 19.99
+a1_tva = 20
+
+a2_ht = 5.50
+a2_tva = 5.5
+
+a3_ht = 120
+a3_tva = 20
+
+# À compléter : appels, affichages, total TTC
+```
+
+## Solution
+```python
+def calculer_ttc(prix_ht, taux_tva):
+    return prix_ht + (prix_ht * taux_tva / 100)
+
+a1_ht = 19.99
+a1_tva = 20
+a2_ht = 5.50
+a2_tva = 5.5
+a3_ht = 120
+a3_tva = 20
+
+a1_ttc = calculer_ttc(a1_ht, a1_tva)
+a2_ttc = calculer_ttc(a2_ht, a2_tva)
+a3_ttc = calculer_ttc(a3_ht, a3_tva)
+
+print("Article 1 - HT :", a1_ht, "| TTC :", a1_ttc, "| Écart :", a1_ttc - a1_ht)
+print("Article 2 - HT :", a2_ht, "| TTC :", a2_ttc, "| Écart :", a2_ttc - a2_ht)
+print("Article 3 - HT :", a3_ht, "| TTC :", a3_ttc, "| Écart :", a3_ttc - a3_ht)
+
+total_ttc = a1_ttc + a2_ttc + a3_ttc
+print("Somme des TTC :", total_ttc)
+```
+  
+## Explication  
+La fonction `calculer_ttc` reste la base commune des 3 exercices : elle transforme un prix HT en prix TTC.
+
+- **Paramètres** : `prix_ht` et `taux_tva`.
+- **Valeur retournée** : le TTC correspondant.
+- **Réutilisation** : la même fonction est appelée pour plusieurs articles et sert ensuite à produire d’autres informations (écart TTC-HT, somme finale).  
+Cela montre qu’une fonction permet d’organiser le programme et de l’étendre facilement sans changer la formule de base.

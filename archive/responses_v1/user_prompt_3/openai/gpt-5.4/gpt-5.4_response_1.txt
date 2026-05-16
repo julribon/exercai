@@ -1,0 +1,224 @@
+## Consignes
+
+### Exercice 1 — Introduction : calculer le prix d’un trajet à vélo en libre-service
+
+Dans une ville, un service de vélos en libre-service facture les trajets selon une règle simple : chaque kilomètre parcouru a un coût fixe.
+
+Tu dois créer une fonction nommée **prix_trajet** pour automatiser ce calcul.  
+L’objectif est de comprendre à quoi sert une fonction : regrouper un calcul dans un bloc réutilisable.
+
+Consigne générale : écrire une fonction qui reçoit une distance et le prix d’un kilomètre, puis qui retourne le prix total du trajet.
+
+Étapes de développement :
+
+1. Crée une fonction appelée **prix_trajet**.
+2. Prévois deux paramètres :
+   - la distance parcourue,
+   - le prix d’un kilomètre.
+3. Dans la fonction, calcule le prix total en multipliant la distance par le prix d’un kilomètre.
+4. Retourne le résultat du calcul.
+5. Utilise ensuite cette fonction dans le programme avec plusieurs appels.
+6. Affiche les résultats obtenus pour vérifier que la fonction fonctionne correctement.
+
+Résultat attendu : la fonction doit renvoyer le montant total du trajet.
+
+Exemples d’appels :
+- si la distance vaut `5` et le prix d’un kilomètre vaut `2`, la fonction retourne `10`
+- si la distance vaut `3.5` et le prix d’un kilomètre vaut `1.8`, la fonction retourne `6.3`
+- si la distance vaut `10` et le prix d’un kilomètre vaut `0.5`, la fonction retourne `5.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exercice 1
+
+def prix_trajet(distance, prix_km):
+    # À compléter :
+    # calculer le prix total
+    # retourner le résultat
+    pass
+
+
+resultat1 = prix_trajet(5, 2)
+print(resultat1)      # attendu : 10
+
+resultat2 = prix_trajet(3.5, 1.8)
+print(resultat2)      # attendu : 6.3
+
+resultat3 = prix_trajet(10, 0.5)
+print(resultat3)      # attendu : 5.0
+```
+
+## Solution
+
+```python
+# Exercice 1
+
+def prix_trajet(distance, prix_km):
+    total = distance * prix_km
+    return total
+
+
+resultat1 = prix_trajet(5, 2)
+print(resultat1)
+
+resultat2 = prix_trajet(3.5, 1.8)
+print(resultat2)
+
+resultat3 = prix_trajet(10, 0.5)
+print(resultat3)
+```
+
+## Explication
+
+La fonction **prix_trajet** sert à calculer le coût d’un trajet sans réécrire le même calcul plusieurs fois.
+
+- **distance** : indique le nombre de kilomètres parcourus.
+- **prix_km** : indique le prix pour un kilomètre.
+- La fonction **retourne** le prix total du trajet.
+
+L’intérêt de cette fonction est la **modularité** : le calcul est regroupé dans une seule partie du programme.  
+L’intérêt est aussi la **réutilisation** : on peut appeler la même fonction pour plusieurs trajets différents.
+
+## Consignes
+
+### Exercice 2 — Entraînement : calculer le prix d’un trajet avec des frais fixes
+
+Le même service de vélos en libre-service applique maintenant un petit montant fixe au départ de chaque location, en plus du prix par kilomètre.
+
+Tu dois encore utiliser une fonction nommée **prix_trajet**, mais cette fois elle devra prendre en compte :
+- la distance parcourue,
+- le prix d’un kilomètre,
+- les frais fixes.
+
+Consigne générale : écrire une fonction qui calcule le prix total d’un trajet en ajoutant les frais fixes au coût lié à la distance.
+
+Étapes de développement :
+
+1. Crée ou complète la fonction **prix_trajet**.
+2. Calcule le coût de la distance.
+3. Ajoute les frais fixes.
+4. Retourne le prix total.
+5. Vérifie le fonctionnement avec les appels proposés.
+
+Résultat attendu : la fonction doit renvoyer le montant total du trajet avec les frais fixes inclus.
+
+Exemples d’appels :
+- `prix_trajet(5, 2, 1)` retourne `11`
+- `prix_trajet(3, 1.5, 0.5)` retourne `5.0`
+- `prix_trajet(8, 0.75, 2)` retourne `8.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exercice 2
+
+def prix_trajet(distance, prix_km, frais_fixes):
+    # À compléter
+    total = distance * prix_km
+    # ajouter les frais fixes
+    # retourner le total
+
+
+print(prix_trajet(5, 2, 1))        # attendu : 11
+print(prix_trajet(3, 1.5, 0.5))    # attendu : 5.0
+print(prix_trajet(8, 0.75, 2))     # attendu : 8.0
+```
+
+## Solution
+
+```python
+# Exercice 2
+
+def prix_trajet(distance, prix_km, frais_fixes):
+    total = distance * prix_km
+    total = total + frais_fixes
+    return total
+
+
+print(prix_trajet(5, 2, 1))
+print(prix_trajet(3, 1.5, 0.5))
+print(prix_trajet(8, 0.75, 2))
+```
+
+## Explication
+
+La fonction **prix_trajet** sert ici à calculer un prix plus complet.
+
+- **distance** : nombre de kilomètres parcourus.
+- **prix_km** : coût d’un kilomètre.
+- **frais_fixes** : montant ajouté à chaque trajet.
+- La valeur **retournée** est le prix total du trajet.
+
+Cette fonction est utile car elle permet de centraliser la règle de calcul dans un seul bloc.  
+Si plusieurs trajets doivent être calculés, il suffit de réutiliser la fonction avec d’autres valeurs.
+
+## Consignes
+
+### Exercice 3 — Approfondissement : calculer le prix final d’un trajet avec réduction
+
+Le service de vélos en libre-service veut maintenant afficher un prix final après réduction promotionnelle.
+
+Tu dois écrire une fonction nommée **prix_trajet** qui calcule le prix final à partir :
+- de la distance parcourue,
+- du prix d’un kilomètre,
+- d’une réduction en euros.
+
+Consigne générale : écrire une fonction réutilisable qui calcule le coût du trajet puis enlève la réduction.
+
+La fonction doit retourner le prix final du trajet.
+
+Exemples d’appels :
+- `prix_trajet(6, 2, 1)` retourne `11`
+- `prix_trajet(4, 1.5, 0.5)` retourne `5.5`
+- `prix_trajet(10, 0.8, 2)` retourne `6.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exercice 3
+
+def prix_trajet(distance, prix_km, reduction):
+    # Écris ton code ici
+    pass
+
+
+print(prix_trajet(6, 2, 1))
+print(prix_trajet(4, 1.5, 0.5))
+print(prix_trajet(10, 0.8, 2))
+```
+
+## Solution
+
+```python
+# Exercice 3
+
+def prix_trajet(distance, prix_km, reduction):
+    total = distance * prix_km
+    final = total - reduction
+    return final
+
+
+print(prix_trajet(6, 2, 1))
+print(prix_trajet(4, 1.5, 0.5))
+print(prix_trajet(10, 0.8, 2))
+```
+
+## Explication
+
+La fonction **prix_trajet** permet de calculer automatiquement le prix final d’un trajet.
+
+- **distance** : la longueur du trajet.
+- **prix_km** : le coût pour un kilomètre.
+- **reduction** : le montant retiré au prix total.
+- La fonction **retourne** le prix final après réduction.
+
+Cette fonction montre qu’un même principe peut être réutilisé dans plusieurs situations proches.  
+On garde la même logique générale, mais on adapte le calcul selon le besoin.  
+C’est justement l’intérêt des fonctions : organiser le programme et éviter de répéter du code.

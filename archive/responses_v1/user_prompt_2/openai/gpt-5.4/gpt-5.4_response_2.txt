@@ -1,0 +1,66 @@
+## Consignes
+
+### Calculer une distance de chute en laboratoire
+
+Dans un laboratoire, on souhaite estimer la distance parcourue par un objet en chute libre pendant une certaine durée. Pour éviter de refaire le même calcul plusieurs fois dans le programme, on veut créer une fonction.
+
+Écris une fonction nommée **distance_chute**.
+
+Consigne générale :  
+Cette fonction doit calculer la distance parcourue par un objet en chute libre à partir de la durée de chute, en utilisant la formule scientifique suivante :
+
+**distance = 4.9 × temps × temps**
+
+Étapes de travail :
+
+1. Crée une fonction qui reçoit une durée de chute en secondes.
+2. Dans la fonction, calcule la distance correspondante avec la formule donnée.
+3. Retourne la distance calculée.
+4. Utilise ensuite cette fonction plusieurs fois dans le programme pour afficher les distances obtenues pour différentes durées.
+
+Résultat attendu :  
+Le programme doit afficher les distances calculées pour plusieurs exemples de durées.
+
+Exemples d’appels de la fonction :
+
+- avec `1` seconde, la fonction retourne `4.9`
+- avec `2` secondes, la fonction retourne `19.6`
+- avec `3` secondes, la fonction retourne `44.1`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Calculs pour différentes durées de chute
+
+print(distance_chute(1))
+print(distance_chute(2))
+print(distance_chute(3))
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+def distance_chute(temps):
+    distance = 4.9 * temps * temps
+    return distance
+
+print(distance_chute(1))
+print(distance_chute(2))
+print(distance_chute(3))
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+La fonction **distance_chute** sert à regrouper un calcul scientifique dans un seul bloc de code. Au lieu d’écrire plusieurs fois la formule dans le programme, on l’écrit une seule fois dans la fonction.
+
+Le paramètre **temps** représente la durée de chute, exprimée en secondes. À partir de cette valeur, la fonction calcule la distance parcourue.
+
+La valeur retournée est la **distance** calculée avec la formule `4.9 * temps * temps`.
+
+L’intérêt de cette fonction est qu’elle rend le programme plus clair et plus facile à réutiliser. Si on veut calculer la distance pour plusieurs durées différentes, il suffit d’appeler la fonction avec une autre valeur.

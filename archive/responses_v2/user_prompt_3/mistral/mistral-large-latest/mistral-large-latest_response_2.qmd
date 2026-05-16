@@ -1,0 +1,193 @@
+---
+title: "Série d'exercices : Découverte progressive des fonctions en Python"
+format: html
+---
+
+# Exercice 1 : Calculer le prix total d'une commande
+
+## Consignes
+Tu travailles dans un café et tu dois calculer le prix total d'une commande en fonction du nombre de cafés commandés et du prix unitaire d'un café.
+
+**Objectif** : Écrire une fonction qui calcule le prix total d'une commande.
+
+**Instructions détaillées** :
+1. Définis une fonction nommée `calculer_prix_total` qui prend deux arguments :
+   - `nombre_cafes` (un entier représentant le nombre de cafés commandés),
+   - `prix_unitaire` (un nombre décimal représentant le prix d'un café).
+2. Dans le corps de la fonction, calcule le prix total en multipliant le nombre de cafés par le prix unitaire.
+3. Retourne le résultat de ce calcul.
+4. Teste ta fonction avec les exemples suivants :
+   - 3 cafés à 1.50 € l'unité,
+   - 5 cafés à 1.20 € l'unité.
+
+**Exemples** :
+- Si `nombre_cafes = 3` et `prix_unitaire = 1.50`, la fonction doit retourner `4.5`.
+- Si `nombre_cafes = 5` et `prix_unitaire = 1.20`, la fonction doit retourner `6.0`.
+
+## Scaffold
+```python
+# Définis la fonction calculer_prix_total avec les arguments nombre_cafes et prix_unitaire
+def calculer_prix_total(nombre_cafes, prix_unitaire):
+    # Calcule le prix total en multipliant nombre_cafes par prix_unitaire
+    prix_total = ...
+
+    # Retourne le résultat
+    return ...
+
+# Teste la fonction avec les exemples donnés
+print(calculer_prix_total(3, 1.50))  # Doit afficher 4.5
+print(calculer_prix_total(5, 1.20))  # Doit afficher 6.0
+```
+
+## Solution
+```python
+# Définition de la fonction pour calculer le prix total d'une commande
+def calculer_prix_total(nombre_cafes, prix_unitaire):
+    # Calcul du prix total
+    prix_total = nombre_cafes * prix_unitaire
+    return prix_total
+
+# Appels de la fonction pour vérifier son bon fonctionnement
+print(calculer_prix_total(3, 1.50))  # Affiche 4.5
+print(calculer_prix_total(5, 1.20))  # Affiche 6.0
+```
+
+## Explication
+Dans cet exercice, tu as défini une fonction nommée `calculer_prix_total`. Cette fonction prend deux arguments :
+- `nombre_cafes` : le nombre de cafés commandés,
+- `prix_unitaire` : le prix d'un café.
+
+Le corps de la fonction effectue une multiplication entre ces deux arguments pour calculer le prix total de la commande. Ce résultat est ensuite retourné grâce au mot-clé `return`.
+
+Les appels de fonction `calculer_prix_total(3, 1.50)` et `calculer_prix_total(5, 1.20)` permettent de tester la fonction avec des valeurs concrètes. Cela montre comment une fonction peut être réutilisée pour effectuer le même calcul avec différentes valeurs d'entrée.
+
+---
+
+# Exercice 2 : Calculer le coût d'un trajet en taxi
+
+## Consignes
+Tu dois calculer le coût d'un trajet en taxi en fonction de la distance parcourue et du tarif par kilomètre. Le taxi applique également des frais fixes de prise en charge.
+
+**Objectif** : Écrire une fonction qui calcule le coût total d'un trajet en taxi.
+
+**Instructions détaillées** :
+1. Définis une fonction nommée `calculer_cout_trajet` qui prend trois arguments :
+   - `distance` (un nombre décimal représentant la distance parcourue en kilomètres),
+   - `tarif_km` (un nombre décimal représentant le tarif par kilomètre),
+   - `frais_fixes` (un nombre décimal représentant les frais de prise en charge).
+2. Dans le corps de la fonction, calcule le coût total en multipliant la distance par le tarif par kilomètre, puis ajoute les frais fixes.
+3. Retourne le résultat de ce calcul.
+4. Teste ta fonction avec les exemples suivants :
+   - 10 km à 1.20 €/km avec 2.50 € de frais fixes,
+   - 5.5 km à 1.50 €/km avec 3.00 € de frais fixes.
+
+**Exemples** :
+- Si `distance = 10`, `tarif_km = 1.20` et `frais_fixes = 2.50`, la fonction doit retourner `14.5`.
+- Si `distance = 5.5`, `tarif_km = 1.50` et `frais_fixes = 3.00`, la fonction doit retourner `11.25`.
+
+## Scaffold
+```python
+# Définis la fonction calculer_cout_trajet avec les arguments distance, tarif_km et frais_fixes
+def calculer_cout_trajet(distance, tarif_km, frais_fixes):
+    # Calcule le coût du trajet en multipliant distance par tarif_km, puis ajoute frais_fixes
+    cout_total = ...
+
+    # Retourne le résultat
+    return ...
+
+# Teste la fonction avec les exemples donnés
+print(calculer_cout_trajet(10, 1.20, 2.50))  # Doit afficher 14.5
+print(calculer_cout_trajet(5.5, 1.50, 3.00))  # Doit afficher 11.25
+```
+
+## Solution
+```python
+# Définition de la fonction pour calculer le coût d'un trajet en taxi
+def calculer_cout_trajet(distance, tarif_km, frais_fixes):
+    # Calcul du coût total du trajet
+    cout_total = distance * tarif_km + frais_fixes
+    return cout_total
+
+# Appels de la fonction pour vérifier son bon fonctionnement
+print(calculer_cout_trajet(10, 1.20, 2.50))  # Affiche 14.5
+print(calculer_cout_trajet(5.5, 1.50, 3.00))  # Affiche 11.25
+```
+
+## Explication
+Dans cet exercice, tu as défini une fonction nommée `calculer_cout_trajet`. Cette fonction prend trois arguments :
+- `distance` : la distance parcourue en kilomètres,
+- `tarif_km` : le tarif appliqué par kilomètre,
+- `frais_fixes` : les frais de prise en charge du taxi.
+
+Le corps de la fonction calcule d'abord le coût lié à la distance parcourue (`distance * tarif_km`), puis ajoute les frais fixes pour obtenir le coût total du trajet. Ce résultat est retourné grâce au mot-clé `return`.
+
+Les appels de fonction permettent de tester la fonction avec différentes valeurs. Cela illustre comment une fonction peut être utilisée pour structurer et réutiliser du code, évitant ainsi de répéter les mêmes calculs plusieurs fois.
+
+---
+
+# Exercice 3 : Calculer le montant d'une réduction
+
+## Consignes
+Tu es responsable des promotions dans un magasin. Tu dois calculer le montant de la réduction appliquée à un produit en fonction de son prix initial et du pourcentage de réduction.
+
+**Objectif** : Écrire une fonction qui calcule le montant de la réduction et le prix final après réduction.
+
+**Instructions** :
+1. Définis une fonction nommée `calculer_reduction` qui prend deux arguments :
+   - `prix_initial` (un nombre décimal représentant le prix initial du produit),
+   - `pourcentage_reduction` (un nombre décimal représentant le pourcentage de réduction, par exemple 20 pour 20%).
+2. Dans le corps de la fonction, calcule le montant de la réduction en multipliant le prix initial par le pourcentage de réduction, puis divise par 100.
+3. Calcule ensuite le prix final après réduction en soustrayant le montant de la réduction au prix initial.
+4. Retourne le montant de la réduction et le prix final sous forme d'un tuple (montant_reduction, prix_final).
+5. Teste ta fonction avec les exemples suivants :
+   - Un produit à 50 € avec une réduction de 20%,
+   - Un produit à 120 € avec une réduction de 15%.
+
+**Exemples** :
+- Si `prix_initial = 50` et `pourcentage_reduction = 20`, la fonction doit retourner `(10.0, 40.0)`.
+- Si `prix_initial = 120` et `pourcentage_reduction = 15`, la fonction doit retourner `(18.0, 102.0)`.
+
+## Scaffold
+```python
+# Définis la fonction calculer_reduction avec les arguments prix_initial et pourcentage_reduction
+def calculer_reduction(prix_initial, pourcentage_reduction):
+    # Calcule le montant de la réduction
+    montant_reduction = ...
+
+    # Calcule le prix final après réduction
+    prix_final = ...
+
+    # Retourne le montant de la réduction et le prix final sous forme de tuple
+    return ...
+
+# Teste la fonction avec les exemples donnés
+print(calculer_reduction(50, 20))  # Doit afficher (10.0, 40.0)
+print(calculer_reduction(120, 15))  # Doit afficher (18.0, 102.0)
+```
+
+## Solution
+```python
+# Définition de la fonction pour calculer le montant de la réduction et le prix final
+def calculer_reduction(prix_initial, pourcentage_reduction):
+    # Calcul du montant de la réduction
+    montant_reduction = prix_initial * pourcentage_reduction / 100
+    # Calcul du prix final après réduction
+    prix_final = prix_initial - montant_reduction
+    # Retourne les deux valeurs sous forme de tuple
+    return (montant_reduction, prix_final)
+
+# Appels de la fonction pour vérifier son bon fonctionnement
+print(calculer_reduction(50, 20))  # Affiche (10.0, 40.0)
+print(calculer_reduction(120, 15))  # Affiche (18.0, 102.0)
+```
+
+## Explication
+Dans cet exercice, tu as défini une fonction nommée `calculer_reduction`. Cette fonction prend deux arguments :
+- `prix_initial` : le prix initial du produit,
+- `pourcentage_reduction` : le pourcentage de réduction appliqué.
+
+Le corps de la fonction calcule d'abord le montant de la réduction en multipliant le prix initial par le pourcentage de réduction, puis en divisant par 100. Ensuite, le prix final est obtenu en soustrayant le montant de la réduction au prix initial.
+
+La fonction retourne un tuple contenant deux valeurs : le montant de la réduction et le prix final après réduction. Cela montre comment une fonction peut retourner plusieurs valeurs, ce qui est utile pour structurer des calculs complexes.
+
+Les appels de fonction permettent de vérifier que la fonction produit les résultats attendus. Cet exercice met en avant l'utilité des fonctions pour organiser le code et éviter la répétition de calculs similaires.

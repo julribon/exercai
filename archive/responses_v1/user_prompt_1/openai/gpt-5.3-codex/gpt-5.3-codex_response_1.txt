@@ -1,0 +1,87 @@
+## Consignes
+
+### Exercice : Calculer l’aire d’un rectangle pour aménager une salle
+
+Une classe prépare l’aménagement d’une salle et doit calculer rapidement l’aire de plusieurs tapis rectangulaires.  
+Pour éviter de refaire le même calcul à chaque fois, on va créer une **fonction** en Python.
+
+**Consigne générale :**  
+Écris une fonction nommée **aire_rectangle** qui calcule l’aire d’un rectangle à partir de sa longueur et de sa largeur, puis utilise cette fonction dans un petit programme.
+
+**Étapes à suivre :**
+
+1. Crée une fonction appelée **aire_rectangle**.  
+2. Cette fonction doit recevoir deux informations :  
+   - la longueur du rectangle,  
+   - la largeur du rectangle.
+3. Dans la fonction, calcule l’aire avec la formule géométrique :  
+   \[
+   \text{aire} = \text{longueur} \times \text{largeur}
+   \]
+4. La fonction doit **retourner** la valeur de l’aire.
+5. En dehors de la fonction, fais plusieurs appels pour tester son fonctionnement.
+6. Affiche les résultats obtenus avec `print()`.
+
+**Résultat attendu :**  
+Le programme affiche l’aire correcte pour chaque rectangle testé.
+
+**Exemples d’appels attendus :**
+- appel avec longueur = 5 et largeur = 3 → valeur retournée : 15  
+- appel avec longueur = 7 et largeur = 2 → valeur retournée : 14  
+- appel avec longueur = 10 et largeur = 4 → valeur retournée : 40
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exercice : aire d'un rectangle
+
+# 1) Écris ici la fonction aire_rectangle
+# Elle doit calculer et retourner l'aire à partir de la longueur et de la largeur.
+
+
+# 2) Tests de la fonction (ne pas modifier les valeurs)
+resultat1 = aire_rectangle(5, 3)
+resultat2 = aire_rectangle(7, 2)
+resultat3 = aire_rectangle(10, 4)
+
+# 3) Affichage des résultats
+print("Aire du rectangle 1 :", resultat1)
+print("Aire du rectangle 2 :", resultat2)
+print("Aire du rectangle 3 :", resultat3)
+```
+
+## Solution
+
+```python
+# Exercice : aire d'un rectangle
+
+def aire_rectangle(longueur, largeur):
+    aire = longueur * largeur
+    return aire
+
+# Tests de la fonction
+resultat1 = aire_rectangle(5, 3)
+resultat2 = aire_rectangle(7, 2)
+resultat3 = aire_rectangle(10, 4)
+
+# Affichage des résultats
+print("Aire du rectangle 1 :", resultat1)
+print("Aire du rectangle 2 :", resultat2)
+print("Aire du rectangle 3 :", resultat3)
+```
+
+## Explication
+
+La fonction **aire_rectangle** sert à regrouper un calcul géométrique dans un bloc réutilisable.
+
+- **Rôle de la fonction :** calculer l’aire d’un rectangle.
+- **Rôle des paramètres :**
+  - `longueur` : la longueur du rectangle,
+  - `largeur` : la largeur du rectangle.
+- **Valeur retournée :** le produit `longueur * largeur`, c’est-à-dire l’aire.
+
+**Pourquoi c’est utile ?**  
+Grâce à la fonction, on évite de réécrire le même calcul plusieurs fois.  
+Le programme est plus clair, plus organisé (modulaire) et la même fonction peut être réutilisée pour d’autres rectangles.

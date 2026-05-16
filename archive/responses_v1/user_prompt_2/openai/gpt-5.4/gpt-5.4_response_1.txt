@@ -1,0 +1,99 @@
+## Consignes
+
+### Calculer une distance de chute sur différentes planètes
+
+Dans un petit programme scientifique, on veut estimer la distance parcourue par un objet en chute libre pendant une durée très courte.  
+Pour éviter de répéter le même calcul plusieurs fois, on souhaite créer une fonction réutilisable.
+
+**Consigne générale :**  
+Écris une fonction nommée **distance_chute** qui calcule la distance parcourue en chute libre à partir de la durée de chute et de l’intensité de la pesanteur.
+
+La formule utilisée est :
+
+distance = g * t * t / 2
+
+où :
+- **g** représente l’intensité de la pesanteur,
+- **t** représente la durée de chute en secondes.
+
+### Travail demandé
+
+1. Crée la fonction **distance_chute**.
+2. La fonction doit recevoir les valeurs nécessaires au calcul.
+3. Dans la fonction, applique la formule scientifique donnée pour calculer la distance.
+4. La fonction doit **retourner** la distance calculée.
+5. Utilise ensuite cette fonction plusieurs fois dans le programme pour comparer différents cas.
+
+### Résultat attendu
+
+Le programme doit afficher les distances calculées pour plusieurs exemples de chute libre.
+
+### Exemples d’appels
+
+- appel avec une durée de `2` secondes et une pesanteur de `9.81` → valeur retournée : `19.62`
+- appel avec une durée de `3` secondes et une pesanteur de `1.62` → valeur retournée : `7.29`
+- appel avec une durée de `1.5` seconde et une pesanteur de `3.7` → valeur retournée : `4.1625`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exemple de pesanteur :
+# Terre : 9.81
+# Lune : 1.62
+# Mars : 3.7
+
+def distance_chute(...):
+    # À compléter
+    pass
+
+
+terre = distance_chute(2, 9.81)
+lune = distance_chute(3, 1.62)
+mars = distance_chute(1.5, 3.7)
+
+print("Distance sur Terre :", terre)
+print("Distance sur la Lune :", lune)
+print("Distance sur Mars :", mars)
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# Exemple de pesanteur :
+# Terre : 9.81
+# Lune : 1.62
+# Mars : 3.7
+
+def distance_chute(t, g):
+    distance = g * t * t / 2
+    return distance
+
+
+terre = distance_chute(2, 9.81)
+lune = distance_chute(3, 1.62)
+mars = distance_chute(1.5, 3.7)
+
+print("Distance sur Terre :", terre)
+print("Distance sur la Lune :", lune)
+print("Distance sur Mars :", mars)
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+La fonction **distance_chute** sert à regrouper un calcul scientifique dans une seule partie du programme.
+
+Les **paramètres** représentent les données nécessaires :
+- `t` correspond à la durée de chute ;
+- `g` correspond à l’intensité de la pesanteur.
+
+La **valeur retournée** est la distance parcourue pendant la chute libre.
+
+L’intérêt de cette fonction est de ne pas réécrire plusieurs fois la même formule.  
+On peut ainsi réutiliser facilement le même calcul pour la Terre, la Lune, Mars, ou n’importe quelle autre planète.  
+Cela rend le programme plus clair, plus organisé et plus facile à modifier.

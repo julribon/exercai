@@ -1,0 +1,79 @@
+## Consignes
+
+### Exercice d’approfondissement – Calcul de distance en science
+
+En physique, on utilise souvent la relation **distance = vitesse × temps** pour estimer la distance parcourue par un objet en mouvement rectiligne uniforme.
+
+Tu dois écrire une fonction nommée **calculer_distance** pour éviter de répéter le même calcul plusieurs fois dans un programme d’analyse d’expériences.
+
+Consigne générale :  
+Crée une fonction qui reçoit une vitesse (en m/s) et un temps (en s), puis retourne la distance parcourue (en m).
+
+1. Définis la fonction `calculer_distance`.
+2. Dans la fonction, calcule la distance à partir des deux valeurs reçues.
+3. Retourne le résultat du calcul.
+4. Utilise ensuite cette fonction pour calculer la distance de plusieurs expériences et afficher les résultats.
+
+Résultat attendu :  
+Le programme affiche les distances calculées pour chaque expérience.
+
+Exemples d’appels attendus :
+- `calculer_distance(3, 4)` retourne `12`
+- `calculer_distance(5.5, 2)` retourne `11.0`
+- `calculer_distance(0, 10)` retourne `0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Analyse de trois expériences scientifiques
+
+def calculer_distance(vitesse, temps):
+    # À compléter
+    pass
+
+distance_exp1 = calculer_distance(3, 4)
+distance_exp2 = calculer_distance(5.5, 2)
+distance_exp3 = calculer_distance(1.2, 10)
+
+print("Distance expérience 1 :", distance_exp1, "m")
+print("Distance expérience 2 :", distance_exp2, "m")
+print("Distance expérience 3 :", distance_exp3, "m")
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# Analyse de trois expériences scientifiques
+
+def calculer_distance(vitesse, temps):
+    distance = vitesse * temps
+    return distance
+
+distance_exp1 = calculer_distance(3, 4)
+distance_exp2 = calculer_distance(5.5, 2)
+distance_exp3 = calculer_distance(1.2, 10)
+
+print("Distance expérience 1 :", distance_exp1, "m")
+print("Distance expérience 2 :", distance_exp2, "m")
+print("Distance expérience 3 :", distance_exp3, "m")
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+La fonction `calculer_distance` sert à **centraliser** un calcul scientifique utilisé plusieurs fois dans le programme.  
+Au lieu d’écrire `vitesse * temps` à chaque ligne, on écrit une seule fois la règle dans la fonction, puis on l’appelle pour chaque expérience.
+
+- `vitesse` et `temps` sont les **paramètres** : ce sont les données d’entrée de la fonction.
+- La fonction effectue le calcul `vitesse * temps`.
+- Elle **retourne** la distance calculée, qui est utilisée ensuite pour l’affichage.
+
+Intérêt en modularité et réutilisation :
+- le code est plus clair ;
+- le calcul est réutilisable pour autant d’expériences que nécessaire ;
+- si la formule devait être ajustée, une seule zone du code serait à modifier (la fonction).

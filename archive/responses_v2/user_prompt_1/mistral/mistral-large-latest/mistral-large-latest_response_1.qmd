@@ -1,0 +1,76 @@
+---
+title: "Créer une fonction pour calculer l'aire d'un rectangle"
+format: html
+---
+
+## Consignes
+
+Dans cet exercice, tu vas créer une fonction qui calcule l'aire d'un rectangle. Cela te permettra de comprendre comment définir et utiliser une fonction en Python.
+
+**Contexte :**
+En géométrie, l'aire d'un rectangle se calcule en multipliant sa longueur par sa largeur. Par exemple, un rectangle de 5 mètres de long et 3 mètres de large a une aire de 15 mètres carrés.
+
+**Instructions détaillées :**
+1. Définis une fonction nommée `aire_rectangle` qui prend deux paramètres :
+   - `longueur` (un nombre entier ou décimal),
+   - `largeur` (un nombre entier ou décimal).
+2. Dans le corps de la fonction, calcule l'aire du rectangle en multipliant `longueur` par `largeur`.
+3. Retourne le résultat de ce calcul.
+4. Appelle la fonction avec les valeurs suivantes et affiche les résultats :
+   - `longueur = 5` et `largeur = 3` (résultat attendu : 15),
+   - `longueur = 7.5` et `largeur = 2` (résultat attendu : 15.0).
+
+---
+
+## Scaffold
+```python
+# Définis la fonction aire_rectangle qui prend deux paramètres : longueur et largeur
+def aire_rectangle(longueur, largeur):
+    # Calcule l'aire du rectangle
+    aire = ...
+    # Retourne le résultat
+    return ...
+
+# Appelle la fonction avec les valeurs 5 et 3, et affiche le résultat
+print(aire_rectangle(5, 3))
+
+# Appelle la fonction avec les valeurs 7.5 et 2, et affiche le résultat
+print(aire_rectangle(7.5, 2))
+```
+
+---
+
+## Solution
+```python
+# Définition de la fonction aire_rectangle
+def aire_rectangle(longueur, largeur):
+    # Calcul de l'aire du rectangle
+    aire = longueur * largeur
+    # Retourne le résultat du calcul
+    return aire
+
+# Appels de la fonction avec différents paramètres
+print(aire_rectangle(5, 3))    # Affiche 15
+print(aire_rectangle(7.5, 2))  # Affiche 15.0
+```
+
+---
+
+## Explication
+
+Dans cet exercice, tu as créé une fonction nommée `aire_rectangle` qui permet de calculer l'aire d'un rectangle. Voici une explication détaillée de chaque partie :
+
+1. **Définition de la fonction** :
+   - La ligne `def aire_rectangle(longueur, largeur):` définit une fonction appelée `aire_rectangle`. Elle prend deux paramètres : `longueur` et `largeur`, qui représentent les dimensions du rectangle.
+   - Les paramètres sont des variables qui reçoivent les valeurs passées lors de l'appel de la fonction.
+
+2. **Corps de la fonction** :
+   - La ligne `aire = longueur * largeur` calcule l'aire du rectangle en multipliant la `longueur` par la `largeur`. Le résultat est stocké dans la variable `aire`.
+   - La ligne `return aire` retourne la valeur calculée à l'endroit où la fonction est appelée. Cela permet d'utiliser le résultat ailleurs dans le programme.
+
+3. **Appels de la fonction** :
+   - Les lignes `print(aire_rectangle(5, 3))` et `print(aire_rectangle(7.5, 2))` appellent la fonction avec des valeurs spécifiques pour `longueur` et `largeur`. La fonction calcule l'aire et retourne le résultat, qui est ensuite affiché à l'écran.
+   - Par exemple, `aire_rectangle(5, 3)` retourne `15`, car 5 * 3 = 15.
+
+**Pourquoi utiliser une fonction ?**
+Une fonction permet de regrouper un ensemble d'instructions pour effectuer une tâche spécifique. Dans cet exemple, la fonction `aire_rectangle` peut être réutilisée autant de fois que nécessaire avec différentes valeurs de `longueur` et `largeur`, sans avoir à réécrire le code de calcul. Cela rend le programme plus modulaire, plus lisible et plus facile à maintenir.

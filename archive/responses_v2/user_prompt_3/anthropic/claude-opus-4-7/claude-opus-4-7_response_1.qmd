@@ -1,0 +1,166 @@
+---
+title: "Série d'exercices : les fonctions en Python (contexte de la vie courante)"
+format: html
+---
+
+## Consignes
+
+Cette série de trois exercices a pour but de vous faire découvrir, pratiquer puis maîtriser la notion de **fonction** en Python, à travers des situations de la vie quotidienne (courses, restaurant, voyage).
+
+Les exercices sont progressifs : le premier est très guidé, le second l'est un peu moins, et le troisième vous laisse plus d'autonomie.
+
+---
+
+# Exercice 1 — Le prix d'un paquet de bonbons (étayage fort)
+
+## Consignes
+
+Dans un magasin, tous les paquets de bonbons coûtent **2 euros pièce**. Vous voulez écrire une fonction qui calcule le prix total à payer en fonction du nombre de paquets achetés.
+
+Écrivez une fonction nommée `prix_total` qui prend en paramètre un entier `nb_paquets` (le nombre de paquets achetés) et qui **retourne** le prix total à payer en euros.
+
+**Étapes à suivre :**
+
+1. Définissez la fonction `prix_total` avec le paramètre `nb_paquets`.
+2. Dans le corps de la fonction, calculez le prix total en multipliant `nb_paquets` par `2`.
+3. Stockez le résultat dans une variable appelée `total`.
+4. Retournez la variable `total` avec le mot-clé `return`.
+5. Appelez la fonction avec différentes valeurs et affichez le résultat avec `print`.
+
+**Exemples de résultats attendus :**
+
+- `prix_total(3)` doit retourner `6`
+- `prix_total(5)` doit retourner `10`
+- `prix_total(0)` doit retourner `0`
+
+## Scaffold
+
+```python
+# Définir la fonction prix_total avec un paramètre nb_paquets
+def prix_total(nb_paquets):
+    # Calculer le prix total (prix unitaire = 2 euros) et le stocker dans total
+    total = ...
+    # Retourner la valeur de total
+    return ...
+
+# Appels de la fonction avec différentes valeurs
+print(prix_total(3))   # Affiche 6
+print(prix_total(5))   # Affiche 10
+print(prix_total(0))   # Affiche 0
+```
+
+## Solution
+
+```python
+# Définition de la fonction prix_total
+def prix_total(nb_paquets):
+    # Chaque paquet coûte 2 euros : on multiplie par le nombre de paquets
+    total = nb_paquets * 2
+    # On retourne le prix total calculé
+    return total
+
+# Appels de la fonction avec différentes valeurs
+print(prix_total(3))   # 6
+print(prix_total(5))   # 10
+print(prix_total(0))   # 0
+```
+
+## Explication
+
+- **Structure de la fonction** : la fonction commence par le mot-clé `def`, suivi du nom `prix_total` et d'une paire de parenthèses contenant le paramètre.
+- **Paramètre** : `nb_paquets` est la donnée d'entrée de la fonction. C'est une variable locale qui prend la valeur passée lors de l'appel (par exemple `3` dans `prix_total(3)`).
+- **Corps de la fonction** : la ligne `total = nb_paquets * 2` effectue le calcul. Comme chaque paquet coûte 2 euros, on multiplie par 2.
+- **Valeur retournée** : le mot-clé `return` renvoie le résultat à l'endroit où la fonction a été appelée. Ici, on retourne un nombre entier (le prix total).
+
+**À quoi sert une fonction ?** Une fonction permet de **réutiliser** le même calcul plusieurs fois sans le réécrire. Ici, on peut calculer le prix pour n'importe quel nombre de paquets en changeant simplement l'argument. Cela rend le code **plus court, plus lisible et plus facile à modifier** (si le prix change, on ne modifie qu'une seule ligne).
+
+---
+
+# Exercice 2 — L'addition au restaurant (étayage faible)
+
+## Consignes
+
+Au restaurant, vous commandez un plat et un dessert. Vous souhaitez partager l'addition entre plusieurs personnes.
+
+Écrivez une fonction `part_par_personne` qui calcule combien chaque personne doit payer en fonction du prix du plat, du prix du dessert et du nombre de personnes.
+
+**Indications :**
+
+1. La fonction prend 3 paramètres : le prix du plat, le prix du dessert, et le nombre de personnes.
+2. Elle doit retourner la part à payer par personne.
+
+**Exemples de résultats attendus :**
+
+- `part_par_personne(20, 8, 2)` doit retourner `14.0`
+- `part_par_personne(15, 5, 4)` doit retourner `5.0`
+
+## Scaffold
+
+```python
+# Définir la fonction part_par_personne avec 3 paramètres
+def part_par_personne(...):
+    ...
+
+# Exemple d'appel
+print(part_par_personne(20, 8, 2))
+```
+
+## Solution
+
+```python
+# Définition de la fonction part_par_personne
+def part_par_personne(prix_plat, prix_dessert, nb_personnes):
+    # Calcul du montant total puis division par le nombre de personnes
+    part = (prix_plat + prix_dessert) / nb_personnes
+    return part
+
+# Appels de la fonction
+print(part_par_personne(20, 8, 2))   # 14.0
+print(part_par_personne(15, 5, 4))   # 5.0
+```
+
+## Explication
+
+- La fonction `part_par_personne` prend **3 paramètres** : `prix_plat`, `prix_dessert` et `nb_personnes`.
+- Dans le corps, on additionne d'abord les deux prix, puis on divise par le nombre de personnes. L'opérateur `/` donne un résultat de type `float` (nombre à virgule), ce qui est utile pour des prix partagés.
+- La fonction retourne une seule valeur : la part à payer par personne.
+
+En découpant le calcul dans une fonction, on évite d'écrire la même formule à chaque fois qu'un groupe différent vient au restaurant.
+
+---
+
+# Exercice 3 — Le temps de trajet (étayage absent)
+
+## Consignes
+
+Vous partez en voyage en voiture. Vous connaissez la distance à parcourir (en kilomètres) et votre vitesse moyenne (en kilomètres par heure). Écrivez une fonction qui retourne la durée du trajet en heures.
+
+**Exemples de résultats attendus :**
+
+- Pour une distance de 300 km à 100 km/h, la fonction doit retourner `3.0`
+- Pour une distance de 150 km à 50 km/h, la fonction doit retourner `3.0`
+- Pour une distance de 240 km à 80 km/h, la fonction doit retourner `3.0`
+
+## Scaffold
+
+```python
+
+```
+
+## Solution
+
+```python
+def duree_trajet(distance, vitesse):
+    duree = distance / vitesse
+    return duree
+
+print(duree_trajet(300, 100))
+print(duree_trajet(150, 50))
+print(duree_trajet(240, 80))
+```
+
+## Explication
+
+La fonction `duree_trajet` prend deux paramètres : `distance` et `vitesse`. Elle applique la formule physique `durée = distance / vitesse` et retourne le résultat sous forme de nombre décimal (`float`).
+
+Une fois définie, cette fonction peut être appelée autant de fois que souhaité avec différentes valeurs de distance et de vitesse, sans réécrire la formule.

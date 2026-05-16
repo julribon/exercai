@@ -1,0 +1,59 @@
+## Consignes
+### Calcul de la moyenne de trois notes
+
+Dans un laboratoire de sciences, les élèves réalisent des expériences et obtiennent des notes sur trois critères différents : la précision des mesures, la qualité de l'analyse et la présentation du rapport.
+
+Écrivez une fonction qui calcule la moyenne de trois notes données en paramètres.
+
+La fonction doit s'appeler `calculer_moyenne`.
+
+La fonction doit prendre trois paramètres : `note1`, `note2` et `note3`, qui représentent les notes obtenues sur 20.
+
+La fonction doit retourner la moyenne des trois notes.
+
+Exemples d'appels de la fonction :
+- `calculer_moyenne(15, 18, 17)` doit retourner `16.666666666666668`
+- `calculer_moyenne(10, 12, 14)` doit retourner `12.0`
+
+---
+
+## Code de base
+```python
+# Écrivez votre fonction ici
+def calculer_moyenne(note1, note2, note3):
+    # Calculer la moyenne des trois notes
+    moyenne = (note1 + note2 + note3) / 3
+    return moyenne
+
+# Exemples d'utilisation de la fonction
+print(calculer_moyenne(15, 18, 17))
+print(calculer_moyenne(10, 12, 14))
+```
+
+---
+
+## Solution
+```python
+def calculer_moyenne(note1, note2, note3):
+    moyenne = (note1 + note2 + note3) / 3
+    return moyenne
+
+# Exemples d'utilisation de la fonction
+print(calculer_moyenne(15, 18, 17))  # Doit afficher 16.666666666666668
+print(calculer_moyenne(10, 12, 14))  # Doit afficher 12.0
+```
+
+---
+
+## Explication
+### Rôle de la fonction
+La fonction `calculer_moyenne` permet de calculer la moyenne de trois notes données en paramètres. Elle prend trois notes en entrée et retourne leur moyenne.
+
+### Rôle des paramètres
+Les paramètres `note1`, `note2` et `note3` représentent les notes obtenues par un élève sur trois critères différents. Ces notes sont utilisées pour calculer la moyenne.
+
+### Valeur retournée
+La fonction retourne la moyenne des trois notes. Cette moyenne est calculée en additionnant les trois notes et en divisant le résultat par 3.
+
+### Intérêt de la fonction
+La fonction `calculer_moyenne` est utile pour structurer le code et éviter de répéter le calcul de la moyenne à plusieurs endroits dans un programme. Elle permet également de réutiliser le même calcul pour différentes séries de notes, ce qui rend le code plus modulaire et plus facile à maintenir.

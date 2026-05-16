@@ -1,0 +1,146 @@
+Consignes
+
+## Calcul de l'aire d'un rectangle
+Un rectangle est une figure géométrique avec deux paires de côtés parallèles et égaux. Pour calculer l'aire d'un rectangle, on multiplie la longueur par la largeur. 
+
+Écrivez une fonction Python nommée `calculer_aire` qui prend deux paramètres :
+- `longueur` (la longueur du rectangle),
+- `largeur` (la largeur du rectangle).
+
+Cette fonction doit retourner l'aire du rectangle.
+
+Exemple d'utilisation de la fonction :
+- Appeler `calculer_aire(5, 3)` devrait retourner 15, car l'aire du rectangle est 5 * 3 = 15.
+
+### Étapes de développement
+1. Commencez par définir la fonction `calculer_aire` avec les paramètres `longueur` et `largeur`.
+2. À l'intérieur de la fonction, calculez l'aire en multipliant `longueur` par `largeur`.
+3. Retournez le résultat de ce calcul.
+
+### Code de base
+```python
+# Exemple de structure pour votre fonction
+def calculer_aire(longueur, largeur):
+    # A remplir par vous
+    pass
+
+# Appel de la fonction pour vérifier son fonctionnement
+print(calculer_aire(5, 3))  # Devrait afficher 15
+```
+
+### Solution
+
+```python
+def calculer_aire(longueur, largeur):
+    return longueur * largeur
+
+# Appel de la fonction pour vérifier son fonctionnement
+print(calculer_aire(5, 3))  # Devrait afficher 15
+```
+
+### Explication
+La fonction `calculer_aire` permet de calculer l'aire d'un rectangle à partir de sa longueur et de sa largeur. Elle est simple, modulaire et peut être réutilisée facilement dans un programme. Cette approche permet de séparer la logique de calcul de l'aire (fonction) du reste du programme, facilitant ainsi la maintenance et la compréhension du code. 
+
+L'utilisation de cette fonction dans le code de base montre comment l'appeler pour obtenir l'aire d'un rectangle. C'est un bon exemple de la modularité et de la réutilisabilité en programmation. 
+
+---
+
+## Exemple 2 – Variation avec étayage faible (demande explicite)
+
+Génère le même exercice qu'auparavant, mais avec un étayage faible.
+
+Consignes
+
+## Calcul de l'aire d'un rectangle (étayage faible)
+
+Un rectangle a une aire qui est le produit de sa longueur et de sa largeur. 
+
+Écrivez une fonction Python nommée `aire_rectangle` qui prend deux arguments : `longueur` et `largeur`. La fonction doit retourner l'aire du rectangle. 
+
+Exemple d'utilisation :
+- Appeler `aire_rectangle(5, 3)` doit retourner l'aire du rectangle, c'est-à-dire 5 * 3.
+
+### Étapes de développement (étayage faible)
+1. Définissez une fonction nommée `aire_rectangle` avec deux paramètres : `longueur` et `largeur`.
+2. Implémentez le calcul de l'aire en multipliant `longueur` par `largeur`.
+3. Assurez-vous que la fonction retourne le résultat.
+
+### Code de base (étayage faible)
+
+```python
+# Définissez ici la fonction aire_rectangle
+# Utilisez la multiplication pour calculer l'aire
+# N'oubliez pas de retourner le résultat
+```
+
+### Solution (étayage faible)
+
+```python
+def aire_rectangle(longueur, largeur):
+    return longueur * largeur
+
+# Appel de la fonction pour vérifier
+print(aire_rectangle(5, 3))  # Doit afficher 15
+```
+
+### Explication (étayage faible)
+
+La fonction `aire_rectangle` calcule l'aire d'un rectangle en multipliant sa longueur par sa largeur. Cette approche est simple et directe, mais sans explications supplémentaires, elle peut nécessiter une compréhension plus autonome des opérations mathématiques et de la structure des fonctions en Python.
+
+---
+
+## Exemple 3 – Série d’exercices progressive
+
+Génère une série de 3 exercices progressifs sur les fonctions en Python, avec un contexte narratif simple.
+
+### Exercice 1 : Salutations
+
+**Objectif** : Introduire la notion de fonction en Python avec un contexte simple (salutations).
+
+**Consignes** :
+
+Écrivez une fonction Python nommée `saluer` qui prend un nom en paramètre et retourne un message de salutation personnalisé.
+
+Exemple d'utilisation :
+- Appeler `saluer("Alice")` devrait retourner "Bonjour, Alice !".
+
+### Exercice 2 : Conversion de température
+
+**Objectif** : Appliquer la notion de fonction à un contexte différent (conversion de température).
+
+**Consignes** :
+
+Écrivez une fonction Python nommée `converter_celsius_to_fahrenheit` qui prend une température en degrés Celsius et retourne la température équivalente en degrés Fahrenheit.
+
+La formule de conversion est : \( \text{Fahrenheit} = (\text{Celsius} \times 1.8) + 32 \).
+
+Exemple d'utilisation :
+- Appeler `converter_celsius_to_fahrenheit(30)` devrait retourner 86.0, car 30°C est équivalent à 86.0°F.
+
+### Exercice 3 : Calculeur de superficie
+
+**Objectif** : Approfondir l’usage des fonctions avec un contexte géométrique (calcul de superficie).
+
+**Consignes** :
+
+Écrivez une fonction Python nommée `calculer_superficie` qui prend deux paramètres : la longueur et la largeur d’une figure (par défaut, on considérera que c’est un rectangle), et retourne sa superficie.
+
+Exemple d'utilisation (si la figure est un rectangle) :
+- Appeler `calculer_superficie(5, 3)` devrait retourner 15, comme dans l’exemple précédent.
+
+**Code de base** (exercice 3) :
+```python
+# Définissez ici la fonction calculer_superficie
+# Utilisez la formule pour calculer la superficie
+# N'oubliez pas de retourner le résultat
+```
+
+### Solution (exercice 3) :
+```python
+def calculer_superficie(longueur, largeur):
+    return longueur * largeur
+```
+
+---
+
+Ces exemples montrent comment adapter les exercices selon différents critères (étayage, contexte, progression pédagogique). Chaque exercice suit la structure obligatoire définie dans le prompt système.

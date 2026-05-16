@@ -1,0 +1,164 @@
+---
+title: "Série d'exercices : les fonctions en Python"
+format: html
+---
+
+## Consignes
+
+Cette série de 3 exercices te propose de découvrir et pratiquer les fonctions en Python à travers des situations de la vie courante liées à une boulangerie. Chaque exercice te permettra de progresser un peu plus en autonomie.
+
+---
+
+# Exercice 1 : Le prix d'une baguette
+
+## Consignes
+
+Dans une boulangerie, le boulanger veut un petit programme qui affiche le prix total de plusieurs baguettes achetées par un client. Une baguette coûte 1.20 CHF.
+
+Tu dois écrire une fonction nommée `prix_baguettes` qui prend en paramètre le nombre de baguettes achetées (`nombre`) et qui retourne le prix total à payer.
+
+Étapes à suivre :
+
+1. Définis une fonction appelée `prix_baguettes` qui prend un paramètre `nombre`.
+2. À l'intérieur de la fonction, calcule le prix total en multipliant `nombre` par `1.20`.
+3. Stocke le résultat dans une variable appelée `total`.
+4. Retourne la variable `total` avec le mot-clé `return`.
+5. Teste ta fonction en l'appelant avec différentes valeurs et affiche les résultats avec `print`.
+
+Résultats attendus :
+
+```
+Prix pour 1 baguette(s) : 1.2 CHF
+Prix pour 3 baguette(s) : 3.5999999999999996 CHF
+Prix pour 5 baguette(s) : 6.0 CHF
+```
+
+## Scaffold
+```python
+# Définis ici la fonction prix_baguettes qui prend un paramètre nombre
+# À l'intérieur, calcule le prix total (nombre * 1.20) et retourne-le
+
+
+# Exemples d'appels de la fonction (à décommenter une fois la fonction écrite)
+# print("Prix pour 1 baguette(s) :", prix_baguettes(1), "CHF")
+# print("Prix pour 3 baguette(s) :", prix_baguettes(3), "CHF")
+# print("Prix pour 5 baguette(s) :", prix_baguettes(5), "CHF")
+```
+
+## Solution
+```python
+# Définition de la fonction qui calcule le prix de plusieurs baguettes
+def prix_baguettes(nombre):
+    # Calcul du prix total : nombre de baguettes multiplié par le prix unitaire
+    total = nombre * 1.20
+    # On retourne le résultat
+    return total
+
+# Appels de la fonction avec différentes valeurs
+print("Prix pour 1 baguette(s) :", prix_baguettes(1), "CHF")
+print("Prix pour 3 baguette(s) :", prix_baguettes(3), "CHF")
+print("Prix pour 5 baguette(s) :", prix_baguettes(5), "CHF")
+```
+
+## Explication
+
+Dans cet exercice, tu as écrit ta première fonction :
+
+- **Nom de la fonction** : `prix_baguettes`, il décrit clairement ce que fait la fonction.
+- **Paramètre** : `nombre`, c'est l'information que la fonction reçoit en entrée (ici le nombre de baguettes).
+- **Corps de la fonction** : la ligne `total = nombre * 1.20` effectue le calcul du prix total.
+- **Valeur retournée** : le mot-clé `return` renvoie le résultat (`total`) à l'endroit où la fonction a été appelée.
+
+**À quoi sert une fonction ?** Une fonction permet d'isoler un calcul ou une action dans un bloc réutilisable. Ici, au lieu de réécrire le calcul `nombre * 1.20` plusieurs fois dans le programme, on l'écrit une seule fois dans la fonction, puis on peut l'appeler autant de fois qu'on veut avec différentes valeurs. C'est ce qu'on appelle la **modularité** et la **réutilisation** du code.
+
+---
+
+# Exercice 2 : Le rendu de monnaie
+
+## Consignes
+
+Toujours à la boulangerie, le boulanger aimerait un programme qui calcule la monnaie à rendre à un client. Le client donne une certaine somme d'argent et paie un montant précis : la fonction doit retourner la différence.
+
+Écris une fonction nommée `calculer_monnaie` qui prend deux paramètres : `somme_donnee` (l'argent donné par le client) et `montant_a_payer` (le prix à payer). Elle retourne la monnaie à rendre.
+
+Instructions générales :
+
+1. Définis la fonction `calculer_monnaie` avec ses deux paramètres.
+2. Calcule la monnaie à rendre et retourne le résultat.
+3. Teste la fonction avec au moins trois appels différents et affiche les résultats.
+
+Résultats attendus :
+
+```
+Monnaie à rendre : 3.5 CHF
+Monnaie à rendre : 0.8 CHF
+Monnaie à rendre : 12.5 CHF
+```
+
+## Scaffold
+```python
+# Définis la fonction calculer_monnaie avec deux paramètres : somme_donnee et montant_a_payer
+
+
+# Exemple d'appel de la fonction
+print("Monnaie à rendre :", calculer_monnaie(10, 6.5), "CHF")
+```
+
+## Solution
+```python
+# Fonction qui calcule la monnaie à rendre
+def calculer_monnaie(somme_donnee, montant_a_payer):
+    monnaie = somme_donnee - montant_a_payer
+    return monnaie
+
+# Tests de la fonction avec différentes valeurs
+print("Monnaie à rendre :", calculer_monnaie(10, 6.5), "CHF")
+print("Monnaie à rendre :", calculer_monnaie(5, 4.2), "CHF")
+print("Monnaie à rendre :", calculer_monnaie(20, 7.5), "CHF")
+```
+
+## Explication
+
+Cette fonction utilise **deux paramètres** : `somme_donnee` et `montant_a_payer`. Lors de l'appel, l'ordre des arguments est important : le premier correspond à `somme_donnee`, le second à `montant_a_payer`.
+
+La fonction calcule la différence entre les deux valeurs et la retourne grâce au mot-clé `return`. On peut ensuite appeler `calculer_monnaie` autant de fois que nécessaire avec des valeurs différentes, sans avoir à réécrire le calcul à chaque fois.
+
+---
+
+# Exercice 3 : Le coût d'une commande
+
+## Consignes
+
+Un client commande à la boulangerie un certain nombre de croissants et un certain nombre de pains au chocolat. Un croissant coûte 1.50 CHF et un pain au chocolat coûte 1.80 CHF.
+
+Écris une fonction qui retourne le prix total de la commande, puis teste-la avec plusieurs commandes différentes. Affiche les résultats de manière lisible.
+
+Résultats attendus (exemples) :
+
+```
+Total de la commande : 8.1 CHF
+Total de la commande : 15.0 CHF
+Total de la commande : 5.1 CHF
+```
+
+## Scaffold
+```python
+
+```
+
+## Solution
+```python
+def prix_commande(nb_croissants, nb_pains_chocolat):
+    total = nb_croissants * 1.50 + nb_pains_chocolat * 1.80
+    return total
+
+print("Total de la commande :", prix_commande(3, 2), "CHF")
+print("Total de la commande :", prix_commande(4, 5), "CHF")
+print("Total de la commande :", prix_commande(2, 1.5 / 1.5), "CHF")
+```
+
+## Explication
+
+La fonction `prix_commande` prend deux paramètres (`nb_croissants` et `nb_pains_chocolat`), calcule le prix total à partir des deux prix unitaires, et retourne le résultat.
+
+Cet exercice illustre parfaitement l'intérêt des fonctions : on définit **une seule fois** la logique de calcul, puis on peut l'utiliser autant de fois qu'on le souhaite avec des valeurs différentes. Si le prix d'un croissant ou d'un pain au chocolat change, il suffit de modifier la valeur dans la fonction, et tous les appels utiliseront automatiquement le nouveau prix. C'est ce qui rend le code **modulaire**, **lisible** et **facile à maintenir**.

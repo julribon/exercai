@@ -1,0 +1,196 @@
+Voici une série progressive de 3 exercices sur les fonctions en Python, avec un contexte de la vie courante (gestion d'une épicerie) et une diminution progressive de l'étayage.
+
+---
+
+## Exercice 1 : Calcul du prix total d'un produit (Introduction - Étayage fort)
+
+### Consignes
+**Contexte :**
+Dans une épicerie, chaque produit a un prix unitaire et une quantité achetée. Pour faciliter les calculs, le gérant souhaite créer une fonction qui calcule automatiquement le prix total d'un produit (prix unitaire × quantité).
+
+**Consigne générale :**
+Écris une fonction `calculer_prix_total` qui prend en entrée le prix unitaire d'un produit et la quantité achetée, puis retourne le prix total.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_prix_total` avec deux paramètres : `prix_unitaire` (float) et `quantite` (int).
+2. Calcule le prix total en multipliant `prix_unitaire` par `quantite`.
+3. Retourne le résultat du calcul.
+4. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_prix_total(2.5, 3)` doit retourner `7.5` (car 2.5 × 3 = 7.5).
+- `calculer_prix_total(1.2, 5)` doit retourner `6.0` (car 1.2 × 5 = 6.0).
+
+---
+
+### Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_prix_total(2.5, 3))  # Doit afficher 7.5
+print(calculer_prix_total(1.2, 5))  # Doit afficher 6.0
+
+# À toi de compléter la fonction !
+def calculer_prix_total(prix_unitaire, quantite):
+    # Calcule le prix total ici
+    # Retourne le résultat
+    pass
+```
+
+---
+
+### Solution
+```python
+def calculer_prix_total(prix_unitaire, quantite):
+    prix_total = prix_unitaire * quantite
+    return prix_total
+
+# Appels de la fonction pour tester
+print(calculer_prix_total(2.5, 3))  # Affiche 7.5
+print(calculer_prix_total(1.2, 5))  # Affiche 6.0
+```
+
+---
+
+### Explication
+- **Rôle de la fonction :** La fonction `calculer_prix_total` permet de calculer automatiquement le coût total d'un produit en multipliant son prix unitaire par la quantité achetée.
+- **Paramètres :**
+  - `prix_unitaire` (float) : le prix d'une unité du produit.
+  - `quantite` (int) : le nombre d'unités achetées.
+- **Valeur retournée :** Le prix total (float) du produit pour la quantité donnée.
+- **Intérêt :** Cette fonction évite de répéter le calcul manuellement et peut être réutilisée pour différents produits.
+
+---
+
+## Exercice 2 : Calcul du prix avec réduction (Entraînement - Étayage moyen)
+
+### Consignes
+**Contexte :**
+L'épicerie propose une réduction de 10% sur certains produits. Le gérant souhaite maintenant une fonction qui calcule le prix total après réduction.
+
+**Consigne générale :**
+Écris une fonction `calculer_prix_reduit` qui prend en entrée le prix unitaire d'un produit, la quantité achetée et un booléen `reduction` (True si une réduction de 10% s'applique, False sinon). La fonction doit retourner le prix total après réduction si applicable.
+
+**Étapes :**
+1. Définis une fonction `calculer_prix_reduit` avec trois paramètres : `prix_unitaire` (float), `quantite` (int) et `reduction` (bool).
+2. Calcule d'abord le prix total sans réduction (comme dans l'exercice 1).
+3. Si `reduction` est True, applique une réduction de 10% au prix total.
+4. Retourne le prix final.
+5. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_prix_reduit(2.5, 3, True)` doit retourner `6.75` (car 7.5 × 0.9 = 6.75).
+- `calculer_prix_reduit(1.2, 5, False)` doit retourner `6.0` (pas de réduction).
+
+---
+
+### Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_prix_reduit(2.5, 3, True))   # Doit afficher 6.75
+print(calculer_prix_reduit(1.2, 5, False))  # Doit afficher 6.0
+
+# À toi de compléter la fonction !
+def calculer_prix_reduit(prix_unitaire, quantite, reduction):
+    # Calcule le prix total sans réduction
+    # Applique la réduction si nécessaire
+    # Retourne le prix final
+    pass
+```
+
+---
+
+### Solution
+```python
+def calculer_prix_reduit(prix_unitaire, quantite, reduction):
+    prix_total = prix_unitaire * quantite
+    if reduction:
+        prix_total = prix_total * 0.9
+    return prix_total
+
+# Appels de la fonction pour tester
+print(calculer_prix_reduit(2.5, 3, True))   # Affiche 6.75
+print(calculer_prix_reduit(1.2, 5, False))  # Affiche 6.0
+```
+
+---
+
+### Explication
+- **Rôle de la fonction :** La fonction `calculer_prix_reduit` étend la fonction précédente en ajoutant une réduction de 10% si le paramètre `reduction` est True.
+- **Paramètres :**
+  - `prix_unitaire` (float) : le prix d'une unité du produit.
+  - `quantite` (int) : le nombre d'unités achetées.
+  - `reduction` (bool) : indique si une réduction de 10% s'applique.
+- **Valeur retournée :** Le prix total (float) après application éventuelle de la réduction.
+- **Intérêt :** Cette fonction montre comment une fonction peut être adaptée pour gérer des cas plus complexes tout en restant simple et réutilisable.
+
+---
+
+## Exercice 3 : Calcul du prix avec options (Approfondissement - Étayage faible)
+
+### Consignes
+**Contexte :**
+L'épicerie souhaite maintenant proposer deux types de réductions : une réduction standard de 10% ou une réduction spéciale de 20%. Le gérant a besoin d'une fonction plus flexible pour calculer le prix total.
+
+**Consigne générale :**
+Écris une fonction `calculer_prix_flexible` qui prend en entrée le prix unitaire d'un produit, la quantité achetée et un entier `type_reduction` (0 pour aucune réduction, 1 pour 10%, 2 pour 20%). La fonction doit retourner le prix total après application de la réduction choisie.
+
+**Étapes :**
+1. Définis une fonction `calculer_prix_flexible` avec trois paramètres : `prix_unitaire` (float), `quantite` (int) et `type_reduction` (int).
+2. Calcule le prix total sans réduction.
+3. Selon la valeur de `type_reduction`, applique la réduction correspondante :
+   - 0 : pas de réduction.
+   - 1 : réduction de 10%.
+   - 2 : réduction de 20%.
+4. Retourne le prix final.
+5. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_prix_flexible(2.5, 3, 1)` doit retourner `6.75` (réduction de 10%).
+- `calculer_prix_flexible(1.2, 5, 2)` doit retourner `4.8` (réduction de 20%).
+- `calculer_prix_flexible(3.0, 2, 0)` doit retourner `6.0` (pas de réduction).
+
+---
+
+### Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_prix_flexible(2.5, 3, 1))  # Doit afficher 6.75
+print(calculer_prix_flexible(1.2, 5, 2))  # Doit afficher 4.8
+print(calculer_prix_flexible(3.0, 2, 0))  # Doit afficher 6.0
+
+# À toi de compléter la fonction !
+def calculer_prix_flexible(prix_unitaire, quantite, type_reduction):
+    # Calcule le prix total sans réduction
+    # Applique la réduction selon type_reduction
+    # Retourne le prix final
+    pass
+```
+
+---
+
+### Solution
+```python
+def calculer_prix_flexible(prix_unitaire, quantite, type_reduction):
+    prix_total = prix_unitaire * quantite
+    if type_reduction == 1:
+        prix_total = prix_total * 0.9
+    elif type_reduction == 2:
+        prix_total = prix_total * 0.8
+    return prix_total
+
+# Appels de la fonction pour tester
+print(calculer_prix_flexible(2.5, 3, 1))  # Affiche 6.75
+print(calculer_prix_flexible(1.2, 5, 2))  # Affiche 4.8
+print(calculer_prix_flexible(3.0, 2, 0))  # Affiche 6.0
+```
+
+---
+
+### Explication
+- **Rôle de la fonction :** La fonction `calculer_prix_flexible` généralise les deux exercices précédents en permettant de choisir entre trois options de réduction (aucune, 10%, 20%).
+- **Paramètres :**
+  - `prix_unitaire` (float) : le prix d'une unité du produit.
+  - `quantite` (int) : le nombre d'unités achetées.
+  - `type_reduction` (int) : indique le type de réduction à appliquer (0, 1 ou 2).
+- **Valeur retournée :** Le prix total (float) après application de la réduction choisie.
+- **Intérêt :** Cette fonction montre comment une fonction peut être conçue pour gérer plusieurs cas de figure tout en restant modulaire et réutilisable. Elle prépare également à l'utilisation de structures conditionnelles plus complexes.

@@ -1,0 +1,73 @@
+Voici un exercice unitaire sur les fonctions en Python, respectant les paramètres par défaut et le contexte géométrique demandé :
+
+---
+
+## Consignes
+
+### Calcul de l'aire d'un rectangle
+
+**Contexte :**
+En géométrie, calculer l'aire d'un rectangle est une opération courante. Plutôt que de répéter le même calcul plusieurs fois dans un programme, nous allons créer une fonction qui effectuera ce calcul pour nous.
+
+**Consigne générale :**
+Écris une fonction qui calcule l'aire d'un rectangle à partir de sa longueur et de sa largeur.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_aire_rectangle`.
+2. Cette fonction doit prendre deux paramètres : `longueur` et `largeur` (des nombres positifs).
+3. La fonction doit retourner l'aire du rectangle, calculée comme le produit de la longueur par la largeur.
+4. Teste ta fonction avec les exemples d'appels fournis ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_aire_rectangle(5, 3)` doit retourner `15`.
+- `calculer_aire_rectangle(7.5, 2)` doit retourner `15.0`.
+- `calculer_aire_rectangle(10, 10)` doit retourner `100`.
+
+---
+
+## Code de base
+
+```python
+# Appels de la fonction pour tester son bon fonctionnement
+print(calculer_aire_rectangle(5, 3))      # Doit afficher 15
+print(calculer_aire_rectangle(7.5, 2))    # Doit afficher 15.0
+print(calculer_aire_rectangle(10, 10))    # Doit afficher 100
+
+# À toi de définir la fonction calculer_aire_rectangle ci-dessous :
+```
+
+---
+
+## Solution
+
+```python
+def calculer_aire_rectangle(longueur, largeur):
+    return longueur * largeur
+
+# Appels de la fonction pour tester son bon fonctionnement
+print(calculer_aire_rectangle(5, 3))      # Affiche 15
+print(calculer_aire_rectangle(7.5, 2))    # Affiche 15.0
+print(calculer_aire_rectangle(10, 10))    # Affiche 100
+```
+
+---
+
+## Explication
+
+### Rôle de la fonction
+La fonction `calculer_aire_rectangle` permet de calculer l'aire d'un rectangle de manière réutilisable. Au lieu de répéter le calcul `longueur * largeur` à chaque fois que l'on en a besoin, on peut simplement appeler cette fonction avec les bonnes valeurs.
+
+### Rôle des paramètres
+- `longueur` : représente la longueur du rectangle (un nombre positif).
+- `largeur` : représente la largeur du rectangle (un nombre positif).
+Ces paramètres permettent à la fonction de s'adapter à n'importe quel rectangle, tant que ses dimensions sont fournies lors de l'appel.
+
+### Valeur retournée
+La fonction retourne le résultat du calcul `longueur * largeur`, c'est-à-dire l'aire du rectangle. Ce résultat peut ensuite être utilisé dans le programme (par exemple, affiché, stocké dans une variable, etc.).
+
+### Intérêt de la fonction
+- **Modularité** : Le calcul de l'aire est isolé dans une fonction, ce qui rend le code plus clair et plus facile à maintenir.
+- **Réutilisation** : La fonction peut être appelée autant de fois que nécessaire, avec des valeurs différentes, sans avoir à réécrire le calcul.
+- **Abstraction** : L'utilisateur de la fonction n'a pas besoin de savoir comment le calcul est effectué, il suffit de connaître son rôle et ses paramètres.
+
+---

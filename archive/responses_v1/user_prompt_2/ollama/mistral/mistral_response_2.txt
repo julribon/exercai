@@ -1,0 +1,32 @@
+ ## Exercices : Création d'une fonction "moyenne" pour calculer la moyenne d'un ensemble de nombres
+
+### 1. Consignes
+
+Calculez une fonction `moyenne()` en Python qui prend un nombre arbitraire de paramètres numériques et renvoie leur moyenne. Les arguments peuvent être donnés dans l'ordre ou pas.
+
+Lorsque vous appelez la fonction, elle devrait afficher son résultat avec une précision de 2 chiffres après la virgule :
+```python
+moyenne(4, 5, 6) # doit afficher "La moyenne est 5.00"
+```
+La fonction doit également être capable de traiter au moins 3 nombres. Si vous lui passez un nombre insuffisant ou trop élevé d'arguments, elle devrait renvoyer une erreur claire et utile.
+
+### 2. Code de base
+```python
+def moyenne(*args):
+    # TODO : Définir la fonction moyenne() avec le code adapté aux consignes
+    pass
+
+# Test du code de base (ne pas modifier)
+moyenne(4, 5, 6)
+```
+### 3. Solution
+```python
+def moyenne(*args):
+    total = sum(args)
+    return round(total / len(args), 2)
+
+# Test du code de base (ne pas modifier)
+moyenne(4, 5, 6)
+```
+### 4. Explication
+La fonction `moyenne()` prend un nombre arbitraire d'arguments numériques et les utilise pour calculer leur moyenne. Elle utilise la fonction built-in `sum()` pour accumuler la somme des arguments puis utilise `len(args)` pour connaître le nombre d'arguments passés afin de faire la division finalement. Le résultat est arrondi à 2 décimales avec la fonction built-in `round()`. La fonction peut être appelée avec un nombre arbitraire d'arguments et sera capable de calculer leur moyenne correctement, en affichant le résultat avec une précision de 2 chiffres après la virgule.

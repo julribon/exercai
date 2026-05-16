@@ -1,0 +1,37 @@
+---
+title: "Calculer la vitesse moyenne d'un objet en mouvement"
+format: html
+---
+
+## Consignes
+Écrivez une fonction en Python qui calcule la vitesse moyenne d'un objet en mouvement.
+
+La vitesse moyenne est définie comme le rapport entre la distance parcourue et le temps mis pour parcourir cette distance.
+
+Voici deux exemples de résultats attendus :
+- Si la distance est de 100 km et le temps de 2 heures, la vitesse moyenne est de 50 km/h.
+- Si la distance est de 150 mètres et le temps de 10 secondes, la vitesse moyenne est de 15 m/s.
+
+## Scaffold
+```python
+```
+
+## Solution
+```python
+def calculer_vitesse_moyenne(distance, temps):
+    vitesse = distance / temps
+    return vitesse
+
+# Exemples d'appels de la fonction
+print(calculer_vitesse_moyenne(100, 2))  # Affiche 50.0
+print(calculer_vitesse_moyenne(150, 10)) # Affiche 15.0
+```
+
+## Explication
+La fonction `calculer_vitesse_moyenne` prend deux paramètres en entrée :
+- `distance` : la distance parcourue par l'objet (en kilomètres ou mètres),
+- `temps` : le temps mis pour parcourir cette distance (en heures ou secondes).
+
+Dans le corps de la fonction, on calcule la vitesse moyenne en divisant la distance par le temps (`distance / temps`). Le résultat de ce calcul est ensuite retourné par la fonction grâce à l'instruction `return`.
+
+Pour utiliser cette fonction, on l'appelle en lui passant les valeurs des arguments nécessaires, comme montré dans les exemples. Cela permet de réutiliser facilement le calcul de la vitesse moyenne dans différents contextes sans avoir à réécrire le code.

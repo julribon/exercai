@@ -1,0 +1,126 @@
+## Consignes
+
+### Calculer l'indice de masse corporelle (IMC)
+
+#### Contexte
+
+En sciences de la vie, l'indice de masse corporelle (IMC) est un indicateur utilisé pour estimer la corpulence d'une personne à partir de sa masse et de sa taille. Il est calculé à l'aide d'une formule simple et permet de comparer rapidement plusieurs individus entre eux.
+
+Dans cet exercice, tu vas écrire un programme qui calcule l'IMC de plusieurs personnes et affiche les résultats.
+
+---
+
+#### Consigne générale
+
+Écris une fonction nommée `calculer_imc` qui prend en paramètres la masse et la taille d'une personne, et qui retourne son IMC arrondi à deux décimales. Tu utiliseras ensuite cette fonction plusieurs fois dans ton programme pour calculer et afficher l'IMC de différentes personnes.
+
+---
+
+#### Étapes de développement
+
+1. **Définir la fonction `calculer_imc`**
+   - La fonction reçoit deux informations : la masse d'une personne (en kilogrammes) et sa taille (en mètres).
+   - Elle calcule l'IMC selon la formule suivante : la masse divisée par le carré de la taille.
+   - Elle retourne le résultat arrondi à deux décimales.
+
+2. **Utiliser la fonction dans le programme**
+   - Appelle la fonction pour calculer l'IMC de trois personnes différentes.
+   - Affiche pour chaque personne son prénom et son IMC calculé.
+
+---
+
+#### Résultat attendu
+
+Pour les données suivantes :
+
+| Prénom | Masse (kg) | Taille (m) |
+|--------|-----------|------------|
+| Alice  | 60        | 1.65       |
+| Bob    | 90        | 1.80       |
+| Clara  | 55        | 1.70       |
+
+Le programme doit produire un affichage de ce type :
+
+```
+IMC de Alice : 22.04
+IMC de Bob : 27.78
+IMC de Clara : 19.03
+```
+
+---
+
+#### Exemples d'appels
+
+```python
+calculer_imc(60, 1.65)   # retourne 22.04
+calculer_imc(90, 1.80)   # retourne 27.78
+calculer_imc(55, 1.70)   # retourne 19.03
+```
+
+---
+
+## Code de base
+
+```python
+# Étape 1 : Définir la fonction calculer_imc
+# - paramètres : masse (float), taille (float)
+# - retourne : l'IMC arrondi à 2 décimales
+
+def calculer_imc(...):
+    imc = ...
+    return ...
+
+
+# Étape 2 : Appeler la fonction pour trois personnes et afficher les résultats
+
+print("IMC de Alice :", calculer_imc(...))
+print("IMC de Bob :", calculer_imc(...))
+print("IMC de Clara :", calculer_imc(...))
+```
+
+---
+
+## Solution
+
+```python
+# Définition de la fonction calculer_imc
+def calculer_imc(masse, taille):
+    imc = masse / (taille ** 2)
+    return round(imc, 2)
+
+
+# Appels de la fonction pour trois personnes
+print("IMC de Alice :", calculer_imc(60, 1.65))
+print("IMC de Bob :", calculer_imc(90, 1.80))
+print("IMC de Clara :", calculer_imc(55, 1.70))
+```
+
+---
+
+## Explication
+
+### Rôle de la fonction
+
+La fonction `calculer_imc` encapsule le calcul de l'indice de masse corporelle. Elle permet de regrouper dans un seul bloc nommé les opérations nécessaires à ce calcul, ce qui rend le programme plus lisible et mieux organisé.
+
+### Rôle des paramètres
+
+La fonction reçoit deux paramètres :
+- `masse` : la masse de la personne, exprimée en kilogrammes (type `float` ou `int`) ;
+- `taille` : la taille de la personne, exprimée en mètres (type `float`).
+
+Ces deux paramètres sont des valeurs d'entrée que l'on fournit à la fonction au moment de l'appel. Chaque appel peut transmettre des valeurs différentes, ce qui permet de calculer l'IMC de personnes distinctes sans réécrire la formule.
+
+### Valeur retournée
+
+La fonction retourne un nombre décimal (`float`) correspondant à l'IMC calculé, arrondi à deux décimales grâce à la fonction built-in `round()`. Ce résultat peut ensuite être utilisé directement dans une instruction `print()` ou stocké dans une variable.
+
+### Intérêt du point de vue de la modularité et de la réutilisation
+
+Sans fonction, il faudrait réécrire la formule de calcul à chaque fois que l'on traite une nouvelle personne. Grâce à `calculer_imc`, la formule est définie **une seule fois** et peut être **appelée autant de fois que nécessaire**, avec des données différentes à chaque appel.
+
+Cela illustre deux propriétés fondamentales des fonctions :
+- la **modularité** : le calcul est isolé dans un bloc indépendant du reste du programme ;
+- la **réutilisation** : la même fonction sert pour Alice, Bob et Clara, sans duplication de code.
+
+Si la formule devait évoluer (par exemple pour changer le nombre de décimales), il suffirait de modifier la fonction en **un seul endroit**, et tous les appels bénéficieraient automatiquement de la modification.

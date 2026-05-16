@@ -1,0 +1,233 @@
+# Série progressive – Contexte : une petite cafétéria scolaire
+
+**Contexte commun** : Tu aides à créer les outils informatiques d'une cafétéria scolaire. Les exercices portent sur le calcul de prix et de factures pour les clients.
+
+**Objectif pédagogique commun** : écrire et utiliser une fonction simple avec paramètres et valeur de retour.
+
+---
+
+# Exercice 1 – Introduction (étayage fort)
+
+## Consignes
+
+### Titre : Calculer le prix total d'un menu
+
+### Contexte
+À la cafétéria de ton école, un menu se compose d'un plat et d'un dessert. La caissière doit calculer rapidement le prix total à payer par l'élève. Pour éviter les erreurs de calcul, tu vas créer une fonction qui fait cette addition automatiquement.
+
+### Consigne générale
+Écris une fonction qui reçoit le prix du plat et le prix du dessert, puis qui retourne le prix total du menu.
+
+### Étapes de développement
+1. Crée une fonction nommée `prix_menu`.
+2. Cette fonction doit recevoir **deux paramètres** :
+   - `prix_plat` : le prix du plat (un nombre à virgule, de type `float`),
+   - `prix_dessert` : le prix du dessert (un nombre à virgule, de type `float`).
+3. À l'intérieur de la fonction, calcule la somme des deux prix et stocke-la dans une variable `total`.
+4. Retourne la variable `total` avec le mot-clé `return`.
+5. En dehors de la fonction, appelle la fonction avec les exemples fournis et affiche les résultats avec `print`.
+
+### Nom de la fonction
+`prix_menu`
+
+### Ce que la fonction doit faire
+La fonction additionne le prix d'un plat et le prix d'un dessert, et renvoie le total à payer.
+
+### Résultat attendu
+La fonction retourne un nombre à virgule (`float`) représentant le prix total du menu.
+
+### Exemples d'appels
+- `prix_menu(8.50, 2.50)` retourne `11.0`
+- `prix_menu(7.00, 3.00)` retourne `10.0`
+- `prix_menu(9.90, 1.50)` retourne `11.4`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Définition de la fonction
+def prix_menu(prix_plat, prix_dessert):
+    # 1. Calcule la somme des deux prix
+    total = ...
+    # 2. Retourne le total
+    return ...
+
+# Appels de la fonction (à compléter)
+resultat1 = prix_menu(8.50, 2.50)
+print("Menu 1 :", resultat1, "CHF")
+
+resultat2 = prix_menu(7.00, 3.00)
+print("Menu 2 :", resultat2, "CHF")
+
+resultat3 = prix_menu(9.90, 1.50)
+print("Menu 3 :", resultat3, "CHF")
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+def prix_menu(prix_plat, prix_dessert):
+    total = prix_plat + prix_dessert
+    return total
+
+resultat1 = prix_menu(8.50, 2.50)
+print("Menu 1 :", resultat1, "CHF")
+
+resultat2 = prix_menu(7.00, 3.00)
+print("Menu 2 :", resultat2, "CHF")
+
+resultat3 = prix_menu(9.90, 1.50)
+print("Menu 3 :", resultat3, "CHF")
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+- **Rôle de la fonction** : `prix_menu` calcule le prix total d'un menu composé d'un plat et d'un dessert.
+- **Rôle des paramètres** :
+  - `prix_plat` représente le prix du plat principal,
+  - `prix_dessert` représente le prix du dessert.
+- **Valeur retournée** : un nombre à virgule (`float`) correspondant à la somme des deux prix.
+- **Intérêt de la fonction** : une fois définie, elle peut être réutilisée autant de fois que nécessaire, pour n'importe quelle combinaison de plat et de dessert. On évite ainsi de réécrire le calcul à chaque nouveau client.
+
+================================================================================
+
+# Exercice 2 – Entraînement (étayage moyen)
+
+## Consignes
+
+### Titre : Appliquer une réduction élève
+
+### Contexte
+La cafétéria propose une réduction aux élèves : ils paient un certain pourcentage en moins sur le prix total de leur menu. Tu dois écrire une fonction qui calcule le prix final à payer après application de la réduction.
+
+### Consigne générale
+Écris une fonction qui reçoit un prix initial et un pourcentage de réduction, puis qui retourne le prix final à payer.
+
+### Étapes de développement
+1. Définis une fonction nommée `prix_avec_reduction` qui prend deux paramètres : le prix initial et le pourcentage de réduction.
+2. Calcule le montant de la réduction, puis le prix final.
+3. Retourne le prix final.
+4. Teste la fonction avec les exemples fournis.
+
+### Nom de la fonction
+`prix_avec_reduction`
+
+### Ce que la fonction doit faire
+La fonction applique un pourcentage de réduction à un prix donné et retourne le prix réduit.
+
+### Résultat attendu
+Un nombre à virgule (`float`) représentant le prix à payer après réduction.
+
+### Exemples d'appels
+- `prix_avec_reduction(10.0, 10)` retourne `9.0` (10 % de réduction sur 10 CHF)
+- `prix_avec_reduction(20.0, 25)` retourne `15.0`
+- `prix_avec_reduction(8.0, 50)` retourne `4.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Définis ta fonction ici
+def prix_avec_reduction(...):
+    ...
+
+# Tests
+print(prix_avec_reduction(10.0, 10))
+print(prix_avec_reduction(20.0, 25))
+print(prix_avec_reduction(8.0, 50))
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+def prix_avec_reduction(prix, pourcentage):
+    reduction = prix * pourcentage / 100
+    prix_final = prix - reduction
+    return prix_final
+
+print(prix_avec_reduction(10.0, 10))
+print(prix_avec_reduction(20.0, 25))
+print(prix_avec_reduction(8.0, 50))
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+- **Rôle de la fonction** : `prix_avec_reduction` calcule le prix à payer après application d'un pourcentage de réduction.
+- **Rôle des paramètres** :
+  - `prix` : le prix initial avant réduction,
+  - `pourcentage` : le pourcentage de réduction (ex. `10` pour 10 %).
+- **Valeur retournée** : le prix final, après que la réduction a été soustraite du prix initial.
+- **Intérêt de la fonction** : la réduction pouvant varier (10 %, 25 %, 50 % les jours de promotion), la fonction permet d'ajuster le calcul sans réécrire la formule. Cela rend le programme plus modulaire et plus facile à maintenir.
+
+================================================================================
+
+# Exercice 3 – Approfondissement (étayage faible)
+
+## Consignes
+
+### Titre : Calculer la monnaie à rendre
+
+### Contexte
+À la caisse de la cafétéria, le client paie sa commande en donnant un billet ou une somme d'argent. La caissière doit lui rendre la monnaie. Écris une fonction qui automatise ce calcul, en tenant compte d'une éventuelle réduction appliquée au prix.
+
+### Consigne générale
+Écris une fonction qui calcule la monnaie à rendre au client, à partir du prix du menu, du pourcentage de réduction accordé, et de la somme donnée par le client.
+
+### Nom de la fonction
+`monnaie_a_rendre`
+
+### Ce que la fonction doit faire
+La fonction doit appliquer la réduction sur le prix du menu, puis calculer la différence entre la somme donnée par le client et le prix final. Elle retourne la monnaie à rendre.
+
+### Résultat attendu
+Un nombre à virgule (`float`) représentant la monnaie à rendre au client.
+
+### Exemples d'appels
+- `monnaie_a_rendre(10.0, 10, 20.0)` retourne `11.0`
+- `monnaie_a_rendre(15.0, 0, 20.0)` retourne `5.0`
+- `monnaie_a_rendre(8.0, 25, 10.0)` retourne `4.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# À toi de jouer : écris la fonction et teste-la avec les exemples donnés.
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+def monnaie_a_rendre(prix, pourcentage, somme_donnee):
+    prix_final = prix - (prix * pourcentage / 100)
+    monnaie = somme_donnee - prix_final
+    return monnaie
+
+print(monnaie_a_rendre(10.0, 10, 20.0))
+print(monnaie_a_rendre(15.0, 0, 20.0))
+print(monnaie_a_rendre(8.0, 25, 10.0))
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+- **Rôle de la fonction** : `monnaie_a_rendre` calcule, en une seule opération, la monnaie qu'il faut rendre au client après application d'une éventuelle réduction sur le prix.
+- **Rôle des paramètres** :
+  - `prix` : le prix initial du menu,
+  - `pourcentage` : le pourcentage de réduction accordé (peut être `0` si aucune réduction),
+  - `somme_donnee` : le montant payé par le client.
+- **Valeur retournée** : la monnaie à rendre, sous forme de `float`.
+- **Intérêt de la fonction** : cette fonction combine plusieurs étapes de calcul (réduction puis rendu de monnaie) dans un seul outil réutilisable. Elle illustre l'un des principaux avantages des fonctions : **encapsuler une logique complète** pour pouvoir l'appeler simplement à chaque nouvelle transaction, sans dupliquer le code.

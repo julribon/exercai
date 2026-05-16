@@ -1,0 +1,318 @@
+## Consignes - Exercice 1 : Introduction à la fonction "calculerSurface"
+
+### Objectif
+
+Apprendre à définir et utiliser une fonction simple en Python pour calculer l'aire d'un rectangle.
+
+### Consignes
+
+1. **Définir une fonction** nommée `calculerSurface` qui prend deux paramètres :
+   - `longueur` : la longueur du rectangle.
+   - `largeur` : la largeur du rectangle.
+   
+2. **La fonction doit retourner** la surface (aire) du rectangle. 
+   La formule pour calculer l'aire est `longueur * largeur`.
+
+3. **Écrivez un programme** en Python qui :
+   - Définit la fonction `calculerSurface`.
+   - Appelle cette fonction avec deux exemples d'appels pour vérifier son bon fonctionnement.
+   - Affiche les résultats des appels.
+
+### Exemples d'appels de la fonction
+
+- Appel 1 : 
+  - Longueur = 5, Largeur = 3
+  - Résultat attendu : 15
+
+- Appel 2 : 
+  - Longueur = 7, Largeur = 2
+  - Résultat attendu : 14
+
+### Code de base
+
+```python
+# Définition de la fonction
+def calculerSurface(longueur, largeur):
+    # Votre code ici
+    pass
+
+# Appels de la fonction pour vérification
+resultat1 = calculerSurface(5, 3)
+resultat2 = calculerSurface(7, 2)
+
+# Affichage des résultats
+print("Aire avec longueur = 5 et largeur = 3 :", resultat1)
+print("Aire avec longueur = 7 et largeur = 2 :", resultat2)
+```
+
+---
+
+## Solution - Exercice 1
+
+```python
+# Définition de la fonction
+def calculerSurface(longueur, largeur):
+    return longueur * largeur
+
+# Appels de la fonction pour vérification
+resultat1 = calculerSurface(5, 3)
+resultat2 = calculerSurface(7, 2)
+
+# Affichage des résultats
+print("Aire avec longueur = 5 et largeur = 3 :", resultat1)
+print("Aire avec longueur = 7 et largeur = 2 :", resultat2)
+```
+
+### Explication
+
+- La fonction `calculerSurface` prend deux paramètres, `longueur` et `largeur`, et retourne leur produit.
+- L'exemple montre comment utiliser la fonction avec des valeurs spécifiques et afficher les résultats.
+- C'est un exemple simple pour comprendre comment définir et utiliser une fonction en Python.
+
+---
+
+## Consignes - Exercice 2 : Entraînement avec la fonction "calculerSurface"
+
+### Objectif
+
+Approfondir l'utilisation de la fonction `calculerSurface` en ajoutant une validation des paramètres.
+
+### Consignes
+
+1. **Modifiez la fonction `calculerSurface`** pour qu'elle :
+   - Vérifie si `longueur` et `largeur` sont des nombres positifs (non nuls).
+   - Si un paramètre est négatif ou nul, la fonction doit lever une exception `ValueError` avec un message approprié.
+   - Sinon, elle retourne la surface calculée.
+
+2. **Écrivez un programme** en Python qui :
+   - Définit la fonction `calculerSurface` avec la validation des paramètres.
+   - Appelle la fonction avec plusieurs exemples, incluant des valeurs invalides pour tester la validation.
+   - Affiche les résultats des appels valides et les exceptions levées pour les appels invalides.
+
+### Exemples d'appels de la fonction
+
+- Appel 1 : 
+  - Longueur = 5, Largeur = 3
+  - Résultat attendu : 15
+
+- Appel 2 : 
+  - Longueur = 7, Largeur = 2
+  - Résultat attendu : 14
+
+- Appel 3 : 
+  - Longueur = 0, Largeur = 5
+  - Résultat attendu : Une exception `ValueError` avec message "Les longueurs et largeurs doivent être positives."
+
+- Appel 4 : 
+  - Longueur = -3, Largeur = 5
+  - Résultat attendu : Une exception `ValueError` avec message "Les longueurs et largeurs doivent être positives."
+
+### Code de base
+
+```python
+# Définition de la fonction
+def calculerSurface(longueur, largeur):
+    if longueur <= 0 or largeur <= 0:
+        raise ValueError("Les longueurs et largeurs doivent être positives.")
+    return longueur * largeur
+
+# Appels de la fonction pour vérification
+try:
+    resultat1 = calculerSurface(5, 3)
+    resultat2 = calculerSurface(7, 2)
+    resultat3 = calculerSurface(0, 5)
+    resultat4 = calculerSurface(-3, 5)
+except ValueError as e:
+    print(f"Erreur : {e}")
+
+# Affichage des résultats valides
+if resultat1 is not None and resultat2 is not None:
+    print("Aires valides :")
+    print("Aire avec longueur = 5 et largeur = 3 :", resultat1)
+    print("Aire avec longueur = 7 et largeur = 2 :", resultat2)
+else:
+    print("Aucun appel valide n'a été effectué.")
+
+# Affichage des exceptions
+print("Exceptions levées :")
+print(f"Appel 3 : {resultat3} (Exception : {e})")
+print(f"Appel 4 : {resultat4} (Exception : {e})")
+```
+
+---
+
+## Solution - Exercice 2
+
+```python
+# Définition de la fonction avec validation des paramètres
+def calculerSurface(longueur, largeur):
+    if longueur <= 0 or largeur <= 0:
+        raise ValueError("Les longueurs et largeurs doivent être positives.")
+    return longueur * largeur
+
+# Appels de la fonction pour vérification
+try:
+    resultat1 = calculerSurface(5, 3)
+    resultat2 = calculerSurface(7, 2)
+    resultat3 = calculerSurface(0, 5)  # Cette ligne devrait lever une exception
+    resultat4 = calculerSurface(-3, 5)  # Cette ligne devrait aussi lever une exception
+except ValueError as e:
+    print(f"Erreur : {e}")
+
+# Affichage des résultats valides
+if resultat1 is not None and resultat2 is not None:
+    print("Aires valides :")
+    print("Aire avec longueur = 5 et largeur = 3 :", resultat1)
+    print("Aire avec longueur = 7 et largeur = 2 :", resultat2)
+else:
+    print("Aucun appel valide n'a été effectué.")
+
+# Affichage des exceptions
+print("Exceptions levées :")
+print(f"Appel 3 : {resultat3} (Exception : {e})")
+print(f"Appel 4 : {resultat4} (Exception : {e})")
+```
+
+### Explication
+
+- La fonction a été modifiée pour inclure une validation des paramètres. Elle vérifie que `longueur` et `largeur` sont positifs.
+- Les appels invalides (avec des valeurs nulles ou négatives) lèvent une exception `ValueError` avec un message explicite.
+- Le programme utilise un bloc `try-except` pour gérer les exceptions et afficher les erreurs.
+- L'explication souligne l'importance de la validation des paramètres et de la gestion des erreurs en programmation.
+
+---
+
+## Consignes - Exercice 3 : Approfondissement avec la fonction "calculerSurface" et une fonction "calculerCoût"
+
+### Objectif
+
+Appliquer les concepts de fonction et de modularité en créant deux fonctions liées : `calculerSurface` et `calculerCoût`.
+
+### Consignes
+
+1. **Définir deux fonctions** :
+   - `calculerSurface` (comme dans l'exercice 2, avec validation des paramètres).
+   - `calculerCoût` qui prend deux paramètres :
+     - `surface` : la surface calculée par `calculerSurface`.
+     - `prix_unitaire` : le prix unitaire pour la surface (par exemple, le coût par m²).
+   
+2. **La fonction `calculerCoût`** doit :
+   - Utiliser la fonction `calculerSurface` pour calculer la surface.
+   - Multiplier la surface par le `prix_unitaire` pour obtenir le coût total.
+   - Retourner le coût total.
+   - Vérifier que `prix_unitaire` est un nombre positif. Si non, lever une exception `ValueError` avec un message approprié.
+
+3. **Écrivez un programme** en Python qui :
+   - Définit les deux fonctions.
+   - Appelle `calculerSurface` pour obtenir la surface d'un rectangle.
+   - Utilise cette surface dans `calculerCoût` pour calculer le coût total.
+   - Appelle `calculerCoût` avec plusieurs exemples de prix unitaires, incluant des valeurs invalides pour tester la validation.
+   - Affiche les résultats des appels valides et les exceptions levées pour les appels invalides.
+
+### Exemples d'appels de la fonction
+
+- Appel 1 : 
+  - Longueur = 5, Largeur = 3
+  - Surface attendue : 15
+  - Prix unitaire = 10, Coût attendu : 150
+
+- Appel 2 : 
+  - Longueur = 7, Largeur = 2
+  - Surface attendue : 14
+  - Prix unitaire = 15, Coût attendu : 210
+
+- Appel 3 : 
+  - Surface = 15 (obtenue de l'appel 1), Prix unitaire = 0
+  - Résultat attendu : Une exception `ValueError` avec message "Le prix unitaire doit être positif."
+
+- Appel 4 : 
+  - Surface = 14 (obtenue de l'appel 2), Prix unitaire = -5
+  - Résultat attendu : Une exception `ValueError` avec message "Le prix unitaire doit être positif."
+
+### Code de base
+
+```python
+# Définition de la fonction calculerSurface avec validation
+def calculerSurface(longueur, largeur):
+    if longueur <= 0 or largeur <= 0:
+        raise ValueError("Les longueurs et largeurs doivent être positives.")
+    return longueur * largeur
+
+# Définition de la fonction calculerCoût
+def calculerCoût(surface, prix_unitaire):
+    if prix_unitaire <= 0:
+        raise ValueError("Le prix unitaire doit être positif.")
+    return surface * prix_unitaire
+
+# Appels de la fonction pour vérification
+try:
+    surface1 = calculerSurface(5, 3)
+    surface2 = calculerSurface(7, 2)
+
+    resultat1 = calculerCoût(surface1, 10)
+    resultat2 = calculerCoût(surface2, 15)
+    resultat3 = calculerCoût(surface1, 0)  # Cette ligne devrait lever une exception
+    resultat4 = calculerCoût(surface2, -5)  # Cette ligne devrait aussi lever une exception
+
+    print("Coûts valides :")
+    print(f"Coût avec surface = 15 et prix unitaire = 10 : {resultat1}")
+    print(f"Coût avec surface = 14 et prix unitaire = 15 : {resultat2}")
+except ValueError as e:
+    print(f"Erreur : {e}")
+
+# Affichage des exceptions
+print("Exceptions levées :")
+print(f"Appel 3 : {resultat3} (Exception : {e})")
+print(f"Appel 4 : {resultat4} (Exception : {e})")
+```
+
+---
+
+## Solution - Exercice 3
+
+```python
+# Définition de la fonction calculerSurface avec validation
+def calculerSurface(longueur, largeur):
+    if longueur <= 0 or largeur <= 0:
+        raise ValueError("Les longueurs et largeurs doivent être positives.")
+    return longueur * largeur
+
+# Définition de la fonction calculerCoût
+def calculerCoût(surface, prix_unitaire):
+    if prix_unitaire <= 0:
+        raise ValueError("Le prix unitaire doit être positif.")
+    return surface * prix_unitaire
+
+# Appels de la fonction pour vérification
+try:
+    surface1 = calculerSurface(5, 3)
+    surface2 = calculerSurface(7, 2)
+
+    resultat1 = calculerCoût(surface1, 10)
+    resultat2 = calculerCoût(surface2, 15)
+    resultat3 = calculerCoût(surface1, 0)  # Cette ligne devrait lever une exception
+    resultat4 = calculerCoût(surface2, -5)  # Cette ligne devrait aussi lever une exception
+
+    print("Coûts valides :")
+    print(f"Coût avec surface = 15 et prix unitaire = 10 : {resultat1}")
+    print(f"Coût avec surface = 14 et prix unitaire = 15 : {resultat2}")
+except ValueError as e:
+    print(f"Erreur : {e}")
+
+# Affichage des exceptions
+print("Exceptions levées :")
+print(f"Appel 3 : {resultat3} (Exception : {e})")
+print(f"Appel 4 : {resultat4} (Exception : {e})")
+```
+
+### Explication
+
+- Les fonctions `calculerSurface` et `calculerCoût` sont définies pour être réutilisables.
+- La fonction `calculerCoût` utilise `calculerSurface` pour obtenir la surface et calcule ensuite le coût total.
+- Les appels invalides (avec des prix unitaires non positifs) lèvent une exception `ValueError` avec un message explicite.
+- Le programme utilise des blocs `try-except` pour gérer les exceptions et afficher les erreurs.
+- L'explication met l'accent sur l'importance de la modularité et de la réutilisation des fonctions pour structurer le code.
+
+---
+
+Cette série d'exercices vise à introduire progressivement les élèves aux fonctions en Python, en augmentant le niveau de complexité et d'autonomie au fil des exercices. Les explications visent à clarifier chaque concept et à montrer l'application pratique des fonctions dans un contexte réaliste.

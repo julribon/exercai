@@ -1,0 +1,128 @@
+## Consignes
+
+### Calcul de l'aire d'un rectangle
+
+**Contexte**
+
+Tu travailles pour un bureau d'architecte qui doit rapidement estimer la surface au sol de différentes pièces rectangulaires d'un appartement. Pour éviter de refaire le même calcul à la main à chaque fois, tu vas créer un petit outil en Python qui calcule automatiquement l'aire d'un rectangle à partir de sa longueur et de sa largeur.
+
+**Consigne générale**
+
+Écris une fonction qui calcule l'aire d'un rectangle, puis utilise cette fonction pour calculer l'aire de plusieurs pièces de l'appartement.
+
+**Étapes du développement**
+
+1. Crée une fonction nommée `aire_rectangle`.
+2. Cette fonction doit prendre **2 paramètres** :
+   - la longueur du rectangle (un nombre),
+   - la largeur du rectangle (un nombre).
+3. À l'intérieur de la fonction, calcule l'aire selon la formule :
+   
+   `aire = longueur × largeur`
+4. La fonction doit **retourner** la valeur de l'aire calculée (utilise le mot-clé `return`).
+5. Utilise ensuite la fonction pour calculer l'aire de 3 pièces différentes et affiche les résultats avec `print`.
+
+**Nom de la fonction à créer**
+
+`aire_rectangle`
+
+**Ce que la fonction doit faire**
+
+La fonction `aire_rectangle` reçoit la longueur et la largeur d'un rectangle, puis retourne son aire.
+
+**Résultat attendu (output)**
+
+Après exécution, le programme doit afficher par exemple :
+
+```
+L'aire de la pièce 1 est : 15
+L'aire de la pièce 2 est : 24
+L'aire de la pièce 3 est : 7.5
+```
+
+**Exemples d'appels de la fonction**
+
+| Appel | Valeur retournée |
+|-------|------------------|
+| `aire_rectangle(5, 3)` | `15` |
+| `aire_rectangle(6, 4)` | `24` |
+| `aire_rectangle(2.5, 3)` | `7.5` |
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# 1. Définis ici la fonction aire_rectangle
+# Elle doit prendre 2 paramètres : longueur et largeur
+# Elle doit retourner la longueur multipliée par la largeur
+
+def aire_rectangle(longueur, largeur):
+    # Calcule l'aire dans une variable
+    aire = ...
+    # Retourne la valeur de l'aire
+    return ...
+
+
+# 2. Utilise la fonction pour calculer l'aire de 3 pièces
+
+aire_piece_1 = aire_rectangle(5, 3)
+print("L'aire de la pièce 1 est :", aire_piece_1)
+
+# À toi de faire la même chose pour la pièce 2 (longueur 6, largeur 4)
+# ...
+
+# À toi de faire la même chose pour la pièce 3 (longueur 2.5, largeur 3)
+# ...
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# 1. Définition de la fonction aire_rectangle
+
+def aire_rectangle(longueur, largeur):
+    aire = longueur * largeur
+    return aire
+
+
+# 2. Utilisation de la fonction pour 3 pièces différentes
+
+aire_piece_1 = aire_rectangle(5, 3)
+print("L'aire de la pièce 1 est :", aire_piece_1)
+
+aire_piece_2 = aire_rectangle(6, 4)
+print("L'aire de la pièce 2 est :", aire_piece_2)
+
+aire_piece_3 = aire_rectangle(2.5, 3)
+print("L'aire de la pièce 3 est :", aire_piece_3)
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+**Rôle de la fonction**
+
+La fonction `aire_rectangle` regroupe sous un seul nom une petite tâche précise : calculer l'aire d'un rectangle. Au lieu d'écrire la formule `longueur * largeur` à chaque fois dans le programme, on peut simplement appeler la fonction.
+
+**Rôle des paramètres**
+
+La fonction a deux paramètres :
+- `longueur` : représente la longueur du rectangle.
+- `largeur` : représente la largeur du rectangle.
+
+Ces paramètres permettent de **donner des informations à la fonction** au moment où on l'appelle. Par exemple, dans l'appel `aire_rectangle(5, 3)`, la valeur `5` est transmise à `longueur` et la valeur `3` est transmise à `largeur`.
+
+**Valeur retournée**
+
+Grâce au mot-clé `return`, la fonction **renvoie** la valeur de l'aire à l'endroit où elle a été appelée. Cette valeur peut ensuite être stockée dans une variable (comme `aire_piece_1`) et être utilisée, par exemple affichée avec `print`.
+
+**Intérêt de la fonction : modularité et réutilisation**
+
+- **Modularité** : le calcul de l'aire est isolé dans un "bloc" réutilisable. Le reste du programme n'a pas besoin de connaître la formule, il appelle simplement la fonction.
+- **Réutilisation** : une fois la fonction écrite, on peut l'appeler autant de fois que nécessaire (ici pour 3 pièces différentes), sans recopier le calcul. Si un jour la formule change ou si l'on veut ajouter une vérification, il suffira de modifier la fonction à un seul endroit.
+
+C'est exactement ce qui rend les fonctions très utiles : **écrire une fois, utiliser plusieurs fois**.

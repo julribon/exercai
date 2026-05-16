@@ -1,0 +1,34 @@
+ ## Exemple 3 – Génération d'un exercice d'approfondissement avec étayage faible
+
+### Consignes
+
+Développez une fonction en Python pour calculer la surface du cercle à partir de son rayon, nommée `surface_cercle()`. Cette fonction doit prendre un seul paramètre de type float. L'algorithme est le suivant :
+- le calcul de la surface est déterminé par la formule : πr² avec r le rayon du cercle.
+- Utilisez les constantes mathématiques `math.pi` fournies par Python pour le calcul.
+
+Voici un exemple d'appel de la fonction :
+```python
+surface_cercle(3) # Retourne 28.27433388230814
+```
+
+### Code de base
+
+```python
+from math import pi
+
+def surface_cercle(rayon):
+    pass
+```
+
+### Solution
+```python
+from math import pi
+
+def surface_cercle(rayon):
+    return pi * rayon ** 2
+```
+
+### Explication
+
+La fonction `surface_cercle()` permet de calculer la surface d'un cercle à partir de son rayon. Elle est utile pour la modularité et la réutilisation du code, puisqu'elle peut être appelée dans plusieurs programmes différents nécessitant ce calcul.
+Elle prend un seul paramètre `rayon` de type float. Son algorithme repose sur la formule mathématique de la surface d'un cercle : πr², avec r le rayon du cercle. Les constantes mathématiques nécessaires sont fournies par Python via l'importation de `math`.

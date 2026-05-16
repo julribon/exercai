@@ -1,0 +1,163 @@
+## Exercice 1 : Calcul du prix total avec remise
+
+### Consignes
+
+Dans une boutique en ligne, vous souhaitez calculer le prix total d'un achat en appliquant une remise. Vous devez créer une fonction qui prend en entrée le prix initial et le pourcentage de remise, et qui retourne le prix final après application de la remise.
+
+1. Créez une fonction nommée `calcul_prix_remise`.
+2. La fonction doit prendre deux paramètres : `prix_initial` (un nombre décimal) et `remise` (un nombre entier représentant le pourcentage de remise).
+3. Calculez le montant de la remise en multipliant le prix initial par le pourcentage de remise divisé par 100.
+4. Soustrayez le montant de la remise du prix initial pour obtenir le prix final.
+5. Retournez le prix final.
+
+Exemples d'appels de la fonction :
+- `calcul_prix_remise(100.0, 20)` doit retourner `80.0`
+- `calcul_prix_remise(50.0, 10)` doit retourner `45.0`
+- `calcul_prix_remise(200.0, 15)` doit retourner `170.0`
+
+---
+
+## Code de base
+
+```python
+# Exemple d'appel de la fonction
+print(calcul_prix_remise(100.0, 20))  # Doit afficher 80.0
+print(calcul_prix_remise(50.0, 10))   # Doit afficher 45.0
+print(calcul_prix_remise(200.0, 15))  # Doit afficher 170.0
+```
+
+---
+
+## Solution
+
+```python
+def calcul_prix_remise(prix_initial, remise):
+    montant_remise = prix_initial * (remise / 100)
+    prix_final = prix_initial - montant_remise
+    return prix_final
+
+# Exemple d'appel de la fonction
+print(calcul_prix_remise(100.0, 20))  # Affiche 80.0
+print(calcul_prix_remise(50.0, 10))   # Affiche 45.0
+print(calcul_prix_remise(200.0, 15))  # Affiche 170.0
+```
+
+---
+
+## Explication
+
+La fonction `calcul_prix_remise` prend en entrée le prix initial d'un produit et le pourcentage de remise à appliquer. Elle calcule ensuite le montant de la remise en multipliant le prix initial par le pourcentage de remise divisé par 100. Le prix final est obtenu en soustrayant le montant de la remise du prix initial. Cette fonction est utile pour automatiser le calcul des prix après remise dans un système de gestion de boutique en ligne.
+
+---
+
+## Exercice 2 : Calcul du prix total avec remise et taxes
+
+### Consignes
+
+Dans une boutique en ligne, vous souhaitez calculer le prix total d'un achat en appliquant une remise et en ajoutant les taxes. Vous devez créer une fonction qui prend en entrée le prix initial, le pourcentage de remise, et le pourcentage de taxes, et qui retourne le prix final après application de la remise et ajout des taxes.
+
+1. Créez une fonction nommée `calcul_prix_total`.
+2. La fonction doit prendre trois paramètres : `prix_initial` (un nombre décimal), `remise` (un nombre entier représentant le pourcentage de remise), et `taxes` (un nombre entier représentant le pourcentage de taxes).
+3. Calculez le montant de la remise en multipliant le prix initial par le pourcentage de remise divisé par 100.
+4. Soustrayez le montant de la remise du prix initial pour obtenir le prix après remise.
+5. Calculez le montant des taxes en multipliant le prix après remise par le pourcentage de taxes divisé par 100.
+6. Ajoutez le montant des taxes au prix après remise pour obtenir le prix final.
+7. Retournez le prix final.
+
+Exemples d'appels de la fonction :
+- `calcul_prix_total(100.0, 20, 5)` doit retourner `84.0`
+- `calcul_prix_total(50.0, 10, 7)` doit retourner `48.5`
+- `calcul_prix_total(200.0, 15, 10)` doit retourner `189.0`
+
+---
+
+## Code de base
+
+```python
+# Exemple d'appel de la fonction
+print(calcul_prix_total(100.0, 20, 5))  # Doit afficher 84.0
+print(calcul_prix_total(50.0, 10, 7))   # Doit afficher 48.5
+print(calcul_prix_total(200.0, 15, 10)) # Doit afficher 189.0
+```
+
+---
+
+## Solution
+
+```python
+def calcul_prix_total(prix_initial, remise, taxes):
+    montant_remise = prix_initial * (remise / 100)
+    prix_apres_remise = prix_initial - montant_remise
+    montant_taxes = prix_apres_remise * (taxes / 100)
+    prix_final = prix_apres_remise + montant_taxes
+    return prix_final
+
+# Exemple d'appel de la fonction
+print(calcul_prix_total(100.0, 20, 5))  # Affiche 84.0
+print(calcul_prix_total(50.0, 10, 7))   # Affiche 48.5
+print(calcul_prix_total(200.0, 15, 10)) # Affiche 189.0
+```
+
+---
+
+## Explication
+
+La fonction `calcul_prix_total` prend en entrée le prix initial d'un produit, le pourcentage de remise, et le pourcentage de taxes. Elle calcule d'abord le montant de la remise et le soustrait du prix initial pour obtenir le prix après remise. Ensuite, elle calcule le montant des taxes et l'ajoute au prix après remise pour obtenir le prix final. Cette fonction est utile pour automatiser le calcul des prix après remise et taxes dans un système de gestion de boutique en ligne.
+
+---
+
+## Exercice 3 : Calcul du prix total avec remise, taxes et livraison
+
+### Consignes
+
+Dans une boutique en ligne, vous souhaitez calculer le prix total d'un achat en appliquant une remise, en ajoutant les taxes, et en incluant les frais de livraison. Vous devez créer une fonction qui prend en entrée le prix initial, le pourcentage de remise, le pourcentage de taxes, et les frais de livraison, et qui retourne le prix final après application de la remise, ajout des taxes, et inclusion des frais de livraison.
+
+1. Créez une fonction nommée `calcul_prix_total_livraison`.
+2. La fonction doit prendre quatre paramètres : `prix_initial` (un nombre décimal), `remise` (un nombre entier représentant le pourcentage de remise), `taxes` (un nombre entier représentant le pourcentage de taxes), et `frais_livraison` (un nombre décimal représentant les frais de livraison).
+3. Calculez le montant de la remise en multipliant le prix initial par le pourcentage de remise divisé par 100.
+4. Soustrayez le montant de la remise du prix initial pour obtenir le prix après remise.
+5. Calculez le montant des taxes en multipliant le prix après remise par le pourcentage de taxes divisé par 100.
+6. Ajoutez le montant des taxes au prix après remise pour obtenir le prix après taxes.
+7. Ajoutez les frais de livraison au prix après taxes pour obtenir le prix final.
+8. Retournez le prix final.
+
+Exemples d'appels de la fonction :
+- `calcul_prix_total_livraison(100.0, 20, 5, 10.0)` doit retourner `94.0`
+- `calcul_prix_total_livraison(50.0, 10, 7, 5.0)` doit retourner `53.5`
+- `calcul_prix_total_livraison(200.0, 15, 10, 20.0)` doit retourner `209.0`
+
+---
+
+## Code de base
+
+```python
+# Exemple d'appel de la fonction
+print(calcul_prix_total_livraison(100.0, 20, 5, 10.0))  # Doit afficher 94.0
+print(calcul_prix_total_livraison(50.0, 10, 7, 5.0))    # Doit afficher 53.5
+print(calcul_prix_total_livraison(200.0, 15, 10, 20.0)) # Doit afficher 209.0
+```
+
+---
+
+## Solution
+
+```python
+def calcul_prix_total_livraison(prix_initial, remise, taxes, frais_livraison):
+    montant_remise = prix_initial * (remise / 100)
+    prix_apres_remise = prix_initial - montant_remise
+    montant_taxes = prix_apres_remise * (taxes / 100)
+    prix_apres_taxes = prix_apres_remise + montant_taxes
+    prix_final = prix_apres_taxes + frais_livraison
+    return prix_final
+
+# Exemple d'appel de la fonction
+print(calcul_prix_total_livraison(100.0, 20, 5, 10.0))  # Affiche 94.0
+print(calcul_prix_total_livraison(50.0, 10, 7, 5.0))    # Affiche 53.5
+print(calcul_prix_total_livraison(200.0, 15, 10, 20.0)) # Affiche 209.0
+```
+
+---
+
+## Explication
+
+La fonction `calcul_prix_total_livraison` prend en entrée le prix initial d'un produit, le pourcentage de remise, le pourcentage de taxes, et les frais de livraison. Elle calcule d'abord le montant de la remise et le soustrait du prix initial pour obtenir le prix après remise. Ensuite, elle calcule le montant des taxes et l'ajoute au prix après remise pour obtenir le prix après taxes. Enfin, elle ajoute les frais de livraison au prix après taxes pour obtenir le prix final. Cette fonction est utile pour automatiser le calcul des prix après remise, taxes, et frais de livraison dans un système de gestion de boutique en ligne.

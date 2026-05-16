@@ -1,0 +1,232 @@
+# Série progressive – Autour du calcul du prix d'un achat
+
+**Contexte commun :** La vie courante – les achats en magasin et les calculs liés aux prix, remises et taxes.
+
+**Progression :** Les trois exercices portent sur l'écriture de fonctions qui effectuent des calculs de prix. Le niveau d'étayage diminue progressivement.
+
+---
+
+# Exercice 1 – Introduction (étayage fort)
+
+## Consignes
+
+### Calcul du prix total d'un article
+
+**Contexte :**
+Dans un magasin, lorsqu'un client achète plusieurs exemplaires d'un même article, le caissier doit calculer le prix total à payer. Pour automatiser ce calcul, on souhaite écrire une fonction qui effectue cette opération.
+
+**Consigne générale :**
+Tu dois écrire une fonction qui calcule le prix total en multipliant le prix unitaire d'un article par la quantité achetée, puis utiliser cette fonction dans un programme.
+
+**Étapes du développement :**
+1. Définis une fonction nommée `prix_total`.
+2. La fonction doit accepter deux paramètres : le prix unitaire de l'article et la quantité achetée.
+3. À l'intérieur de la fonction, calcule le prix total en multipliant le prix unitaire par la quantité.
+4. La fonction doit retourner le prix total calculé.
+5. Dans le programme principal, appelle la fonction avec différentes valeurs et affiche les résultats.
+
+**Nom de la fonction à créer :** `prix_total`
+
+**Description de la fonction :**
+La fonction `prix_total` reçoit un prix unitaire (nombre décimal) et une quantité (nombre entier). Elle calcule et retourne le prix total à payer.
+
+**Output attendu :**
+La fonction retourne un nombre (le prix total).
+
+**Exemples d'appels :**
+- `prix_total(2.5, 4)` doit retourner `10.0`
+- `prix_total(1.2, 10)` doit retourner `12.0`
+- `prix_total(5.0, 3)` doit retourner `15.0`
+
+Affichage attendu dans le programme principal :
+```
+Prix total pour 4 articles à 2.5€ : 10.0€
+Prix total pour 10 articles à 1.2€ : 12.0€
+Prix total pour 3 articles à 5.0€ : 15.0€
+```
+
+---
+
+## Code de base
+
+```python
+# Étape 1 : Définir la fonction prix_total
+def prix_total(prix_unitaire, quantite):
+    # Étape 2 : Calculer le prix total
+    total = ...
+    # Étape 3 : Retourner le résultat
+    return ...
+
+
+# Étape 4 : Appeler la fonction et afficher les résultats
+resultat1 = prix_total(2.5, 4)
+print("Prix total pour 4 articles à 2.5€ :", resultat1, "€")
+
+# À toi d'ajouter les deux autres appels
+...
+```
+
+---
+
+## Solution
+
+```python
+def prix_total(prix_unitaire, quantite):
+    total = prix_unitaire * quantite
+    return total
+
+
+resultat1 = prix_total(2.5, 4)
+print("Prix total pour 4 articles à 2.5€ :", resultat1, "€")
+
+resultat2 = prix_total(1.2, 10)
+print("Prix total pour 10 articles à 1.2€ :", resultat2, "€")
+
+resultat3 = prix_total(5.0, 3)
+print("Prix total pour 3 articles à 5.0€ :", resultat3, "€")
+```
+
+---
+
+## Explication
+
+- **Rôle de la fonction :** La fonction `prix_total` automatise le calcul du prix total d'un achat. Elle évite d'avoir à écrire la multiplication manuellement à chaque fois.
+- **Rôle des paramètres :** `prix_unitaire` représente le prix d'un seul article, et `quantite` représente le nombre d'articles achetés. Ces deux valeurs sont nécessaires pour effectuer le calcul.
+- **Valeur retournée :** La fonction retourne le prix total (le produit du prix unitaire et de la quantité).
+- **Intérêt de la fonction :** Grâce à cette fonction, on peut calculer le prix total pour n'importe quelle combinaison de prix et de quantité, simplement en appelant `prix_total(...)`. Le code est plus lisible, plus court et plus facile à corriger si le calcul doit un jour changer.
+
+---
+
+# Exercice 2 – Entraînement (étayage moyen)
+
+## Consignes
+
+### Application d'une remise sur un prix
+
+**Contexte :**
+Dans le même magasin, une promotion est proposée : lors du passage en caisse, une remise en pourcentage est appliquée sur le prix total de l'achat. Le caissier doit donc savoir calculer le prix final après remise.
+
+**Consigne générale :**
+Écris une fonction qui calcule le prix final après application d'une remise exprimée en pourcentage, puis utilise-la pour plusieurs clients.
+
+**Étapes du développement :**
+1. Crée une fonction nommée `prix_apres_remise` qui prend deux paramètres : le prix initial et le pourcentage de remise.
+2. La fonction doit calculer le prix final après remise et le retourner.
+3. Appelle la fonction pour au moins trois clients différents et affiche les résultats.
+
+**Nom de la fonction à créer :** `prix_apres_remise`
+
+**Output attendu :**
+La fonction retourne un nombre correspondant au prix final après application de la remise.
+
+**Exemples d'appels :**
+- `prix_apres_remise(100, 20)` doit retourner `80.0` (remise de 20% sur 100€)
+- `prix_apres_remise(50, 10)` doit retourner `45.0`
+- `prix_apres_remise(200, 25)` doit retourner `150.0`
+
+*Indice :* Pour une remise de `r` % sur un prix `p`, le prix final vaut `p - (p * r / 100)`.
+
+---
+
+## Code de base
+
+```python
+# Définis ici la fonction prix_apres_remise
+def prix_apres_remise(prix, remise):
+    ...
+
+
+# Appels de la fonction pour différents clients
+client1 = prix_apres_remise(100, 20)
+print("Client 1 paie :", client1, "€")
+
+# Ajoute les appels pour deux autres clients
+...
+```
+
+---
+
+## Solution
+
+```python
+def prix_apres_remise(prix, remise):
+    prix_final = prix - (prix * remise / 100)
+    return prix_final
+
+
+client1 = prix_apres_remise(100, 20)
+print("Client 1 paie :", client1, "€")
+
+client2 = prix_apres_remise(50, 10)
+print("Client 2 paie :", client2, "€")
+
+client3 = prix_apres_remise(200, 25)
+print("Client 3 paie :", client3, "€")
+```
+
+---
+
+## Explication
+
+- **Rôle de la fonction :** `prix_apres_remise` calcule le prix à payer après déduction d'un pourcentage de remise. Elle encapsule une formule mathématique dans un bloc réutilisable.
+- **Rôle des paramètres :** `prix` correspond au montant initial de l'achat, `remise` correspond au pourcentage de réduction à appliquer.
+- **Valeur retournée :** La fonction retourne le prix final après remise.
+- **Intérêt de la fonction :** Dans un magasin, la même opération est répétée pour chaque client. Utiliser une fonction évite de recopier la formule à chaque calcul et rend le programme plus modulaire : si la formule de remise évoluait (par exemple avec une remise minimale), il suffirait de modifier la fonction à un seul endroit.
+
+---
+
+# Exercice 3 – Approfondissement (étayage faible)
+
+## Consignes
+
+### Prix final à payer avec remise et TVA
+
+**Contexte :**
+Le magasin souhaite désormais afficher le prix final exact à payer par le client. Ce prix est calculé à partir du prix initial, auquel on applique d'abord une remise (en pourcentage), puis une taxe de TVA (en pourcentage) sur le montant déjà remisé.
+
+**Consigne générale :**
+Écris une fonction qui, à partir d'un prix initial, d'un pourcentage de remise et d'un pourcentage de TVA, retourne le prix final à payer par le client. Utilise ensuite cette fonction dans un programme.
+
+**Nom de la fonction à créer :** `prix_final`
+
+**Description de la fonction :**
+La fonction reçoit trois informations (prix initial, remise en %, TVA en %). Elle applique d'abord la remise sur le prix, puis ajoute la TVA sur le prix remisé, et retourne le résultat.
+
+**Exemples d'appels :**
+- `prix_final(100, 10, 20)` doit retourner `108.0`
+  (100€ − 10% = 90€ ; 90€ + 20% de TVA = 108€)
+- `prix_final(200, 25, 10)` doit retourner `165.0`
+
+---
+
+## Code de base
+
+```python
+# À toi d'écrire la fonction prix_final et de l'utiliser
+# dans un programme qui affiche les résultats pour plusieurs clients.
+```
+
+---
+
+## Solution
+
+```python
+def prix_final(prix, remise, tva):
+    prix_remise = prix - (prix * remise / 100)
+    prix_ttc = prix_remise + (prix_remise * tva / 100)
+    return prix_ttc
+
+
+print("Client 1 paie :", prix_final(100, 10, 20), "€")
+print("Client 2 paie :", prix_final(200, 25, 10), "€")
+print("Client 3 paie :", prix_final(50, 0, 20), "€")
+```
+
+---
+
+## Explication
+
+- **Rôle de la fonction :** `prix_final` combine deux opérations successives (application d'une remise puis ajout d'une TVA) en un seul outil réutilisable. Elle représente le calcul complet effectué en caisse.
+- **Rôle des paramètres :** `prix` est le prix affiché, `remise` est le pourcentage de réduction accordé au client, et `tva` est le pourcentage de taxe à ajouter.
+- **Valeur retournée :** La fonction retourne le montant final à payer, taxes et remise comprises.
+- **Intérêt de la fonction :** Ce type de fonction illustre la puissance de la modularité. Plutôt que d'écrire à chaque fois une longue suite de calculs, l'enseignant, le caissier ou un autre programme peut simplement appeler `prix_final(...)` pour obtenir le résultat. Le code devient plus lisible, plus court et plus facile à maintenir : si la règle de calcul change, seule la fonction doit être modifiée.

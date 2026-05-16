@@ -1,0 +1,91 @@
+Voici un exercice d'approfondissement sur les fonctions en Python, avec un étayage moyen et un contexte scientifique :
+
+---
+
+## Consignes
+
+### **Conversion de températures entre échelles scientifiques**
+
+En météorologie et en physique, on utilise différentes échelles de température : Celsius (°C), Fahrenheit (°F) et Kelvin (K). Pour convertir une température d'une échelle à une autre, on utilise des formules spécifiques.
+
+**Votre mission** : Créer une fonction qui convertit une température donnée en degrés Celsius vers une autre échelle (Fahrenheit ou Kelvin), selon le choix de l'utilisateur.
+
+**Étapes** :
+1. Définir une fonction nommée `convertir_temperature` qui prend **deux paramètres** :
+   - `temperature_celsius` (un nombre flottant ou entier) : la température en degrés Celsius.
+   - `echelle` (une chaîne de caractères) : l'échelle cible, soit `"Fahrenheit"`, soit `"Kelvin"`.
+2. À l'intérieur de la fonction, utiliser les formules de conversion suivantes :
+   - Pour convertir en Fahrenheit : `F = C × 9/5 + 32`
+   - Pour convertir en Kelvin : `K = C + 273.15`
+3. La fonction doit **retourner** la température convertie.
+4. Si l'échelle demandée n'est ni `"Fahrenheit"` ni `"Kelvin"`, la fonction doit retourner `None`.
+
+**Exemples d'appels** :
+```python
+print(convertir_temperature(0, "Fahrenheit"))   # Affiche 32.0
+print(convertir_temperature(100, "Fahrenheit")) # Affiche 212.0
+print(convertir_temperature(0, "Kelvin"))       # Affiche 273.15
+print(convertir_temperature(25, "Kelvin"))      # Affiche 298.15
+print(convertir_temperature(25, "Réaumur"))     # Affiche None
+```
+
+---
+
+## Code de base
+```python
+# Complétez la fonction ci-dessous
+def convertir_temperature(temperature_celsius, echelle):
+    # Votre code ici
+
+# Tests pour vérifier le bon fonctionnement de la fonction
+print(convertir_temperature(0, "Fahrenheit"))   # Doit afficher 32.0
+print(convertir_temperature(100, "Fahrenheit")) # Doit afficher 212.0
+print(convertir_temperature(0, "Kelvin"))       # Doit afficher 273.15
+print(convertir_temperature(25, "Kelvin"))      # Doit afficher 298.15
+print(convertir_temperature(25, "Réaumur"))     # Doit afficher None
+```
+
+---
+
+## Solution
+```python
+def convertir_temperature(temperature_celsius, echelle):
+    if echelle == "Fahrenheit":
+        return temperature_celsius * 9 / 5 + 32
+    elif echelle == "Kelvin":
+        return temperature_celsius + 273.15
+    else:
+        return None
+
+# Tests pour vérifier le bon fonctionnement de la fonction
+print(convertir_temperature(0, "Fahrenheit"))   # Affiche 32.0
+print(convertir_temperature(100, "Fahrenheit")) # Affiche 212.0
+print(convertir_temperature(0, "Kelvin"))       # Affiche 273.15
+print(convertir_temperature(25, "Kelvin"))      # Affiche 298.15
+print(convertir_temperature(25, "Réaumur"))     # Affiche None
+```
+
+---
+
+## Explication
+
+### **Rôle de la fonction**
+La fonction `convertir_temperature` permet de convertir une température donnée en degrés Celsius vers une autre échelle (Fahrenheit ou Kelvin). Elle prend en entrée la température en Celsius et l'échelle cible, puis retourne la température convertie.
+
+### **Rôle des paramètres**
+- `temperature_celsius` : la température à convertir (en °C).
+- `echelle` : une chaîne de caractères indiquant l'échelle de destination (`"Fahrenheit"` ou `"Kelvin"`).
+
+### **Valeur retournée**
+La fonction retourne :
+- La température convertie en Fahrenheit ou Kelvin (sous forme de nombre flottant).
+- `None` si l'échelle demandée n'est pas valide.
+
+### **Intérêt de la fonction**
+- **Modularité** : La conversion est encapsulée dans une fonction, ce qui permet de la réutiliser facilement dans un programme plus large (par exemple, pour convertir plusieurs températures).
+- **Réutilisation** : La fonction peut être appelée plusieurs fois avec différents paramètres sans avoir à réécrire le code de conversion.
+- **Clarté** : Le code est plus lisible et structuré, car la logique de conversion est isolée dans une fonction dédiée.
+
+---
+
+Cet exercice permet à l'élève de mobiliser ses connaissances sur les fonctions tout en abordant un cas concret et utile en sciences. L'étayage est présent mais minimal, encourageant l'autonomie.

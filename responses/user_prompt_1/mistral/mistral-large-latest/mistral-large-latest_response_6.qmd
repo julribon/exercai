@@ -1,0 +1,92 @@
+Voici un exercice unitaire sur les fonctions en Python, conforme à vos demandes avec un contexte géométrique et un étayage fort.
+
+---
+
+## Consignes
+
+### Calcul de l'aire d'un rectangle
+
+**Contexte :**
+En géométrie, calculer l'aire d'un rectangle est une opération courante. Plutôt que de répéter le même calcul plusieurs fois dans un programme, nous pouvons créer une fonction qui le fait pour nous. Cela rendra le code plus clair et plus facile à réutiliser.
+
+**Consigne générale :**
+Écris une fonction qui calcule l'aire d'un rectangle à partir de sa longueur et de sa largeur.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_aire_rectangle`.
+2. Cette fonction doit prendre deux paramètres :
+   - `longueur` (un nombre entier ou décimal)
+   - `largeur` (un nombre entier ou décimal)
+3. La fonction doit retourner l'aire du rectangle, calculée comme suit :
+   `aire = longueur * largeur`
+4. Utilise la fonction dans un programme pour calculer et afficher l'aire de deux rectangles différents.
+
+**Exemples d'appels :**
+- `calculer_aire_rectangle(5, 3)` doit retourner `15`.
+- `calculer_aire_rectangle(4.5, 2)` doit retourner `9.0`.
+
+**Résultat attendu :**
+Le programme doit afficher les aires des deux rectangles suivants :
+- Un rectangle de longueur 5 et de largeur 3.
+- Un rectangle de longueur 4.5 et de largeur 2.
+
+---
+
+## Code de base
+
+```python
+# Complète la fonction ci-dessous
+def calculer_aire_rectangle(longueur, largeur):
+    # Écris ici le code pour calculer l'aire du rectangle
+    pass
+
+# Programme principal
+# Calcule et affiche l'aire d'un rectangle de longueur 5 et de largeur 3
+aire1 = calculer_aire_rectangle(5, 3)
+print("L'aire du premier rectangle est :", aire1)
+
+# Calcule et affiche l'aire d'un rectangle de longueur 4.5 et de largeur 2
+aire2 = calculer_aire_rectangle(4.5, 2)
+print("L'aire du deuxième rectangle est :", aire2)
+```
+
+---
+
+## Solution
+
+```python
+# Définition de la fonction
+def calculer_aire_rectangle(longueur, largeur):
+    aire = longueur * largeur
+    return aire
+
+# Programme principal
+# Calcule et affiche l'aire d'un rectangle de longueur 5 et de largeur 3
+aire1 = calculer_aire_rectangle(5, 3)
+print("L'aire du premier rectangle est :", aire1)
+
+# Calcule et affiche l'aire d'un rectangle de longueur 4.5 et de largeur 2
+aire2 = calculer_aire_rectangle(4.5, 2)
+print("L'aire du deuxième rectangle est :", aire2)
+```
+
+---
+
+## Explication
+
+### Rôle de la fonction
+La fonction `calculer_aire_rectangle` permet de calculer l'aire d'un rectangle en multipliant sa longueur par sa largeur. Elle prend deux paramètres en entrée (`longueur` et `largeur`) et retourne le résultat du calcul.
+
+### Rôle des paramètres
+- `longueur` : représente la longueur du rectangle (un nombre entier ou décimal).
+- `largeur` : représente la largeur du rectangle (un nombre entier ou décimal).
+
+### Valeur retournée
+La fonction retourne l'aire du rectangle, c'est-à-dire le produit de la longueur par la largeur.
+
+### Intérêt de la fonction
+- **Modularité** : La fonction encapsule le calcul de l'aire, ce qui permet de le réutiliser facilement sans avoir à réécrire le code.
+- **Réutilisation** : Une fois définie, la fonction peut être appelée autant de fois que nécessaire avec des valeurs différentes pour `longueur` et `largeur`.
+- **Clarté** : Le code est plus lisible et plus facile à comprendre, car le nom de la fonction (`calculer_aire_rectangle`) décrit clairement son rôle.
+
+Cet exercice introduit la notion de fonction en montrant comment elle peut simplifier et structurer un programme.

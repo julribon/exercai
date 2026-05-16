@@ -1,0 +1,80 @@
+## Consignes  
+# Exercice d’approfondissement — Calcul de vitesse moyenne en sciences
+
+En physique, on calcule souvent une **vitesse moyenne** à partir d’une distance parcourue et d’une durée.  
+Pour éviter de réécrire plusieurs fois le même calcul dans un programme, tu vas créer une fonction.
+
+**Consigne générale :**  
+Écris une fonction nommée **vitesse_moyenne** qui calcule la vitesse moyenne d’un objet.
+
+1. La fonction reçoit une distance (en mètres) et une durée (en secondes).  
+2. Elle calcule la vitesse moyenne avec la formule :  
+   \[
+   \text{vitesse} = \frac{\text{distance}}{\text{durée}}
+   \]
+3. Elle retourne la vitesse moyenne en m/s.  
+4. Utilise ensuite cette fonction pour calculer la vitesse de plusieurs expériences.
+
+**Résultat attendu :** le programme affiche les vitesses moyennes de plusieurs expériences en réutilisant la fonction.
+
+**Exemples d’appels attendus :**
+- `vitesse_moyenne(100, 20)` retourne `5.0`
+- `vitesse_moyenne(42, 6)` retourne `7.0`
+- `vitesse_moyenne(150, 30)` retourne `5.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base  
+```python
+# Expériences : distance (m), durée (s)
+distance_exp1 = 100
+duree_exp1 = 20
+
+distance_exp2 = 42
+duree_exp2 = 6
+
+distance_exp3 = 150
+duree_exp3 = 30
+
+# 1) Définir ici la fonction vitesse_moyenne
+
+# 2) Appeler la fonction pour chaque expérience
+
+# 3) Afficher les résultats avec des phrases claires
+```
+
+## Solution
+```python
+# Expériences : distance (m), durée (s)
+distance_exp1 = 100
+duree_exp1 = 20
+
+distance_exp2 = 42
+duree_exp2 = 6
+
+distance_exp3 = 150
+duree_exp3 = 30
+
+def vitesse_moyenne(distance, duree):
+    vitesse = distance / duree
+    return vitesse
+
+v1 = vitesse_moyenne(distance_exp1, duree_exp1)
+v2 = vitesse_moyenne(distance_exp2, duree_exp2)
+v3 = vitesse_moyenne(distance_exp3, duree_exp3)
+
+print("Expérience 1 :", v1, "m/s")
+print("Expérience 2 :", v2, "m/s")
+print("Expérience 3 :", v3, "m/s")
+```
+  
+## Explication  
+La fonction `vitesse_moyenne` sert à **regrouper un calcul scientifique** dans un seul bloc réutilisable.
+
+- **Rôle de la fonction :** calculer une vitesse moyenne à partir de deux données.
+- **Rôle des paramètres :**
+  - `distance` : la distance parcourue (en mètres),
+  - `duree` : le temps mis (en secondes).
+- **Valeur retournée :** la vitesse moyenne en m/s (`distance / duree`).
+- **Intérêt en modularité/réutilisation :**  
+  au lieu d’écrire plusieurs fois la formule dans le programme, on l’écrit une seule fois dans la fonction puis on l’appelle pour chaque expérience. Le code est plus clair, plus court et plus facile à modifier.

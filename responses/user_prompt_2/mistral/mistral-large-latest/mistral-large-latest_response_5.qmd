@@ -1,0 +1,78 @@
+Voici un exercice d'approfondissement sur les fonctions en Python, avec un étayage moyen et un contexte scientifique, conforme à vos demandes :
+
+---
+
+## Consignes
+### **Calcul de l'énergie cinétique**
+
+En physique, l'énergie cinétique d'un objet en mouvement est donnée par la formule :
+**E = 0.5 × m × v²**
+où :
+- **E** est l'énergie cinétique (en joules),
+- **m** est la masse de l'objet (en kilogrammes),
+- **v** est la vitesse de l'objet (en mètres par seconde).
+
+**Objectif** : Créer une fonction qui calcule l'énergie cinétique d'un objet à partir de sa masse et de sa vitesse.
+
+**Étapes** :
+1. Définir une fonction nommée `calculer_energie_cinetique` qui prend deux paramètres : `masse` et `vitesse`.
+2. À l'intérieur de la fonction, calculer l'énergie cinétique en utilisant la formule donnée.
+3. Retourner le résultat du calcul.
+4. Dans le programme principal, appeler cette fonction avec différentes valeurs de masse et de vitesse pour vérifier son bon fonctionnement.
+
+**Exemples d'appels** :
+- `calculer_energie_cinetique(2, 3)` doit retourner `9.0` (car 0.5 × 2 × 3² = 9).
+- `calculer_energie_cinetique(5, 10)` doit retourner `250.0` (car 0.5 × 5 × 10² = 250).
+
+**Remarque** : La fonction doit retourner un nombre flottant (float).
+
+---
+
+## Code de base
+```python
+# Programme principal pour tester la fonction
+# Appels de la fonction avec différentes valeurs
+print(calculer_energie_cinetique(2, 3))  # Doit afficher 9.0
+print(calculer_energie_cinetique(5, 10)) # Doit afficher 250.0
+```
+
+---
+
+## Solution
+```python
+def calculer_energie_cinetique(masse, vitesse):
+    energie = 0.5 * masse * vitesse ** 2
+    return energie
+
+# Programme principal pour tester la fonction
+print(calculer_energie_cinetique(2, 3))   # Affiche 9.0
+print(calculer_energie_cinetique(5, 10))  # Affiche 250.0
+print(calculer_energie_cinetique(1, 4))   # Affiche 8.0
+```
+
+---
+
+## Explication
+### **Rôle de la fonction**
+La fonction `calculer_energie_cinetique` permet de calculer l'énergie cinétique d'un objet en mouvement, une grandeur fondamentale en physique. Elle prend en entrée deux paramètres :
+- `masse` : la masse de l'objet (en kg),
+- `vitesse` : la vitesse de l'objet (en m/s).
+
+### **Valeur retournée**
+La fonction retourne un nombre flottant (`float`) représentant l'énergie cinétique en joules.
+
+### **Intérêt de la fonction**
+- **Modularité** : Le calcul est isolé dans une fonction, ce qui permet de le réutiliser facilement dans d'autres parties du programme sans avoir à réécrire la formule.
+- **Réutilisation** : La fonction peut être appelée avec différentes valeurs de masse et de vitesse, ce qui évite la duplication de code.
+- **Clarté** : Le nom de la fonction et des paramètres rend le code plus lisible et compréhensible.
+
+**Exemple d'utilisation** :
+Si on veut calculer l'énergie cinétique d'une voiture de 1000 kg roulant à 20 m/s, on appelle simplement :
+```python
+energie = calculer_energie_cinetique(1000, 20)
+print(energie)  # Affiche 200000.0
+```
+
+---
+
+Cet exercice permet à l'élève de mobiliser ses connaissances sur les fonctions tout en appliquant un concept scientifique concret. L'étayage est présent mais limité, encourageant l'autonomie.

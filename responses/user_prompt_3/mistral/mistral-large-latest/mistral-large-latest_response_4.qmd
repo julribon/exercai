@@ -1,0 +1,266 @@
+Voici une série progressive de 3 exercices sur les fonctions en Python, centrée sur un contexte de la vie courante (gestion d'un budget personnel) avec une diminution progressive de l'étayage.
+
+---
+
+## Exercice 1 : Calculer le coût total d'un panier de courses (Introduction)
+*Étayage fort - Consignes très guidées*
+
+---
+
+### 1. Consignes
+**Contexte :**
+Tu fais tes courses et tu veux calculer automatiquement le coût total de ton panier. Pour cela, tu vas créer une fonction qui prend en compte le prix de chaque article et la quantité achetée.
+
+**Consigne générale :**
+Écris une fonction `calculer_cout_total` qui calcule le coût total d'un panier de courses en multipliant le prix unitaire d'un article par sa quantité, puis en retournant le résultat.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_cout_total`.
+2. La fonction doit prendre **deux paramètres** :
+   - `prix_unitaire` (un nombre décimal ou entier représentant le prix d'un article),
+   - `quantite` (un nombre entier représentant la quantité achetée).
+3. Calcule le coût total en multipliant `prix_unitaire` par `quantite`.
+4. Retourne le résultat du calcul.
+5. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+```python
+# Exemple 1 : 3 articles à 2.50 € chacun
+>>> calculer_cout_total(2.50, 3)
+7.5
+
+# Exemple 2 : 5 articles à 1.20 € chacun
+>>> calculer_cout_total(1.20, 5)
+6.0
+
+# Exemple 3 : 1 article à 10 €
+>>> calculer_cout_total(10, 1)
+10
+```
+
+---
+
+### 2. Code de base
+```python
+# Complète la fonction ci-dessous
+def calculer_cout_total(prix_unitaire, quantite):
+    # Calcule le coût total ici
+    return ...
+
+# Tests (ne pas modifier)
+print(calculer_cout_total(2.50, 3))  # Doit afficher 7.5
+print(calculer_cout_total(1.20, 5))  # Doit afficher 6.0
+print(calculer_cout_total(10, 1))    # Doit afficher 10
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_cout_total(prix_unitaire, quantite):
+    cout_total = prix_unitaire * quantite
+    return cout_total
+
+# Tests
+print(calculer_cout_total(2.50, 3))  # Affiche 7.5
+print(calculer_cout_total(1.20, 5))  # Affiche 6.0
+print(calculer_cout_total(10, 1))    # Affiche 10
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : La fonction `calculer_cout_total` permet de calculer automatiquement le coût total d'un achat en multipliant le prix d'un article par sa quantité.
+- **Paramètres** :
+  - `prix_unitaire` : Le prix d'un seul article (ex: 2.50 €).
+  - `quantite` : Le nombre d'articles achetés (ex: 3).
+- **Valeur retournée** : Le coût total (ex: 7.5 € pour 3 articles à 2.50 €).
+- **Intérêt** : Cette fonction évite de refaire manuellement le calcul à chaque fois et peut être réutilisée pour différents articles.
+
+---
+
+## Exercice 2 : Calculer le coût total avec une réduction (Entraînement)
+*Étayage moyen - Moins d'étapes intermédiaires*
+
+---
+
+### 1. Consignes
+**Contexte :**
+Tu bénéficies d'une réduction sur tes courses. Tu veux maintenant calculer le coût total **après réduction**. La réduction est exprimée en pourcentage (ex: 10% de réduction).
+
+**Consigne générale :**
+Modifie la fonction `calculer_cout_total` pour qu'elle prenne en compte une réduction. La fonction doit maintenant s'appeler `calculer_cout_avec_reduction` et prendre **trois paramètres** :
+- `prix_unitaire`,
+- `quantite`,
+- `reduction` (un nombre entier ou décimal représentant le pourcentage de réduction, ex: 10 pour 10%).
+
+**Étapes :**
+1. Calcule d'abord le coût total sans réduction (comme dans l'exercice 1).
+2. Calcule le montant de la réduction en multipliant le coût total par `reduction / 100`.
+3. Soustrais la réduction du coût total pour obtenir le prix final.
+4. Retourne le prix final.
+5. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+```python
+# Exemple 1 : 3 articles à 2.50 € avec 10% de réduction
+>>> calculer_cout_avec_reduction(2.50, 3, 10)
+6.75
+
+# Exemple 2 : 5 articles à 1.20 € avec 20% de réduction
+>>> calculer_cout_avec_reduction(1.20, 5, 20)
+4.8
+
+# Exemple 3 : 1 article à 10 € sans réduction (0%)
+>>> calculer_cout_avec_reduction(10, 1, 0)
+10.0
+```
+
+---
+
+### 2. Code de base
+```python
+# Complète la fonction ci-dessous
+def calculer_cout_avec_reduction(prix_unitaire, quantite, reduction):
+    # Calcule le coût total sans réduction
+    cout_total = ...
+    # Calcule la réduction
+    montant_reduction = ...
+    # Calcule le prix final
+    prix_final = ...
+    return ...
+
+# Tests (ne pas modifier)
+print(calculer_cout_avec_reduction(2.50, 3, 10))  # Doit afficher 6.75
+print(calculer_cout_avec_reduction(1.20, 5, 20))  # Doit afficher 4.8
+print(calculer_cout_avec_reduction(10, 1, 0))     # Doit afficher 10.0
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_cout_avec_reduction(prix_unitaire, quantite, reduction):
+    cout_total = prix_unitaire * quantite
+    montant_reduction = cout_total * (reduction / 100)
+    prix_final = cout_total - montant_reduction
+    return prix_final
+
+# Tests
+print(calculer_cout_avec_reduction(2.50, 3, 10))  # Affiche 6.75
+print(calculer_cout_avec_reduction(1.20, 5, 20))  # Affiche 4.8
+print(calculer_cout_avec_reduction(10, 1, 0))     # Affiche 10.0
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : La fonction `calculer_cout_avec_reduction` étend la fonction précédente en appliquant une réduction au coût total.
+- **Paramètres** :
+  - `prix_unitaire` et `quantite` : identiques à l'exercice 1.
+  - `reduction` : pourcentage de réduction (ex: 10 pour 10%).
+- **Valeur retournée** : Le coût total après application de la réduction.
+- **Intérêt** : Cette fonction montre comment une fonction peut être adaptée pour répondre à un besoin plus complexe tout en restant simple et réutilisable.
+
+---
+
+## Exercice 3 : Calculer le coût total avec réduction et frais de livraison (Approfondissement)
+*Étayage faible - Plus d'autonomie*
+
+---
+
+### 1. Consignes
+**Contexte :**
+Tu veux maintenant calculer le coût total de tes courses **en incluant des frais de livraison**. Les frais de livraison sont fixes (ex: 5 €), mais ils ne s'appliquent que si le coût total (après réduction) est inférieur à un certain seuil (ex: 30 €).
+
+**Consigne générale :**
+Crée une fonction `calculer_cout_final` qui prend **quatre paramètres** :
+- `prix_unitaire`,
+- `quantite`,
+- `reduction` (comme dans l'exercice 2),
+- `frais_livraison` (un nombre représentant les frais fixes, ex: 5 €),
+- `seuil_livraison` (un nombre représentant le seuil en dessous duquel les frais s'appliquent, ex: 30 €).
+
+**À faire :**
+1. Calcule le coût total après réduction (comme dans l'exercice 2).
+2. Vérifie si ce coût est inférieur au `seuil_livraison`.
+   - Si oui, ajoute les `frais_livraison` au coût total.
+   - Si non, ne les ajoute pas.
+3. Retourne le coût final.
+4. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+```python
+# Exemple 1 : 3 articles à 2.50 €, 10% de réduction, frais de 5 € si < 30 €
+>>> calculer_cout_final(2.50, 3, 10, 5, 30)
+11.75  # 6.75 (coût après réduction) + 5 (frais)
+
+# Exemple 2 : 10 articles à 5 €, 20% de réduction, frais de 5 € si < 30 €
+>>> calculer_cout_final(5, 10, 20, 5, 30)
+40.0   # 40 (coût après réduction) >= 30 → pas de frais
+
+# Exemple 3 : 1 article à 10 €, 0% de réduction, frais de 3 € si < 15 €
+>>> calculer_cout_final(10, 1, 0, 3, 15)
+13.0   # 10 (coût après réduction) < 15 → +3 € de frais
+```
+
+---
+
+### 2. Code de base
+```python
+# Complète la fonction ci-dessous
+def calculer_cout_final(prix_unitaire, quantite, reduction, frais_livraison, seuil_livraison):
+    # Calcule le coût total après réduction
+    cout_apres_reduction = ...
+    # Vérifie si les frais de livraison s'appliquent
+    if ...:
+        cout_final = ...
+    else:
+        cout_final = ...
+    return ...
+
+# Tests (ne pas modifier)
+print(calculer_cout_final(2.50, 3, 10, 5, 30))  # Doit afficher 11.75
+print(calculer_cout_final(5, 10, 20, 5, 30))    # Doit afficher 40.0
+print(calculer_cout_final(10, 1, 0, 3, 15))    # Doit afficher 13.0
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_cout_final(prix_unitaire, quantite, reduction, frais_livraison, seuil_livraison):
+    cout_total = prix_unitaire * quantite
+    montant_reduction = cout_total * (reduction / 100)
+    cout_apres_reduction = cout_total - montant_reduction
+    if cout_apres_reduction < seuil_livraison:
+        cout_final = cout_apres_reduction + frais_livraison
+    else:
+        cout_final = cout_apres_reduction
+    return cout_final
+
+# Tests
+print(calculer_cout_final(2.50, 3, 10, 5, 30))  # Affiche 11.75
+print(calculer_cout_final(5, 10, 20, 5, 30))    # Affiche 40.0
+print(calculer_cout_final(10, 1, 0, 3, 15))    # Affiche 13.0
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : La fonction `calculer_cout_final` combine les calculs des exercices précédents et ajoute une logique conditionnelle pour gérer les frais de livraison.
+- **Paramètres** :
+  - Les trois premiers paramètres sont identiques à l'exercice 2.
+  - `frais_livraison` : frais fixes à ajouter si le coût est inférieur au seuil.
+  - `seuil_livraison` : seuil en dessous duquel les frais s'appliquent.
+- **Valeur retournée** : Le coût final après réduction et éventuels frais de livraison.
+- **Intérêt** : Cet exercice montre comment une fonction peut intégrer des règles métier simples (comme les frais de livraison) tout en restant modulaire et réutilisable.
+
+---
+
+**Remarque pédagogique :**
+Cette série permet de :
+1. Introduire la notion de fonction avec un cas simple (Exercice 1).
+2. Complexifier progressivement la fonction en ajoutant des paramètres (Exercice 2).
+3. Introduire une logique conditionnelle simple pour résoudre un problème plus réaliste (Exercice 3).
+L'étayage diminue pour encourager l'autonomie, tout en conservant un contexte commun pour faciliter la compréhension.

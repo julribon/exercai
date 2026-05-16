@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Série d’exercices : Découverte progressive des fonctions en Python</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="mistral-large-latest_response_2_files/libs/clipboard/clipboard.min.js"></script>
+<script src="mistral-large-latest_response_2_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="mistral-large-latest_response_2_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="mistral-large-latest_response_2_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="mistral-large-latest_response_2_files/libs/quarto-html/popper.min.js"></script>
+<script src="mistral-large-latest_response_2_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="mistral-large-latest_response_2_files/libs/quarto-html/anchor.min.js"></script>
+<link href="mistral-large-latest_response_2_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="mistral-large-latest_response_2_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="mistral-large-latest_response_2_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="mistral-large-latest_response_2_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="mistral-large-latest_response_2_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Série d’exercices : Découverte progressive des fonctions en Python</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="exercice-1-calculer-le-prix-total-dune-commande" class="level1">
+<h1>Exercice 1 : Calculer le prix total d’une commande</h1>
+<section id="consignes" class="level2">
+<h2 class="anchored" data-anchor-id="consignes">Consignes</h2>
+<p>Tu travailles dans un café et tu dois calculer le prix total d’une commande en fonction du nombre de cafés commandés et du prix unitaire d’un café.</p>
+<p><strong>Objectif</strong> : Écrire une fonction qui calcule le prix total d’une commande.</p>
+<p><strong>Instructions détaillées</strong> : 1. Définis une fonction nommée <code>calculer_prix_total</code> qui prend deux arguments : - <code>nombre_cafes</code> (un entier représentant le nombre de cafés commandés), - <code>prix_unitaire</code> (un nombre décimal représentant le prix d’un café). 2. Dans le corps de la fonction, calcule le prix total en multipliant le nombre de cafés par le prix unitaire. 3. Retourne le résultat de ce calcul. 4. Teste ta fonction avec les exemples suivants : - 3 cafés à 1.50 € l’unité, - 5 cafés à 1.20 € l’unité.</p>
+<p><strong>Exemples</strong> : - Si <code>nombre_cafes = 3</code> et <code>prix_unitaire = 1.50</code>, la fonction doit retourner <code>4.5</code>. - Si <code>nombre_cafes = 5</code> et <code>prix_unitaire = 1.20</code>, la fonction doit retourner <code>6.0</code>.</p>
+</section>
+<section id="scaffold" class="level2">
+<h2 class="anchored" data-anchor-id="scaffold">Scaffold</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Définis la fonction calculer_prix_total avec les arguments nombre_cafes et prix_unitaire</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculer_prix_total(nombre_cafes, prix_unitaire):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcule le prix total en multipliant nombre_cafes par prix_unitaire</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    prix_total <span class="op">=</span> ...</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Retourne le résultat</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ...</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Teste la fonction avec les exemples donnés</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_prix_total(<span class="dv">3</span>, <span class="fl">1.50</span>))  <span class="co"># Doit afficher 4.5</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_prix_total(<span class="dv">5</span>, <span class="fl">1.20</span>))  <span class="co"># Doit afficher 6.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="solution" class="level2">
+<h2 class="anchored" data-anchor-id="solution">Solution</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Définition de la fonction pour calculer le prix total d'une commande</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculer_prix_total(nombre_cafes, prix_unitaire):</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcul du prix total</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    prix_total <span class="op">=</span> nombre_cafes <span class="op">*</span> prix_unitaire</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prix_total</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Appels de la fonction pour vérifier son bon fonctionnement</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_prix_total(<span class="dv">3</span>, <span class="fl">1.50</span>))  <span class="co"># Affiche 4.5</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_prix_total(<span class="dv">5</span>, <span class="fl">1.20</span>))  <span class="co"># Affiche 6.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="explication" class="level2">
+<h2 class="anchored" data-anchor-id="explication">Explication</h2>
+<p>Dans cet exercice, tu as défini une fonction nommée <code>calculer_prix_total</code>. Cette fonction prend deux arguments : - <code>nombre_cafes</code> : le nombre de cafés commandés, - <code>prix_unitaire</code> : le prix d’un café.</p>
+<p>Le corps de la fonction effectue une multiplication entre ces deux arguments pour calculer le prix total de la commande. Ce résultat est ensuite retourné grâce au mot-clé <code>return</code>.</p>
+<p>Les appels de fonction <code>calculer_prix_total(3, 1.50)</code> et <code>calculer_prix_total(5, 1.20)</code> permettent de tester la fonction avec des valeurs concrètes. Cela montre comment une fonction peut être réutilisée pour effectuer le même calcul avec différentes valeurs d’entrée.</p>
+<hr>
+</section>
+</section>
+<section id="exercice-2-calculer-le-coût-dun-trajet-en-taxi" class="level1">
+<h1>Exercice 2 : Calculer le coût d’un trajet en taxi</h1>
+<section id="consignes-1" class="level2">
+<h2 class="anchored" data-anchor-id="consignes-1">Consignes</h2>
+<p>Tu dois calculer le coût d’un trajet en taxi en fonction de la distance parcourue et du tarif par kilomètre. Le taxi applique également des frais fixes de prise en charge.</p>
+<p><strong>Objectif</strong> : Écrire une fonction qui calcule le coût total d’un trajet en taxi.</p>
+<p><strong>Instructions détaillées</strong> : 1. Définis une fonction nommée <code>calculer_cout_trajet</code> qui prend trois arguments : - <code>distance</code> (un nombre décimal représentant la distance parcourue en kilomètres), - <code>tarif_km</code> (un nombre décimal représentant le tarif par kilomètre), - <code>frais_fixes</code> (un nombre décimal représentant les frais de prise en charge). 2. Dans le corps de la fonction, calcule le coût total en multipliant la distance par le tarif par kilomètre, puis ajoute les frais fixes. 3. Retourne le résultat de ce calcul. 4. Teste ta fonction avec les exemples suivants : - 10 km à 1.20 €/km avec 2.50 € de frais fixes, - 5.5 km à 1.50 €/km avec 3.00 € de frais fixes.</p>
+<p><strong>Exemples</strong> : - Si <code>distance = 10</code>, <code>tarif_km = 1.20</code> et <code>frais_fixes = 2.50</code>, la fonction doit retourner <code>14.5</code>. - Si <code>distance = 5.5</code>, <code>tarif_km = 1.50</code> et <code>frais_fixes = 3.00</code>, la fonction doit retourner <code>11.25</code>.</p>
+</section>
+<section id="scaffold-1" class="level2">
+<h2 class="anchored" data-anchor-id="scaffold-1">Scaffold</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Définis la fonction calculer_cout_trajet avec les arguments distance, tarif_km et frais_fixes</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculer_cout_trajet(distance, tarif_km, frais_fixes):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcule le coût du trajet en multipliant distance par tarif_km, puis ajoute frais_fixes</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    cout_total <span class="op">=</span> ...</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Retourne le résultat</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ...</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Teste la fonction avec les exemples donnés</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_cout_trajet(<span class="dv">10</span>, <span class="fl">1.20</span>, <span class="fl">2.50</span>))  <span class="co"># Doit afficher 14.5</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_cout_trajet(<span class="fl">5.5</span>, <span class="fl">1.50</span>, <span class="fl">3.00</span>))  <span class="co"># Doit afficher 11.25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="solution-1" class="level2">
+<h2 class="anchored" data-anchor-id="solution-1">Solution</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Définition de la fonction pour calculer le coût d'un trajet en taxi</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculer_cout_trajet(distance, tarif_km, frais_fixes):</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcul du coût total du trajet</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    cout_total <span class="op">=</span> distance <span class="op">*</span> tarif_km <span class="op">+</span> frais_fixes</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cout_total</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Appels de la fonction pour vérifier son bon fonctionnement</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_cout_trajet(<span class="dv">10</span>, <span class="fl">1.20</span>, <span class="fl">2.50</span>))  <span class="co"># Affiche 14.5</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_cout_trajet(<span class="fl">5.5</span>, <span class="fl">1.50</span>, <span class="fl">3.00</span>))  <span class="co"># Affiche 11.25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="explication-1" class="level2">
+<h2 class="anchored" data-anchor-id="explication-1">Explication</h2>
+<p>Dans cet exercice, tu as défini une fonction nommée <code>calculer_cout_trajet</code>. Cette fonction prend trois arguments : - <code>distance</code> : la distance parcourue en kilomètres, - <code>tarif_km</code> : le tarif appliqué par kilomètre, - <code>frais_fixes</code> : les frais de prise en charge du taxi.</p>
+<p>Le corps de la fonction calcule d’abord le coût lié à la distance parcourue (<code>distance * tarif_km</code>), puis ajoute les frais fixes pour obtenir le coût total du trajet. Ce résultat est retourné grâce au mot-clé <code>return</code>.</p>
+<p>Les appels de fonction permettent de tester la fonction avec différentes valeurs. Cela illustre comment une fonction peut être utilisée pour structurer et réutiliser du code, évitant ainsi de répéter les mêmes calculs plusieurs fois.</p>
+<hr>
+</section>
+</section>
+<section id="exercice-3-calculer-le-montant-dune-réduction" class="level1">
+<h1>Exercice 3 : Calculer le montant d’une réduction</h1>
+<section id="consignes-2" class="level2">
+<h2 class="anchored" data-anchor-id="consignes-2">Consignes</h2>
+<p>Tu es responsable des promotions dans un magasin. Tu dois calculer le montant de la réduction appliquée à un produit en fonction de son prix initial et du pourcentage de réduction.</p>
+<p><strong>Objectif</strong> : Écrire une fonction qui calcule le montant de la réduction et le prix final après réduction.</p>
+<p><strong>Instructions</strong> : 1. Définis une fonction nommée <code>calculer_reduction</code> qui prend deux arguments : - <code>prix_initial</code> (un nombre décimal représentant le prix initial du produit), - <code>pourcentage_reduction</code> (un nombre décimal représentant le pourcentage de réduction, par exemple 20 pour 20%). 2. Dans le corps de la fonction, calcule le montant de la réduction en multipliant le prix initial par le pourcentage de réduction, puis divise par 100. 3. Calcule ensuite le prix final après réduction en soustrayant le montant de la réduction au prix initial. 4. Retourne le montant de la réduction et le prix final sous forme d’un tuple (montant_reduction, prix_final). 5. Teste ta fonction avec les exemples suivants : - Un produit à 50 € avec une réduction de 20%, - Un produit à 120 € avec une réduction de 15%.</p>
+<p><strong>Exemples</strong> : - Si <code>prix_initial = 50</code> et <code>pourcentage_reduction = 20</code>, la fonction doit retourner <code>(10.0, 40.0)</code>. - Si <code>prix_initial = 120</code> et <code>pourcentage_reduction = 15</code>, la fonction doit retourner <code>(18.0, 102.0)</code>.</p>
+</section>
+<section id="scaffold-2" class="level2">
+<h2 class="anchored" data-anchor-id="scaffold-2">Scaffold</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Définis la fonction calculer_reduction avec les arguments prix_initial et pourcentage_reduction</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculer_reduction(prix_initial, pourcentage_reduction):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcule le montant de la réduction</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    montant_reduction <span class="op">=</span> ...</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcule le prix final après réduction</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    prix_final <span class="op">=</span> ...</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Retourne le montant de la réduction et le prix final sous forme de tuple</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ...</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Teste la fonction avec les exemples donnés</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_reduction(<span class="dv">50</span>, <span class="dv">20</span>))  <span class="co"># Doit afficher (10.0, 40.0)</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_reduction(<span class="dv">120</span>, <span class="dv">15</span>))  <span class="co"># Doit afficher (18.0, 102.0)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="solution-2" class="level2">
+<h2 class="anchored" data-anchor-id="solution-2">Solution</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Définition de la fonction pour calculer le montant de la réduction et le prix final</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculer_reduction(prix_initial, pourcentage_reduction):</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcul du montant de la réduction</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    montant_reduction <span class="op">=</span> prix_initial <span class="op">*</span> pourcentage_reduction <span class="op">/</span> <span class="dv">100</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calcul du prix final après réduction</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    prix_final <span class="op">=</span> prix_initial <span class="op">-</span> montant_reduction</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Retourne les deux valeurs sous forme de tuple</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (montant_reduction, prix_final)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Appels de la fonction pour vérifier son bon fonctionnement</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_reduction(<span class="dv">50</span>, <span class="dv">20</span>))  <span class="co"># Affiche (10.0, 40.0)</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculer_reduction(<span class="dv">120</span>, <span class="dv">15</span>))  <span class="co"># Affiche (18.0, 102.0)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="explication-2" class="level2">
+<h2 class="anchored" data-anchor-id="explication-2">Explication</h2>
+<p>Dans cet exercice, tu as défini une fonction nommée <code>calculer_reduction</code>. Cette fonction prend deux arguments : - <code>prix_initial</code> : le prix initial du produit, - <code>pourcentage_reduction</code> : le pourcentage de réduction appliqué.</p>
+<p>Le corps de la fonction calcule d’abord le montant de la réduction en multipliant le prix initial par le pourcentage de réduction, puis en divisant par 100. Ensuite, le prix final est obtenu en soustrayant le montant de la réduction au prix initial.</p>
+<p>La fonction retourne un tuple contenant deux valeurs : le montant de la réduction et le prix final après réduction. Cela montre comment une fonction peut retourner plusieurs valeurs, ce qui est utile pour structurer des calculs complexes.</p>
+<p>Les appels de fonction permettent de vérifier que la fonction produit les résultats attendus. Cet exercice met en avant l’utilité des fonctions pour organiser le code et éviter la répétition de calculs similaires.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

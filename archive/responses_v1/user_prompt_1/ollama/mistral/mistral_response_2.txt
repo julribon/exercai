@@ -1,0 +1,44 @@
+ ## Consignes
+
+### Titre du problème : Calculer la surface d'un rectangle
+
+Vous devez écrire une fonction nommée `surface_rectangle()` qui prend en paramètre le long et le large du rectangle. Cette fonction doit retourner la valeur calculée pour la surface du rectangle.
+
+### Étapes
+
+1. Définissez le long et le large du rectangle à partir des données que vous recevrez comme paramètres.
+2. Calculez et renvoiez la surface du rectangle selon la formule `long * large`.
+
+### Exemples d'appels
+
+```python
+surface_rectangle(5, 3) # Renvoie : 15
+surface_rectangle(10, 7) # Renvoie : 70
+```
+
+---
+
+## Code de base
+
+```python
+long = input("Entrez le long du rectangle : ")
+large = input("Entrez le large du rectangle : ")
+
+# Votre code ici
+print(surface_rectangle(long, large))
+```
+
+---
+
+## Solution
+
+```python
+def surface_rectangle(long, large):
+    return long * large
+```
+
+---
+
+## Explication
+
+La fonction `surface_rectangle()` permet de calculer la surface d'un rectangle. Elle prend en paramètre le long et le large du rectangle qui sont utilisés pour calculer la valeur de la surface. La valeur obtenue est alors renvoyée par la fonction. Cela peut être utile pour structurer un programme afin que des tâches spécifiques soient exécutées en une seule étape.

@@ -1,0 +1,197 @@
+Voici une série progressive de 3 exercices sur les fonctions en Python, dans un contexte de vie courante (gestion d'une épicerie), avec une diminution progressive de l'étayage.
+
+---
+
+## Exercice 1 : Calcul du prix total d'un article (Introduction - Étayage fort)
+
+### Consignes
+**Contexte :**
+Tu travailles dans une épicerie et tu dois calculer le prix total d'un article en fonction de sa quantité et de son prix unitaire. Pour éviter de répéter le même calcul, tu décides de créer une fonction qui le fait automatiquement.
+
+**Consigne générale :**
+Crée une fonction qui calcule le prix total d'un article en multipliant sa quantité par son prix unitaire.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_prix_total`.
+2. Cette fonction doit prendre **deux paramètres** :
+   - `quantite` (un nombre entier ou décimal),
+   - `prix_unitaire` (un nombre décimal).
+3. La fonction doit **retourner** le résultat du calcul : `quantite * prix_unitaire`.
+4. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_prix_total(3, 2.5)` doit retourner `7.5` (car 3 × 2.5 = 7.5).
+- `calculer_prix_total(5, 1.2)` doit retourner `6.0` (car 5 × 1.2 = 6.0).
+
+---
+
+### Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_prix_total(3, 2.5))  # Doit afficher 7.5
+print(calculer_prix_total(5, 1.2))  # Doit afficher 6.0
+
+# À toi de compléter la fonction !
+def calculer_prix_total(quantite, prix_unitaire):
+    # Calcule le prix total ici
+    return ...
+```
+
+---
+
+### Solution
+```python
+def calculer_prix_total(quantite, prix_unitaire):
+    return quantite * prix_unitaire
+
+# Tests
+print(calculer_prix_total(3, 2.5))  # Affiche 7.5
+print(calculer_prix_total(5, 1.2))  # Affiche 6.0
+```
+
+---
+
+### Explication
+- **Rôle de la fonction** : Elle calcule le prix total d'un article en multipliant sa quantité par son prix unitaire.
+- **Paramètres** :
+  - `quantite` : nombre d'articles achetés.
+  - `prix_unitaire` : prix d'un seul article.
+- **Valeur retournée** : Le résultat du calcul (`quantite * prix_unitaire`).
+- **Intérêt** : Cette fonction évite de répéter le même calcul et rend le code plus lisible et réutilisable.
+
+---
+
+## Exercice 2 : Calcul du prix avec réduction (Entraînement - Étayage moyen)
+
+### Consignes
+**Contexte :**
+Dans ton épicerie, certains articles bénéficient d'une réduction. Tu dois maintenant calculer le prix total après application d'une réduction en pourcentage.
+
+**Consigne générale :**
+Crée une fonction qui calcule le prix total d'un article après application d'une réduction.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_prix_reduit`.
+2. Cette fonction doit prendre **trois paramètres** :
+   - `quantite` (nombre entier ou décimal),
+   - `prix_unitaire` (nombre décimal),
+   - `reduction` (nombre décimal représentant un pourcentage, ex: 10 pour 10%).
+3. La fonction doit :
+   - Calculer le prix total sans réduction (`quantite * prix_unitaire`).
+   - Appliquer la réduction : soustraire `prix_total * (reduction / 100)`.
+   - **Retourner** le prix après réduction.
+4. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_prix_reduit(3, 2.5, 10)` doit retourner `6.75` (car 7.5 - 10% = 6.75).
+- `calculer_prix_reduit(5, 1.2, 20)` doit retourner `4.8` (car 6.0 - 20% = 4.8).
+
+---
+
+### Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_prix_reduit(3, 2.5, 10))  # Doit afficher 6.75
+print(calculer_prix_reduit(5, 1.2, 20))  # Doit afficher 4.8
+
+# À toi de compléter la fonction !
+def calculer_prix_reduit(quantite, prix_unitaire, reduction):
+    prix_total = quantite * prix_unitaire
+    # Applique la réduction ici
+    return ...
+```
+
+---
+
+### Solution
+```python
+def calculer_prix_reduit(quantite, prix_unitaire, reduction):
+    prix_total = quantite * prix_unitaire
+    prix_reduit = prix_total - (prix_total * reduction / 100)
+    return prix_reduit
+
+# Tests
+print(calculer_prix_reduit(3, 2.5, 10))  # Affiche 6.75
+print(calculer_prix_reduit(5, 1.2, 20))  # Affiche 4.8
+```
+
+---
+
+### Explication
+- **Rôle de la fonction** : Elle calcule le prix total après application d'une réduction en pourcentage.
+- **Paramètres** :
+  - `quantite` : nombre d'articles achetés.
+  - `prix_unitaire` : prix d'un seul article.
+  - `reduction` : pourcentage de réduction à appliquer.
+- **Valeur retournée** : Le prix après réduction.
+- **Intérêt** : Cette fonction étend la précédente en ajoutant un paramètre pour gérer les réductions, ce qui la rend plus flexible.
+
+---
+
+## Exercice 3 : Calcul du prix avec frais de livraison (Approfondissement - Étayage faible)
+
+### Consignes
+**Contexte :**
+Ton épicerie propose désormais un service de livraison. Tu dois calculer le prix total d'une commande en ajoutant des frais de livraison fixes.
+
+**Consigne générale :**
+Crée une fonction qui calcule le prix total d'une commande, incluant les frais de livraison.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_prix_livraison`.
+2. Cette fonction doit prendre **quatre paramètres** :
+   - `quantite` (nombre entier ou décimal),
+   - `prix_unitaire` (nombre décimal),
+   - `reduction` (nombre décimal représentant un pourcentage, ex: 10 pour 10%),
+   - `frais_livraison` (nombre décimal représentant les frais fixes).
+3. La fonction doit :
+   - Calculer le prix total après réduction (comme dans l'exercice 2).
+   - Ajouter les frais de livraison au prix réduit.
+   - **Retourner** le prix final.
+4. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_prix_livraison(3, 2.5, 10, 2.0)` doit retourner `8.75` (car 6.75 + 2.0 = 8.75).
+- `calculer_prix_livraison(5, 1.2, 20, 1.5)` doit retourner `6.3` (car 4.8 + 1.5 = 6.3).
+
+---
+
+### Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_prix_livraison(3, 2.5, 10, 2.0))  # Doit afficher 8.75
+print(calculer_prix_livraison(5, 1.2, 20, 1.5))  # Doit afficher 6.3
+
+# À toi de compléter la fonction !
+def calculer_prix_livraison(quantite, prix_unitaire, reduction, frais_livraison):
+    # Calcule le prix après réduction (comme dans l'exercice 2)
+    # Ajoute les frais de livraison
+    return ...
+```
+
+---
+
+### Solution
+```python
+def calculer_prix_livraison(quantite, prix_unitaire, reduction, frais_livraison):
+    prix_total = quantite * prix_unitaire
+    prix_reduit = prix_total - (prix_total * reduction / 100)
+    prix_final = prix_reduit + frais_livraison
+    return prix_final
+
+# Tests
+print(calculer_prix_livraison(3, 2.5, 10, 2.0))  # Affiche 8.75
+print(calculer_prix_livraison(5, 1.2, 20, 1.5))  # Affiche 6.3
+```
+
+---
+
+### Explication
+- **Rôle de la fonction** : Elle calcule le prix total d'une commande, incluant une réduction et des frais de livraison fixes.
+- **Paramètres** :
+  - `quantite` : nombre d'articles achetés.
+  - `prix_unitaire` : prix d'un seul article.
+  - `reduction` : pourcentage de réduction à appliquer.
+  - `frais_livraison` : frais fixes pour la livraison.
+- **Valeur retournée** : Le prix final après réduction et ajout des frais de livraison.
+- **Intérêt** : Cette fonction combine plusieurs calculs (réduction + frais) et montre comment une fonction peut évoluer pour répondre à des besoins plus complexes tout en restant modulaire.

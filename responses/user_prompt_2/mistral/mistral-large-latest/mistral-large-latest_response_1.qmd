@@ -1,0 +1,80 @@
+Voici un exercice d'approfondissement sur les fonctions en Python, avec un étayage moyen et un contexte scientifique :
+
+---
+
+## Consignes
+
+### **Calcul de l'énergie cinétique**
+En physique, l'énergie cinétique d'un objet en mouvement est donnée par la formule :
+**E = 0.5 × m × v²**
+où :
+- **E** est l'énergie cinétique (en joules),
+- **m** est la masse de l'objet (en kilogrammes),
+- **v** est la vitesse de l'objet (en mètres par seconde).
+
+**Objectif** : Écrire une fonction qui calcule l'énergie cinétique d'un objet en fonction de sa masse et de sa vitesse.
+
+**Étapes** :
+1. Définir une fonction nommée `energie_cinetique` qui prend deux paramètres : `masse` et `vitesse`.
+2. Calculer l'énergie cinétique en utilisant la formule donnée.
+3. Retourner le résultat du calcul.
+4. Tester la fonction avec les exemples ci-dessous.
+
+**Exemples d'appels** :
+- `energie_cinetique(2, 3)` doit retourner `9.0` (car 0.5 × 2 × 3² = 9).
+- `energie_cinetique(5, 10)` doit retourner `250.0` (car 0.5 × 5 × 10² = 250).
+
+**Remarque** : La fonction doit retourner un nombre flottant (float).
+
+---
+
+## Code de base
+
+```python
+# Complétez la fonction ci-dessous
+def energie_cinetique(masse, vitesse):
+    # Votre code ici
+
+# Tests (à ne pas modifier)
+print(energie_cinetique(2, 3))  # Doit afficher 9.0
+print(energie_cinetique(5, 10)) # Doit afficher 250.0
+```
+
+---
+
+## Solution
+
+```python
+def energie_cinetique(masse, vitesse):
+    return 0.5 * masse * vitesse ** 2
+
+# Tests
+print(energie_cinetique(2, 3))  # Affiche 9.0
+print(energie_cinetique(5, 10)) # Affiche 250.0
+```
+
+---
+
+## Explication
+
+### **Rôle de la fonction**
+La fonction `energie_cinetique` permet de calculer l'énergie cinétique d'un objet en fonction de sa masse et de sa vitesse. Elle encapsule la formule physique dans une structure réutilisable.
+
+### **Paramètres**
+- `masse` (float ou int) : Masse de l'objet en kilogrammes.
+- `vitesse` (float ou int) : Vitesse de l'objet en mètres par seconde.
+
+### **Valeur retournée**
+La fonction retourne un nombre flottant (`float`) représentant l'énergie cinétique en joules.
+
+### **Intérêt de la fonction**
+- **Modularité** : Le calcul est isolé dans une fonction, ce qui permet de le réutiliser facilement ailleurs dans le programme.
+- **Clarté** : Le nom de la fonction (`energie_cinetique`) décrit clairement son rôle, ce qui améliore la lisibilité du code.
+- **Maintenabilité** : Si la formule devait être modifiée (par exemple, pour ajouter des corrections), il suffirait de modifier la fonction sans toucher au reste du programme.
+
+---
+
+**Adaptation pédagogique** :
+- **Étayage moyen** : Le code de base est minimal (seulement la structure de la fonction et les tests), mais les consignes restent claires.
+- **Approche scientifique** : Le contexte physique donne du sens à l'exercice tout en restant accessible.
+- **Autonomie** : L'élève doit mobiliser ses connaissances sur les fonctions et les opérations mathématiques sans aide excessive.

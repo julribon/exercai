@@ -1,0 +1,89 @@
+## Consignes
+
+### Calculer le périmètre d’un rectangle
+
+En géométrie, on a souvent besoin de refaire plusieurs fois le même calcul.  
+Par exemple, si l’on connaît la longueur et la largeur de plusieurs rectangles, il est utile de créer une **fonction** pour éviter de réécrire le même code à chaque fois.
+
+**Consigne générale :**  
+Écris une fonction nommée **perimetre_rectangle** qui calcule le périmètre d’un rectangle à partir de sa longueur et de sa largeur.
+
+Étapes de développement :
+
+1. Crée une fonction appelée **perimetre_rectangle**.
+2. Cette fonction doit recevoir deux informations :
+   - la longueur du rectangle ;
+   - la largeur du rectangle.
+3. Dans la fonction, calcule le périmètre avec la formule géométrique suivante :  
+   **périmètre = 2 × (longueur + largeur)**
+4. La fonction doit **retourner** le résultat du calcul.
+5. Dans le programme, appelle ensuite la fonction avec plusieurs rectangles différents.
+6. Affiche les résultats obtenus pour vérifier que la fonction fonctionne correctement.
+
+**Résultat attendu :**  
+Le programme doit afficher le périmètre correspondant aux dimensions données.
+
+**Exemples d’appels de la fonction :**
+- appel avec longueur = 5 et largeur = 3 → valeur retournée : **16**
+- appel avec longueur = 10 et largeur = 4 → valeur retournée : **28**
+- appel avec longueur = 7 et largeur = 2 → valeur retournée : **18**
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Fonction à compléter
+def perimetre_rectangle(longueur, largeur):
+    # calculer le périmètre
+    # retourner le résultat
+    pass
+
+
+# Appels de la fonction
+resultat1 = perimetre_rectangle(5, 3)
+print(resultat1)
+
+resultat2 = perimetre_rectangle(10, 4)
+print(resultat2)
+
+resultat3 = perimetre_rectangle(7, 2)
+print(resultat3)
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+def perimetre_rectangle(longueur, largeur):
+    perimetre = 2 * (longueur + largeur)
+    return perimetre
+
+
+resultat1 = perimetre_rectangle(5, 3)
+print(resultat1)
+
+resultat2 = perimetre_rectangle(10, 4)
+print(resultat2)
+
+resultat3 = perimetre_rectangle(7, 2)
+print(resultat3)
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+Une **fonction** sert à regrouper un calcul ou une action dans un bloc de code que l’on peut réutiliser plusieurs fois.
+
+Ici, la fonction **perimetre_rectangle** permet de calculer le périmètre d’un rectangle sans réécrire la formule à chaque fois.
+
+- **Rôle de la fonction :** calculer le périmètre d’un rectangle.
+- **Rôle des paramètres :**
+  - **longueur** : la longueur du rectangle ;
+  - **largeur** : la largeur du rectangle.
+- **Valeur retournée :** le périmètre calculé.
+
+L’intérêt de cette fonction est qu’elle rend le programme plus clair et plus organisé.  
+Si l’on veut calculer le périmètre de plusieurs rectangles, il suffit d’appeler la même fonction avec d’autres valeurs. Cela montre la **modularité** et la **réutilisation** du code.

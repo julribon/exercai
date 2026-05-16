@@ -1,0 +1,83 @@
+Voici un exercice unitaire sur les fonctions en Python, conforme aux paramètres par défaut et au contexte géométrique demandé :
+
+---
+
+## Consignes
+
+### Calcul de l'aire d'un rectangle
+
+**Contexte :**
+En géométrie, calculer l'aire d'un rectangle est une opération courante. Plutôt que de répéter le même calcul plusieurs fois dans un programme, nous pouvons créer une fonction qui le fait pour nous. Cela rendra le code plus clair et plus facile à réutiliser.
+
+**Consigne générale :**
+Écris une fonction qui calcule l'aire d'un rectangle à partir de sa longueur et de sa largeur.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_aire_rectangle`.
+2. Cette fonction doit prendre deux paramètres : `longueur` et `largeur` (tous deux de type `float`).
+3. La fonction doit retourner l'aire du rectangle, calculée comme le produit de la longueur par la largeur.
+4. Dans le programme principal, appelle cette fonction avec différentes valeurs pour vérifier son bon fonctionnement.
+
+**Exemples d'appels :**
+- `calculer_aire_rectangle(5.0, 3.0)` doit retourner `15.0`.
+- `calculer_aire_rectangle(7.5, 2.0)` doit retourner `15.0`.
+- `calculer_aire_rectangle(10.0, 10.0)` doit retourner `100.0`.
+
+**Résultat attendu :**
+Le programme doit afficher les résultats des appels de la fonction pour les exemples ci-dessus.
+
+---
+
+## Code de base
+
+```python
+# Programme principal pour tester la fonction
+# Appels de la fonction avec les exemples donnés
+print("Aire d'un rectangle de longueur 5.0 et de largeur 3.0 :", calculer_aire_rectangle(5.0, 3.0))
+print("Aire d'un rectangle de longueur 7.5 et de largeur 2.0 :", calculer_aire_rectangle(7.5, 2.0))
+print("Aire d'un rectangle de longueur 10.0 et de largeur 10.0 :", calculer_aire_rectangle(10.0, 10.0))
+
+# À toi de compléter la définition de la fonction ci-dessous !
+def calculer_aire_rectangle(longueur, largeur):
+    # Écris ici le code de la fonction
+    pass
+```
+
+---
+
+## Solution
+
+```python
+# Définition de la fonction
+def calculer_aire_rectangle(longueur, largeur):
+    return longueur * largeur
+
+# Programme principal pour tester la fonction
+print("Aire d'un rectangle de longueur 5.0 et de largeur 3.0 :", calculer_aire_rectangle(5.0, 3.0))
+print("Aire d'un rectangle de longueur 7.5 et de largeur 2.0 :", calculer_aire_rectangle(7.5, 2.0))
+print("Aire d'un rectangle de longueur 10.0 et de largeur 10.0 :", calculer_aire_rectangle(10.0, 10.0))
+```
+
+---
+
+## Explication
+
+**Rôle de la fonction :**
+La fonction `calculer_aire_rectangle` permet de calculer l'aire d'un rectangle de manière réutilisable. Au lieu de répéter le calcul `longueur * largeur` à chaque fois que l'on en a besoin, on peut simplement appeler cette fonction avec les valeurs souhaitées.
+
+**Rôle des paramètres :**
+- `longueur` : représente la longueur du rectangle (en unités de mesure, par exemple en mètres).
+- `largeur` : représente la largeur du rectangle (en unités de mesure, par exemple en mètres).
+Ces paramètres permettent à la fonction de s'adapter à n'importe quel rectangle, tant que ses dimensions sont fournies lors de l'appel.
+
+**Valeur retournée :**
+La fonction retourne l'aire du rectangle, c'est-à-dire le résultat du calcul `longueur * largeur`. Ce résultat peut ensuite être utilisé dans le programme principal, par exemple pour l'afficher ou pour d'autres calculs.
+
+**Intérêt de la fonction :**
+- **Modularité** : Le code est organisé en petites unités logiques (les fonctions), ce qui le rend plus facile à comprendre et à maintenir.
+- **Réutilisation** : La fonction peut être appelée autant de fois que nécessaire avec différentes valeurs, sans avoir à réécrire le calcul.
+- **Clarté** : Le nom de la fonction (`calculer_aire_rectangle`) décrit clairement ce qu'elle fait, ce qui améliore la lisibilité du code.
+
+---
+
+Cet exercice introduit la notion de fonction de manière simple et concrète, en s'appuyant sur un contexte géométrique familier pour les élèves. Le niveau d'étayage fort (consignes détaillées, exemples d'appels, code de base partiellement fourni) guide l'élève tout en lui laissant la liberté de compléter la fonction.

@@ -1,0 +1,294 @@
+# Série progressive d'exercices – Les fonctions en Python
+## Contexte commun : calculer le prix à payer lors d'achats quotidiens
+
+---
+
+# Exercice 1 – Introduction (étayage fort)
+
+## Consignes
+
+### Calculer le prix total d'un achat
+
+#### Contexte
+
+Tu fais tes courses dans un magasin. Chaque article a un prix unitaire et tu achètes une certaine quantité de cet article. Tu veux savoir combien tu vas payer en tout pour cet article.
+
+#### Consigne générale
+
+Tu dois écrire une fonction Python qui calcule le prix total à payer pour un article, en multipliant son prix unitaire par la quantité achetée.
+
+#### Étapes de développement
+
+1. **Réfléchis aux informations nécessaires.** Pour calculer le prix total d'un article, tu as besoin de deux informations : le prix unitaire de l'article (un nombre décimal) et la quantité achetée (un nombre entier).
+
+2. **Définis la fonction.** La fonction s'appelle `calculer_prix_total`. Elle doit recevoir les deux informations citées ci-dessus en paramètres.
+
+3. **Implémente le calcul.** Dans le corps de la fonction, calcule le prix total en multipliant le prix unitaire par la quantité.
+
+4. **Retourne le résultat.** La fonction doit retourner le prix total calculé. Elle ne doit pas l'afficher, seulement le retourner.
+
+5. **Appelle la fonction.** Utilise la fonction avec les exemples ci-dessous et affiche les résultats obtenus avec `print()`.
+
+#### Output attendu
+
+```
+Le prix total est : 4.5
+Le prix total est : 12.0
+Le prix total est : 0.99
+```
+
+#### Exemples d'appels
+
+| Appel de la fonction | Valeur retournée |
+|---|---|
+| `calculer_prix_total(1.5, 3)` | `4.5` |
+| `calculer_prix_total(3.0, 4)` | `12.0` |
+| `calculer_prix_total(0.99, 1)` | `0.99` |
+
+> 💡 **Indice :** En Python, pour multiplier deux valeurs, on utilise l'opérateur `*`. Pour retourner une valeur depuis une fonction, on utilise le mot-clé `return`.
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Étape 1 : Définition de la fonction
+# La fonction s'appelle calculer_prix_total
+# Elle prend deux paramètres : le prix unitaire et la quantité
+
+def calculer_prix_total(_____, _____):
+    # Étape 2 : Calcule le prix total
+    prix_total = _____  # complète cette ligne avec la bonne opération
+
+    # Étape 3 : Retourne le résultat
+    return _____
+
+
+# Étape 4 : Appels de la fonction
+# Complète les appels ci-dessous et affiche les résultats
+
+resultat_1 = calculer_prix_total(1.5, 3)
+print("Le prix total est :", resultat_1)
+
+resultat_2 = calculer_prix_total(_____, _____)
+print("Le prix total est :", resultat_2)
+
+resultat_3 = calculer_prix_total(_____, _____)
+print("Le prix total est :", resultat_3)
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# Définition de la fonction
+def calculer_prix_total(prix_unitaire, quantite):
+    prix_total = prix_unitaire * quantite
+    return prix_total
+
+
+# Appels de la fonction
+resultat_1 = calculer_prix_total(1.5, 3)
+print("Le prix total est :", resultat_1)
+
+resultat_2 = calculer_prix_total(3.0, 4)
+print("Le prix total est :", resultat_2)
+
+resultat_3 = calculer_prix_total(0.99, 1)
+print("Le prix total est :", resultat_3)
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+### Rôle de la fonction
+La fonction `calculer_prix_total` effectue un calcul précis et bien délimité : elle détermine le montant à payer pour un article donné. Ce calcul peut être utile à plusieurs endroits d'un programme (pour chaque article du panier, par exemple) sans avoir à réécrire la multiplication à chaque fois.
+
+### Rôle des paramètres
+- `prix_unitaire` : reçoit le prix d'une unité de l'article (un nombre décimal, de type `float`).
+- `quantite` : reçoit le nombre d'unités achetées (un nombre entier, de type `int`).
+
+Ces deux paramètres permettent à la fonction de fonctionner avec n'importe quel article, sans être limitée à un cas particulier.
+
+### Valeur retournée
+La fonction retourne le résultat du calcul `prix_unitaire * quantite`. Ce résultat est de type `float`. Il peut ensuite être stocké dans une variable, affiché ou utilisé dans d'autres calculs.
+
+### Modularité et réutilisation
+Grâce à cette fonction, il suffit d'un seul appel pour obtenir le prix total d'un article, quelle que soit la valeur des paramètres. Si le calcul doit changer (par exemple, ajouter une taxe), il suffira de modifier la fonction à un seul endroit. C'est le principe de **modularité** : on isole une tâche dans une fonction pour pouvoir la réutiliser et la maintenir facilement.
+
+---
+---
+
+# Exercice 2 – Entraînement (étayage moyen)
+
+## Consignes
+
+### Calculer le prix après réduction
+
+#### Contexte
+
+Dans un magasin, certains articles sont en promotion. Une réduction en pourcentage est appliquée sur le prix initial d'un article. Tu veux écrire un programme qui calcule automatiquement le prix à payer après réduction.
+
+#### Consigne générale
+
+Écris une fonction Python nommée `calculer_prix_reduit` qui calcule et retourne le prix d'un article après application d'une réduction exprimée en pourcentage.
+
+#### Étapes de développement
+
+1. **Identifie les paramètres.** Détermine quelles informations la fonction doit recevoir pour effectuer le calcul.
+
+2. **Définis la fonction** `calculer_prix_reduit` avec les paramètres appropriés.
+
+3. **Implémente le calcul.** Le prix réduit s'obtient en soustrayant la réduction au prix initial. La réduction correspond à un certain pourcentage du prix initial.
+
+4. **Retourne le résultat** et appelle la fonction avec les exemples fournis.
+
+#### Exemples d'appels
+
+| Appel de la fonction | Valeur retournée |
+|---|---|
+| `calculer_prix_reduit(20.0, 10)` | `18.0` |
+| `calculer_prix_reduit(50.0, 25)` | `37.5` |
+| `calculer_prix_reduit(8.0, 50)` | `4.0` |
+
+> 💡 **Indice :** Pour calculer 10 % de 20.0, on peut écrire `20.0 * 10 / 100`.
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Définition de la fonction
+# Réfléchis aux paramètres dont tu as besoin
+
+def calculer_prix_reduit(_____, _____):
+    reduction = _____          # calcule le montant de la réduction
+    prix_reduit = _____        # calcule le prix après réduction
+    return _____
+
+
+# Appels de la fonction
+print(calculer_prix_reduit(20.0, 10))
+print(calculer_prix_reduit(50.0, 25))
+print(calculer_prix_reduit(8.0, 50))
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# Définition de la fonction
+def calculer_prix_reduit(prix_initial, pourcentage_reduction):
+    reduction = prix_initial * pourcentage_reduction / 100
+    prix_reduit = prix_initial - reduction
+    return prix_reduit
+
+
+# Appels de la fonction
+print(calculer_prix_reduit(20.0, 10))
+print(calculer_prix_reduit(50.0, 25))
+print(calculer_prix_reduit(8.0, 50))
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+### Rôle de la fonction
+La fonction `calculer_prix_reduit` encapsule le calcul d'un prix promotionnel. Elle peut être appelée autant de fois que nécessaire, pour n'importe quel article et n'importe quel taux de réduction, sans dupliquer le calcul dans le programme.
+
+### Rôle des paramètres
+- `prix_initial` : le prix de l'article avant réduction (type `float`).
+- `pourcentage_reduction` : le taux de réduction à appliquer, exprimé en pourcentage (type `int` ou `float`).
+
+### Valeur retournée
+La fonction retourne le prix final après déduction de la réduction. Le résultat est de type `float`.
+
+### Modularité et réutilisation
+En isolant ce calcul dans une fonction, le programme devient plus lisible et plus facile à maintenir. Si la règle de calcul change (par exemple, arrondir le résultat), une seule modification dans la fonction suffit pour que tous les appels du programme bénéficient du changement.
+
+---
+---
+
+# Exercice 3 – Approfondissement (étayage faible)
+
+## Consignes
+
+### Calculer le ticket de caisse
+
+#### Contexte
+
+À la caisse d'un magasin, le client achète deux articles différents, chacun avec son propre prix unitaire et sa propre quantité. On souhaite calculer le montant total du ticket de caisse, c'est-à-dire la somme des prix totaux des deux articles.
+
+#### Consigne générale
+
+Écris une fonction Python nommée `calculer_ticket` qui reçoit les informations relatives à deux articles et retourne le montant total à payer pour les deux.
+
+#### Éléments à prendre en compte
+
+- La fonction doit prendre en compte le prix unitaire et la quantité de chacun des deux articles.
+- Le montant total correspond à la somme des prix totaux de chaque article.
+- La fonction doit retourner ce montant total.
+- Appelle la fonction avec au moins deux exemples différents et affiche les résultats.
+
+#### Exemples d'appels
+
+| Appel de la fonction | Valeur retournée |
+|---|---|
+| `calculer_ticket(2.0, 3, 1.5, 2)` | `9.0` |
+| `calculer_ticket(5.0, 1, 0.5, 4)` | `7.0` |
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# À toi de définir la fonction calculer_ticket
+# Pense aux paramètres dont tu as besoin
+
+
+
+# Appels de la fonction
+print(calculer_ticket(2.0, 3, 1.5, 2))
+print(calculer_ticket(5.0, 1, 0.5, 4))
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# Définition de la fonction
+def calculer_ticket(prix1, quantite1, prix2, quantite2):
+    total = prix1 * quantite1 + prix2 * quantite2
+    return total
+
+
+# Appels de la fonction
+print(calculer_ticket(2.0, 3, 1.5, 2))
+print(calculer_ticket(5.0, 1, 0.5, 4))
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+### Rôle de la fonction
+La fonction `calculer_ticket` simule le calcul du montant total d'un ticket de caisse pour deux articles. Elle regroupe en une seule opération le calcul du prix total de chaque article et leur addition.
+
+### Rôle des paramètres
+- `prix1` : prix unitaire du premier article (type `float`).
+- `quantite1` : quantité achetée du premier article (type `int`).
+- `prix2` : prix unitaire du deuxième article (type `float`).
+- `quantite2` : quantité achetée du deuxième article (type `int`).
+
+La fonction accepte donc quatre paramètres, ce qui lui permet de couvrir des situations variées sans modification de son code interne.
+
+### Valeur retournée
+La fonction retourne un unique nombre (type `float`) représentant la somme des deux prix totaux. Ce résultat peut être directement affiché, stocké ou réutilisé dans un programme plus large.
+
+### Modularité et réutilisation
+Cet exercice illustre comment une fonction peut combiner plusieurs calculs en un seul bloc réutilisable. Dans un programme de caisse plus complet, cette fonction pourrait être appelée pour chaque paire d'articles, ou encore servir de base à une fonction encore plus générale. La modularité permet ainsi de construire progressivement des programmes complexes à partir de blocs simples et fiables.

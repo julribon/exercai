@@ -1,0 +1,212 @@
+## Consignes
+
+### Exercice 1 — Introduction : calculer le prix total d’un achat
+
+Dans un petit magasin, on veut éviter de refaire toujours le même calcul à la main.  
+Lorsqu’un client achète plusieurs articles au même prix, on souhaite utiliser une **fonction** pour calculer rapidement le montant total.
+
+**Consigne générale :**  
+Écris une fonction nommée **prix_total** qui calcule le prix à payer pour plusieurs articles identiques.
+
+**Étapes à suivre :**
+
+1. Crée une fonction appelée **prix_total**.
+2. Cette fonction doit recevoir :
+   - le prix d’un article,
+   - le nombre d’articles achetés.
+3. Dans la fonction, calcule le montant total en multipliant :
+   - le prix d’un article
+   - par le nombre d’articles.
+4. La fonction doit **retourner** ce montant total.
+5. Utilise ensuite cette fonction dans le programme avec plusieurs appels.
+6. Affiche les résultats obtenus avec `print()`.
+
+**Ce que la fonction doit faire :**  
+Elle doit renvoyer le prix total d’un achat de plusieurs articles identiques.
+
+**Résultat attendu :**  
+Pour chaque appel, le programme doit afficher le montant total calculé.
+
+**Exemples d’appels :**
+- si le prix d’un article vaut `4` et que le nombre d’articles vaut `3`, la fonction retourne `12`
+- si le prix d’un article vaut `2.5` et que le nombre d’articles vaut `4`, la fonction retourne `10.0`
+- si le prix d’un article vaut `7` et que le nombre d’articles vaut `1`, la fonction retourne `7`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exercice 1
+
+def prix_total(prix, quantite):
+    # Calcule le montant total
+    total = prix * quantite
+    return total
+
+print(prix_total(4, 3))
+print(prix_total(2.5, 4))
+print(prix_total(7, 1))
+```
+
+## Solution
+
+```python
+def prix_total(prix, quantite):
+    total = prix * quantite
+    return total
+
+print(prix_total(4, 3))
+print(prix_total(2.5, 4))
+print(prix_total(7, 1))
+```
+
+## Explication
+
+La fonction **prix_total** sert à regrouper un calcul utile dans un seul bloc de code.
+
+- **Rôle de la fonction :** calculer le montant total d’un achat.
+- **Rôle des paramètres :**
+  - `prix` représente le prix d’un article,
+  - `quantite` représente le nombre d’articles achetés.
+- **Valeur retournée :** la fonction retourne le résultat de la multiplication, c’est-à-dire le montant total.
+- **Intérêt de la fonction :** au lieu de refaire le calcul à chaque fois dans le programme, on écrit une seule fois la fonction puis on la réutilise avec différentes valeurs.
+
+--------------------------------------------------------------------------------
+
+## Consignes
+
+### Exercice 2 — Entraînement : calculer le prix total avec des frais fixes
+
+Dans le même magasin, un service de préparation ajoute des **frais fixes** à chaque commande.  
+On veut maintenant réutiliser une fonction pour calculer le montant final à payer.
+
+**Consigne générale :**  
+Écris une fonction nommée **prix_total** qui calcule le prix final d’une commande en tenant compte :
+- du prix d’un article,
+- du nombre d’articles,
+- de frais fixes ajoutés à la commande.
+
+**Étapes à suivre :**
+
+1. Crée la fonction **prix_total**.
+2. Calcule le coût des articles.
+3. Ajoute les frais fixes au résultat.
+4. Retourne le montant final.
+5. Teste la fonction avec les appels fournis.
+
+**Ce que la fonction doit faire :**  
+Elle doit renvoyer le total de la commande : prix des articles + frais fixes.
+
+**Résultat attendu :**  
+Le programme affiche le montant final pour chaque commande testée.
+
+**Exemples d’appels :**
+- `prix_total(4, 3, 2)` retourne `14`
+- `prix_total(2.5, 4, 1.5)` retourne `11.5`
+- `prix_total(7, 1, 0)` retourne `7`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exercice 2
+
+def prix_total(prix, quantite, frais):
+    # À compléter
+    pass
+
+print(prix_total(4, 3, 2))
+print(prix_total(2.5, 4, 1.5))
+print(prix_total(7, 1, 0))
+```
+
+## Solution
+
+```python
+def prix_total(prix, quantite, frais):
+    total_articles = prix * quantite
+    total_final = total_articles + frais
+    return total_final
+
+print(prix_total(4, 3, 2))
+print(prix_total(2.5, 4, 1.5))
+print(prix_total(7, 1, 0))
+```
+
+## Explication
+
+La fonction **prix_total** permet ici de calculer le montant complet d’une commande.
+
+- **Rôle de la fonction :** calculer un prix final en ajoutant des frais fixes au coût des articles.
+- **Rôle des paramètres :**
+  - `prix` correspond au prix d’un article,
+  - `quantite` correspond au nombre d’articles,
+  - `frais` correspond aux frais fixes ajoutés.
+- **Valeur retournée :** la fonction retourne le total final de la commande.
+- **Intérêt de la fonction :** cette fonction peut être réutilisée pour différentes commandes sans réécrire le calcul à chaque fois.
+
+--------------------------------------------------------------------------------
+
+## Consignes
+
+### Exercice 3 — Approfondissement : calculer le prix total avec remise fixe
+
+Dans le même magasin, certaines commandes bénéficient d’une petite remise fixe.  
+On veut toujours utiliser une fonction pour éviter de répéter les calculs dans le programme.
+
+**Consigne générale :**  
+Écris une fonction nommée **prix_total** qui calcule le montant final d’un achat à partir du prix d’un article, de la quantité achetée et d’une remise fixe à enlever du total.
+
+La fonction doit :
+- calculer le prix de tous les articles,
+- enlever la remise fixe,
+- retourner le montant final.
+
+**Résultat attendu :**  
+Le programme doit afficher les résultats des appels proposés.
+
+**Exemples d’appels :**
+- `prix_total(5, 4, 3)` retourne `17`
+- `prix_total(8, 2, 1)` retourne `15`
+- `prix_total(3.5, 2, 2)` retourne `5.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Exercice 3
+
+def prix_total(prix, quantite, remise):
+    pass
+
+print(prix_total(5, 4, 3))
+print(prix_total(8, 2, 1))
+print(prix_total(3.5, 2, 2))
+```
+
+## Solution
+
+```python
+def prix_total(prix, quantite, remise):
+    total = prix * quantite - remise
+    return total
+
+print(prix_total(5, 4, 3))
+print(prix_total(8, 2, 1))
+print(prix_total(3.5, 2, 2))
+```
+
+## Explication
+
+La fonction **prix_total** sert encore à structurer le programme autour d’un calcul utile dans un contexte réel.
+
+- **Rôle de la fonction :** calculer le montant final après une remise fixe.
+- **Rôle des paramètres :**
+  - `prix` indique le prix d’un article,
+  - `quantite` indique combien d’articles sont achetés,
+  - `remise` indique la somme retirée du total.
+- **Valeur retournée :** la fonction retourne le montant final après calcul.
+- **Intérêt de la fonction :** la fonction rend le code plus clair, plus organisé et plus réutilisable. On peut l’appeler plusieurs fois pour différents achats sans recopier le calcul.

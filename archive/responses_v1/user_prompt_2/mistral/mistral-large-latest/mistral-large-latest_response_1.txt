@@ -1,0 +1,99 @@
+Voici un exercice d'approfondissement sur les fonctions en Python, avec un étayage moyen et un contexte scientifique, conçu pour des élèves débutants ayant déjà une première expérience des fonctions.
+
+---
+
+## Consignes
+
+### Calcul de l'énergie cinétique
+
+En physique, l'énergie cinétique d'un objet en mouvement est donnée par la formule :
+**E = 0.5 × m × v²**
+où :
+- **E** est l'énergie cinétique (en Joules),
+- **m** est la masse de l'objet (en kilogrammes),
+- **v** est la vitesse de l'objet (en mètres par seconde).
+
+**Objectif** : Créer une fonction qui calcule l'énergie cinétique d'un objet à partir de sa masse et de sa vitesse.
+
+**Consignes détaillées** :
+1. Définis une fonction nommée `calculer_energie_cinetique` qui prend **deux paramètres** :
+   - `masse` (un nombre représentant la masse en kg),
+   - `vitesse` (un nombre représentant la vitesse en m/s).
+2. La fonction doit **retourner** la valeur de l'énergie cinétique calculée.
+3. Utilise la formule donnée pour effectuer le calcul.
+4. Teste ta fonction avec les exemples ci-dessous et affiche les résultats.
+
+**Exemples d'appels** :
+- `calculer_energie_cinetique(10, 5)` doit retourner `125.0` (car 0.5 × 10 × 5² = 125).
+- `calculer_energie_cinetique(2, 3)` doit retourner `9.0` (car 0.5 × 2 × 3² = 9).
+
+**Remarque** : La fonction doit être réutilisable pour différents objets sans avoir à réécrire le calcul à chaque fois.
+
+---
+
+## Code de base
+
+```python
+# Appels de test pour vérifier le bon fonctionnement de la fonction
+# Complète les appels ci-dessous avec les valeurs des exemples
+
+# Exemple 1
+resultat1 = calculer_energie_cinetique(10, 5)
+print("Énergie cinétique pour une masse de 10 kg et une vitesse de 5 m/s :", resultat1)
+
+# Exemple 2
+resultat2 = calculer_energie_cinetique(2, 3)
+print("Énergie cinétique pour une masse de 2 kg et une vitesse de 3 m/s :", resultat2)
+
+# Appel supplémentaire (à toi de choisir les valeurs)
+resultat3 = calculer_energie_cinetique(..., ...)
+print("Énergie cinétique pour une masse de ... kg et une vitesse de ... m/s :", resultat3)
+```
+
+---
+
+## Solution
+
+```python
+def calculer_energie_cinetique(masse, vitesse):
+    energie = 0.5 * masse * vitesse ** 2
+    return energie
+
+# Appels de test
+resultat1 = calculer_energie_cinetique(10, 5)
+print("Énergie cinétique pour une masse de 10 kg et une vitesse de 5 m/s :", resultat1)  # Affiche 125.0
+
+resultat2 = calculer_energie_cinetique(2, 3)
+print("Énergie cinétique pour une masse de 2 kg et une vitesse de 3 m/s :", resultat2)  # Affiche 9.0
+
+resultat3 = calculer_energie_cinetique(5, 4)
+print("Énergie cinétique pour une masse de 5 kg et une vitesse de 4 m/s :", resultat3)  # Affiche 40.0
+```
+
+---
+
+## Explication
+
+### Rôle de la fonction
+La fonction `calculer_energie_cinetique` permet de **calculer automatiquement** l'énergie cinétique d'un objet en mouvement, en utilisant la formule physique fournie. Elle évite de répéter le même calcul à chaque fois qu'on en a besoin dans un programme.
+
+### Rôle des paramètres
+- `masse` : représente la masse de l'objet (en kg). C'est une valeur numérique passée en entrée.
+- `vitesse` : représente la vitesse de l'objet (en m/s). C'est aussi une valeur numérique passée en entrée.
+
+### Valeur retournée
+La fonction **retourne** le résultat du calcul (l'énergie cinétique en Joules). Ce résultat peut être stocké dans une variable ou utilisé directement dans un `print`, comme dans les exemples.
+
+### Intérêt de la fonction
+- **Modularité** : Le calcul est isolé dans une fonction, ce qui rend le code plus clair et plus facile à maintenir.
+- **Réutilisation** : La fonction peut être appelée autant de fois que nécessaire avec différentes valeurs de masse et de vitesse, sans avoir à réécrire la formule.
+- **Abstraction** : L'utilisateur de la fonction n'a pas besoin de connaître la formule physique pour l'utiliser, il suffit de savoir quels paramètres fournir.
+
+**Exemple d'utilisation avancée** (non demandé dans l'exercice) :
+Si on voulait calculer l'énergie cinétique de plusieurs objets, on pourrait appeler la fonction dans une boucle, ce qui montrerait encore plus son utilité. Par exemple :
+```python
+objets = [(10, 5), (2, 3), (5, 4)]
+for masse, vitesse in objets:
+    energie = calculer_energie_cinetique(masse, vitesse)
+    print(f"Masse : {masse} kg, Vitesse : {vitesse} m/s → Énergie : {energie} J")
+```

@@ -1,0 +1,40 @@
+ ## Consignes
+
+### Titre : Fonction calculant la longueur d'une arête triangulaire en Python
+
+Vous devez écrire une fonction nommée `calculer_longueur_arête` en utilisant Python pour prendre le paramètre `cote_basse`, qui représente la base d'un triangle équilatère, et calculer sa longueur d'une arête.
+
+Le programme doit imprimer la valeur de la longueur d'une arête du triangle.
+
+#### Exemples d'appels :
+```python
+calculer_longueur_arête(5) # retourne 7.5
+calculer_longueur_arête(10) # retourne 17.320508075688772
+```
+
+## Code de base
+
+```python
+def calculer_longueur_arete(cote_basse):
+    pass
+
+# Code pour tester la fonction
+calculer_longueur_arête(5)
+```
+
+## Solution
+
+```python
+def calculer_longueur_arête(cote_basse):
+    longueur_arete = (cote_basse * Math.sqrt(3)) / 2
+    return longueur_arete
+
+# Code pour tester la fonction
+calculer_longueur_arete(5)
+```
+
+## Explication
+
+Dans ce programme, nous définissons une fonction nommée `calculer_longueur_arête` qui prend un seul paramètre, `cote_basse`, représente la base d'un triangle équilatère. Nous calculons alors sa longueur d'une arête en utilisant la formule (base * sqrt(3)) / 2 et retournons cette valeur.
+
+La fonction est utile dans un programme pour structurer le code et permettre de réutiliser cette fonction dans plusieurs endroits du code, ce qui rendra plus facile à modifier sans avoir à le faire partout.

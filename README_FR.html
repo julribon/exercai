@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme_fr</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_FR_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_FR_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_FR_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_FR_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="README_FR_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_FR_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_FR_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_FR_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_FR_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_FR_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_FR_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_FR_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="comparateur-de-llm-pour-la-génération-dexercices-python" class="level1">
+<h1>Comparateur de LLM pour la génération d’exercices Python</h1>
+<p>Ce projet compare plusieurs modèles de langage en leur envoyant les mêmes consignes pédagogiques afin d’évaluer les réponses produites. Le cas d’usage visé est la génération d’exercices de programmation Python pour des étudiantes et étudiants débutants dans le cadre du cours “Didactique de l’Informatique” à l’Université de Genève.</p>
+<section id="objectif" class="level2">
+<h2 class="anchored" data-anchor-id="objectif">Objectif</h2>
+<p>Pour un prompt utilisateur donné, l’application :</p>
+<ol type="1">
+<li>charge un prompt système et un prompt utilisateur depuis le dossier <code>prompts/</code> ;</li>
+<li>envoie ces prompts aux modèles configurés chez plusieurs fournisseurs ;</li>
+<li>enregistre chaque réponse dans un fichier texte distinct sous <code>responses/</code> ;</li>
+<li>ajoute des statistiques d’exécution dans <code>statistics.txt</code> ;</li>
+<li>conserve l’historique des exécutions précédentes grâce à une numérotation automatique des fichiers.</li>
+</ol>
+</section>
+<section id="fournisseurs-et-modèles-utilisés" class="level2">
+<h2 class="anchored" data-anchor-id="fournisseurs-et-modèles-utilisés">Fournisseurs et modèles utilisés</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fournisseur</th>
+<th>Modèles exécutés par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OpenAI</td>
+<td><code>gpt-5.4</code>, <code>gpt-5.3-codex</code></td>
+</tr>
+<tr class="even">
+<td>Anthropic</td>
+<td><code>claude-opus-4-7</code>, <code>claude-sonnet-4-6</code></td>
+</tr>
+<tr class="odd">
+<td>PublicAI</td>
+<td><code>swiss-ai/apertus-70b-instruct</code>, <code>swiss-ai/apertus-8b-instruct</code></td>
+</tr>
+<tr class="even">
+<td>Infomaniak</td>
+<td><code>mistral3</code></td>
+</tr>
+<tr class="odd">
+<td>Ollama</td>
+<td><code>mistral</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le script principal <code>run.py</code> exécute l’ensemble de ces fournisseurs séquentiellement pour un même prompt.</p>
+</section>
+<section id="structure-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="structure-du-projet">Structure du projet</h2>
+<pre class="text"><code>.
+├── config.py
+├── lib.py
+├── model.py
+├── run.py
+├── run_anthropic.py
+├── run_infomaniak.py
+├── run_ollama.py
+├── run_openai.py
+├── run_publicai.py
+├── requirements.txt
+├── statistics.txt
+├── statistics_archive.txt
+├── prompts/
+│   ├── system_prompt.txt
+│   ├── user_prompt_1.txt
+│   ├── user_prompt_2.txt
+│   └── user_prompt_3.txt
+├── responses/
+├── responses_archive/
+└── tests/
+    ├── connections.ipynb
+    └── openai.ipynb</code></pre>
+</section>
+<section id="fonctionnement" class="level2">
+<h2 class="anchored" data-anchor-id="fonctionnement">Fonctionnement</h2>
+<p>Le comportement commun est défini dans <code>model.py</code> :</p>
+<ul>
+<li>chargement du prompt système et du prompt utilisateur ;</li>
+<li>appel du modèle ;</li>
+<li>mesure du temps d’exécution ;</li>
+<li>comptage approximatif du nombre de mots ;</li>
+<li>sauvegarde des statistiques ;</li>
+<li>enregistrement de la réponse dans un nouveau fichier sans écraser les résultats précédents.</li>
+</ul>
+<p>Les fonctions utilitaires de <code>lib.py</code> gèrent :</p>
+<ul>
+<li>l’analyse des arguments de ligne de commande ;</li>
+<li>le chargement des prompts ;</li>
+<li>l’enregistrement des statistiques ;</li>
+<li>la sauvegarde incrémentale des réponses.</li>
+</ul>
+</section>
+<section id="installation" class="level2">
+<h2 class="anchored" data-anchor-id="installation">Installation</h2>
+<section id="créer-un-environnement-virtuel-avec-mamba" class="level3">
+<h3 class="anchored" data-anchor-id="créer-un-environnement-virtuel-avec-mamba">1. Créer un environnement virtuel avec mamba</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> create <span class="at">-n</span> didinfo python=3.11</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate didinfo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<blockquote class="blockquote">
+<p>Si mamba n’est pas installé, vous pouvez utiliser conda à la place (<code>conda create ...</code>, <code>conda activate ...</code>), ou créer un environnement virtuel Python standard :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate   <span class="co"># macOS/Linux</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv\Scripts\activate</span>      <span class="co"># Windows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</blockquote>
+</section>
+<section id="installer-les-dépendances-python" class="level3">
+<h3 class="anchored" data-anchor-id="installer-les-dépendances-python">2. Installer les dépendances Python</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="installer-ollama-pour-les-modèles-locaux" class="level3">
+<h3 class="anchored" data-anchor-id="installer-ollama-pour-les-modèles-locaux">3. Installer Ollama (pour les modèles locaux)</h3>
+<p>Pour les tests locaux avec Ollama :</p>
+<ol type="1">
+<li>Télécharger et installer Ollama depuis <a href="https://ollama.com">ollama.com</a></li>
+<li>Lancer le service Ollama</li>
+<li>Télécharger les modèles nécessaires :</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull mistral</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="configuration" class="level2">
+<h2 class="anchored" data-anchor-id="configuration">Configuration</h2>
+<p>Les clés d’API sont lues depuis <code>config.py</code>. Le code attend une structure de ce type :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>api_keys <span class="op">=</span> {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"OPENAI_API_KEY"</span>: <span class="st">"..."</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ANTHROPIC_API_KEY"</span>: <span class="st">"..."</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"INFOMANIAK_API_KEY"</span>: <span class="st">"..."</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PUBLICAI_API_KEY"</span>: <span class="st">"..."</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Remarque : pour un usage partagé ou une mise en dépôt public, il est préférable d’utiliser des variables d’environnement plutôt que de stocker les secrets directement dans le code.</p>
+</section>
+<section id="utilisation" class="level2">
+<h2 class="anchored" data-anchor-id="utilisation">Utilisation</h2>
+<section id="exécuter-tous-les-fournisseurs" class="level3">
+<h3 class="anchored" data-anchor-id="exécuter-tous-les-fournisseurs">Exécuter tous les fournisseurs</h3>
+<p>La commande suivante exécute tous les runners configurés avec le prompt utilisateur <code>1</code> :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run.py <span class="at">-p</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exécuter-un-fournisseur-spécifique" class="level3">
+<h3 class="anchored" data-anchor-id="exécuter-un-fournisseur-spécifique">Exécuter un fournisseur spécifique</h3>
+<p>Exemples :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_openai.py <span class="at">-p</span> 2</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_anthropic.py <span class="at">-p</span> 2</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_infomaniak.py <span class="at">-p</span> 3</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_ollama.py <span class="at">-p</span> 1</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_publicai.py <span class="at">-p</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="choisir-explicitement-un-modèle" class="level3">
+<h3 class="anchored" data-anchor-id="choisir-explicitement-un-modèle">Choisir explicitement un modèle</h3>
+<p>Chaque script individuel accepte aussi l’option <code>-m</code> :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_openai.py <span class="at">-p</span> 1 <span class="at">-m</span> gpt-5.4</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_publicai.py <span class="at">-p</span> 1 <span class="at">-m</span> swiss-ai/apertus-8b-instruct</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si aucun modèle n’est fourni, chaque script utilise son modèle par défaut.</p>
+</section>
+</section>
+<section id="format-des-sorties" class="level2">
+<h2 class="anchored" data-anchor-id="format-des-sorties">Format des sorties</h2>
+<p>Les réponses sont enregistrées dans une arborescence de la forme :</p>
+<pre class="text"><code>responses/
+└── user_prompt_1/
+    └── openai/
+        └── gpt-5.4/
+            ├── gpt-5.4_response_1.txt
+            ├── gpt-5.4_response_2.txt
+            └── ...</code></pre>
+<p>Le nom du fichier est incrémenté automatiquement pour éviter tout écrasement.</p>
+<p>Les statistiques sont ajoutées à la fin de <code>statistics.txt</code> sous une forme proche de :</p>
+<pre class="text"><code>PromptID:1, Runner:openai, Model:gpt-5.4, ElapsedTime:1.234s, Words:350</code></pre>
+</section>
+<section id="prompts-pédagogiques" class="level2">
+<h2 class="anchored" data-anchor-id="prompts-pédagogiques">Prompts pédagogiques</h2>
+<p>Le prompt système décrit un cadre de génération d’exercices Python pour débutants. Les réponses attendues suivent une structure pédagogique stable, avec notamment :</p>
+<ul>
+<li>des consignes ;</li>
+<li>un code de base ;</li>
+<li>une solution ;</li>
+<li>une explication.</li>
+</ul>
+<p>Les variantes <code>user_prompt_1.txt</code>, <code>user_prompt_2.txt</code> et <code>user_prompt_3.txt</code> permettent de comparer les sorties selon différentes formulations utilisateur.</p>
+</section>
+<section id="tests-et-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="tests-et-exploration">Tests et exploration</h2>
+<p>Le dossier <code>tests/</code> contient des notebooks Jupyter utiles pour explorer les connexions API et faire des essais ciblés.</p>
+</section>
+<section id="limites-actuelles" class="level2">
+<h2 class="anchored" data-anchor-id="limites-actuelles">Limites actuelles</h2>
+<ul>
+<li>les clés d’API sont centralisées dans <code>config.py</code> ;</li>
+<li>la gestion des erreurs réseau ou des réponses invalides est minimale ;</li>
+<li>les statistiques stockent uniquement le temps d’exécution et le nombre de mots ;</li>
+<li>les résultats sont enregistrés en texte brut, sans format structuré pour une analyse automatique plus poussée.</li>
+</ul>
+</section>
+<section id="pistes-damélioration" class="level2">
+<h2 class="anchored" data-anchor-id="pistes-damélioration">Pistes d’amélioration</h2>
+<ol type="1">
+<li>déplacer les secrets vers des variables d’environnement ;</li>
+<li>ajouter une gestion d’erreurs plus robuste pour chaque fournisseur ;</li>
+<li>exporter les résultats et statistiques en CSV ou JSON ;</li>
+<li>automatiser l’analyse comparative de la qualité pédagogique des réponses ;</li>
+<li>ajouter des tests unitaires pour les utilitaires et les runners.</li>
+</ol>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

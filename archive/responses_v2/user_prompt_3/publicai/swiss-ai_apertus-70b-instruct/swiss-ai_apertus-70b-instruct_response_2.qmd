@@ -1,0 +1,176 @@
+### Exercice 1: Calculer le prix d'un produit
+
+**Consignes (étayage fort)**  
+Un supermarché propose des réductions sur certains produits. Une fonction `calcul_prix` est nécessaire pour déterminer le prix final d'un produit après application des réductions.  
+
+- La fonction `calcul_prix` prend en entrée :
+  - le prix initial du produit (en euros),
+  - un taux de réduction (en pourcentage, par exemple 10% pour 10).  
+
+- La fonction doit retourner le prix final du produit après application de la réduction.  
+
+- Par exemple, si le prix initial est 10 euros et la réduction est de 10%, le prix final sera 9 euros.  
+
+- Utilisez la formule : `prix_final = prix_initial * (1 - taux_reduction / 100)`.  
+
+**Scaffold (étayage fort)**  
+```python
+# Définir la fonction calcul_prix avec les paramètres donnés
+
+# Appel de la fonction pour tester avec un exemple
+# Exemple 1 : prix_initial = 10, taux_reduction = 10
+# Exemple 2 : prix_initial = 20, taux_reduction = 25
+# Exemple 3 : prix_initial = 5, taux_reduction = 5
+
+# Appel de la fonction (à compléter)
+```
+
+**Solution**  
+```python
+def calcul_prix(prix_initial, taux_reduction):
+    """
+    Calcule le prix final d'un produit après application d'une réduction.
+    
+    :param prix_initial: float - Le prix initial du produit (en euros).
+    :param taux_reduction: float - Le taux de réduction (en pourcentage, par exemple 10% pour 10).
+    :return: float - Le prix final du produit après réduction.
+    """
+    # Utiliser la formule : prix_final = prix_initial * (1 - taux_reduction / 100)
+    prix_final = prix_initial * (1 - taux_reduction / 100)
+    return prix_final
+
+# Appels de la fonction pour tester
+print(calcul_prix(10, 10))  # 9.0
+print(calcul_prix(20, 25))  # 15.0
+print(calcul_prix(5, 5))    # 4.75
+```
+
+**Explication**  
+- **Structure de la fonction** : La fonction `calcul_prix` prend deux paramètres, `prix_initial` et `taux_reduction`, et retourne le `prix_final`.  
+- **Paramètres** : `prix_initial` est le prix initial du produit, et `taux_reduction` est le pourcentage de réduction.  
+- **Valeur retournée** : Le prix final calculé en appliquant la réduction.  
+- **Utilité** : Cette fonction permet de calculer de manière modulaire et réutilisable le prix final d’un produit avec une réduction, ce qui facilite la gestion des prix dans un programme plus large (par exemple, un système de caisse).  
+
+---
+
+### Exercice 2: Calculer le nombre de jours restants dans le mois
+
+**Consignes (étayage faible)**  
+Développez une fonction `jours_restants` qui prend en entrée la date du jour (au format `str`) et retourne le nombre de jours restants dans le mois.  
+
+- La fonction doit utiliser la date du jour pour déterminer combien de jours restent jusqu'à la fin du mois.  
+- Utilisez la bibliothèque `datetime` pour extraire la date actuelle et vérifier le nombre de jours restants.  
+- La fonction doit retourner un entier représentant le nombre de jours restants.  
+
+**Scaffold (étayage faible)**  
+```python
+# Importez la bibliothèque datetime
+from datetime import datetime
+
+# Définissez la fonction jours_restants
+def jours_restants(date_aujourdhui):
+    # A compléter
+    pass
+
+# Appel de la fonction (à compléter)
+print(jours_restants(datetime.now().strftime("%Y-%m-%d")))
+```
+
+**Solution**  
+```python
+from datetime import datetime, timedelta
+
+def jours_restants(date_aujourdhui):
+    """
+    Calcule le nombre de jours restants dans le mois à partir d'une date donnée.
+    
+    :param date_aujourdhui: str - La date du jour au format "YYYY-MM-DD".
+    :return: int - Le nombre de jours restants dans le mois.
+    """
+    # Convertir la date en objet datetime
+    date_obj = datetime.strptime(date_aujourdhui, "%Y-%m-%d")
+    
+    # Obtenir le mois et l'année de la date
+    mois, annee = date_obj.month, date_obj.year
+    
+    # Obtenir la date du dernier jour du mois
+    dernier_jour_mois = date_obj.replace(day=28)  # Prendre 28 car c'est le maximum pour tous les mois
+    
+    # Calculer le nombre de jours restants
+    jours_restants = (dernier_jour_mois - date_obj).days + 1
+    
+    return jours_restants
+
+# Appel de la fonction
+print(jours_restants(datetime.now().strftime("%Y-%m-%d")))
+```
+
+**Explication**  
+- **Structure de la fonction** : La fonction `jours_restants` prend une date au format `str` et retourne le nombre de jours restants dans le mois.  
+- **Paramètre** : `date_aujourdhui` est la date du jour au format "YYYY-MM-DD".  
+- **Valeur retournée** : Un entier représentant le nombre de jours restants jusqu'à la fin du mois.  
+- **Utilité** : Cette fonction permet de calculer dynamiquement le nombre de jours restants dans le mois, utile pour des tâches de planification ou de gestion de calendrier.  
+
+---
+
+### Exercice 3: Calculer le nombre de jours entre deux dates
+
+**Consignes (étayage absent)**  
+Écrivez une fonction `jours_entre_dates` qui prend deux dates en entrée (au format "YYYY-MM-DD") et retourne le nombre de jours entre ces deux dates.  
+
+- Utilisez la bibliothèque `datetime` pour convertir les dates en objets `datetime` et calculer la différence.  
+- La fonction doit retourner un entier représentant le nombre de jours entre les deux dates.  
+
+**Scaffold (étayage absent)**  
+```python
+from datetime import datetime
+
+# Définir la fonction jours_entre_dates
+def jours_entre_dates(date1, date2):
+    # A compléter
+    pass
+
+# Appel de la fonction (à compléter)
+print(jours_entre_dates("2023-01-01", "2023-01-31"))
+```
+
+**Solution**  
+```python
+from datetime import datetime
+
+def jours_entre_dates(date1, date2):
+    """
+    Calcule le nombre de jours entre deux dates.
+    
+    :param date1: str - La première date au format "YYYY-MM-DD".
+    :param date2: str - La deuxième date au format "YYYY-MM-DD".
+    :return: int - Le nombre de jours entre les deux dates.
+    """
+    # Convertir les dates en objets datetime
+    date_obj1 = datetime.strptime(date1, "%Y-%m-%d")
+    date_obj2 = datetime.strptime(date2, "%Y-%m-%d")
+    
+    # Calculer la différence de jours
+    difference = (date_obj2 - date_obj1).days
+    
+    return difference
+
+# Appel de la fonction
+print(jours_entre_dates("2023-01-01", "2023-01-31"))  # 30
+```
+
+**Explication**  
+- **Structure de la fonction** : La fonction `jours_entre_dates` prend deux paramètres de type `str`, représentant deux dates, et retourne le nombre de jours entre elles.  
+- **Paramètres** : `date1` et `date2` sont les deux dates à comparer.  
+- **Valeur retournée** : Un entier représentant le nombre de jours entre les deux dates.  
+- **Utilité** : Cette fonction est utile pour des calculs de durée ou de chronologie dans des programmes de gestion de calendrier, de suivi de projet, etc.  
+
+---
+
+### Remarques sur la progression
+
+- **Exercice 1** : Présente la notion de fonction avec un contexte clair (calcul de prix avec réduction), avec un étayage fort pour guider l’élève étape par étape.  
+- **Exercice 2** : Approfondit la notion en ajoutant une dépendance à une bibliothèque (`datetime`), mais avec un étayage plus faible pour augmenter l’autonomie.  
+- **Exercice 3** : Exercice autonome sans étayage, pour vérifier la maîtrise de la notion de fonction et la capacité à résoudre un problème simple de calcul de différence de dates.  
+
+Ces exercices sont conçus pour progresser dans la difficulté et l’autonomie, tout en conservant un contexte pertinent pour l’utilisation de la fonction.

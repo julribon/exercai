@@ -1,0 +1,45 @@
+---
+title: "Créer une fonction pour calculer l'aire d'un rectangle"
+format: html
+---
+
+## Consignes
+Vous devez créer une fonction en Python qui calcule l'aire d'un rectangle.
+
+L'aire d'un rectangle est donnée par la formule suivante : aire = longueur × largeur.
+
+La fonction doit s'appeler `calculer_aire_rectangle` et doit prendre deux arguments : `longueur` et `largeur`.
+
+La fonction doit retourner l'aire du rectangle.
+
+Voici deux exemples d'utilisation de la fonction :
+
+1. Si on appelle la fonction avec `longueur = 5` et `largeur = 3`, la fonction doit retourner `15`.
+2. Si on appelle la fonction avec `longueur = 10` et `largeur = 2`, la fonction doit retourner `20`.
+
+## Scaffold
+```python
+# Créez une fonction appelée calculer_aire_rectangle qui prend deux arguments : longueur et largeur
+# La fonction doit retourner l'aire du rectangle
+# Appelez la fonction avec les arguments 5 et 3 et affichez le résultat
+# Appelez la fonction avec les arguments 10 et 2 et affichez le résultat
+```
+
+## Solution
+```python
+def calculer_aire_rectangle(longueur, largeur):
+    """Calcule l'aire d'un rectangle."""
+    aire = longueur * largeur
+    return aire
+
+# Appels de la fonction
+print(calculer_aire_rectangle(5, 3))  # Affiche 15
+print(calculer_aire_rectangle(10, 2))  # Affiche 20
+```
+
+## Explication
+La fonction `calculer_aire_rectangle` prend deux arguments : `longueur` et `largeur`. Elle calcule l'aire du rectangle en multipliant la longueur par la largeur et retourne le résultat.
+
+Les appels de la fonction `calculer_aire_rectangle(5, 3)` et `calculer_aire_rectangle(10, 2)` démontrent comment utiliser la fonction pour calculer l'aire de rectangles de différentes dimensions.
+
+Les fonctions sont utiles pour structurer le code de manière modulaire et réutilisable. Elles permettent de regrouper des instructions qui accomplissent une tâche spécifique, ce qui facilite la lecture, la maintenance et la réutilisation du code.

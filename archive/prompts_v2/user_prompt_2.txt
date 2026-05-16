@@ -1,0 +1,11 @@
+## Exemple 2
+
+Objectifs :
+- approfondir la notion de fonction,
+- permettre à l’élève d’écrire et d’appeler une fonction,
+- favoriser l’autonomie de l’élève.
+
+Paramètres :
+- type d’exercice : exercice unitaire,
+- étayage : étayage absent,
+- contexte : contexte scientifique.

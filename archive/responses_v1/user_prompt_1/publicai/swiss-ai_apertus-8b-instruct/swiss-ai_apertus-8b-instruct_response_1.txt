@@ -1,0 +1,81 @@
+# Exercice unitaire : Introduction aux fonctions en Python (géométrie)
+
+## Consignes  
+### 1. Consignes générales
+Dans cet exercice, vous allez apprendre à utiliser des fonctions en Python pour structurer votre code.
+
+### 2. Contexte  
+Imaginez que vous travaillez dans un studio d'architecture. Vous devez calculer la surface d'un rectangle en fonction de ses dimensions (largeur et hauteur).
+
+### 3. Tâche  
+Écrivez une fonction qui prend en entrée deux paramètres (largeur et hauteur) et retourne la surface du rectangle. Utilisez cette fonction dans un programme pour calculer la surface de plusieurs rectangles.
+
+### 4. Output attendu  
+```python
+# Exemple d'appel de la fonction
+largeur = 5
+hauteur = 3
+surface = calculer_surface(largeur, hauteur)
+print(f"La surface du rectangle est {surface}")
+```
+
+### 5. Exemples d'appels  
+```python
+# Exemple 1
+largeur1 = 4
+hauteur1 = 2
+print(f"La surface du rectangle 1 est {calculer_surface(largeur1, hauteur1)}")
+
+# Exemple 2
+largeur2 = 6
+hauteur2 = 4
+print(f"La surface du rectangle 2 est {calculer_surface(largeur2, hauteur2)}")
+```
+
+## Code de base  
+```python
+# Définition de la fonction
+def calculer_surface(largeur, hauteur):
+    return largeur * hauteur
+```
+
+## Solution  
+```python
+# Définition de la fonction
+def calculer_surface(largeur, hauteur):
+    return largeur * hauteur
+
+# Exemple d'utilisation
+largeur = 5
+hauteur = 3
+surface = calculer_surface(largeur, hauteur)
+print(f"La surface du rectangle est {surface}")
+```
+
+## Explication  
+### 1. Rôle de la fonction  
+La fonction `calculer_surface` prend en entrée deux paramètres (largeur et hauteur) et retourne la surface du rectangle. Elle est conçue pour être réutilisée dans plusieurs parties de votre programme.
+
+### 2. Utilité de la fonction  
+En encapsulant le calcul de la surface dans une fonction, vous améliorez la lisibilité et la modularité de votre code. Vous pouvez facilement modifier le calcul de la surface si nécessaire (par exemple, ajouter une marge pour les dimensions) sans avoir à changer plusieurs parties du programme.
+
+### 3. Appel de la fonction  
+Les exemples d'appels de la fonction montrent comment l'utiliser pour calculer la surface de rectangles différents. Chaque appel passe deux paramètres à la fonction, et elle retourne la surface calculée.
+
+---
+
+## Exemple 2 – Variation du niveau d’étayage
+
+Génère la même série d’exercices avec un niveau d’étayage faible.
+
+Utilise :
+- étayage faible,
+- un exercice d’entraînement,
+- contexte mathématique.
+
+L’exercice doit :
+- introduire la notion de fonction,
+- être un peu plus complexe,
+- permettre à l’élève d’écrire une fonction simple et de l’utiliser dans un programme.
+
+Respecte strictement la structure définie dans le prompt système.

@@ -1,0 +1,60 @@
+---
+title: "Fonction en géométrie : Calculer l'aire d'un cercle "
+format: html
+---
+
+## Consignes 
+  
+Écrivez une fonction en Python nommée `aire_cercle` qui prend en entrée le rayon d'un cercle et retourne l'aire de ce cercle. L'aire d'un cercle est calculée en utilisant la formule : 
+
+$$\text{Aire} = \pi \times \text{rayon}^2$$
+
+Votre fonction doit :  
+1. Prendre un seul argument, le rayon (une valeur numérique).  
+2. Retourner l'aire calculée.  
+3. Utiliser la valeur de π fournie par la bibliothèque math.  
+  
+**Exemples d'appels**  
+- `aire_cercle(3)` doit retourner environ 28.27 (arrondi à 2 décimales).  
+- `aire_cercle(5)` doit retourner environ 78.54 (arrondi à 2 décimales).  
+
+**Étayage**  
+Pour vous aider, voici la structure de base de la fonction :  
+```python
+def aire_cercle(rayon):
+    # Votre implémentation ici
+    return 0  # Cette ligne est à remplacer par votre calcul
+```  
+
+**Remarques :**  
+La fonction `aire_cercle` est un exemple simple d'une fonction qui prend un argument, effectue un calcul et retourne le résultat. Elle utilise la constante π pour le calcul de l'aire.  
+
+
+## Solution  
+```python
+import math  # Importation de la bibliothèque math pour utiliser π
+
+def aire_cercle(rayon):
+    # Calcul de l'aire à partir du rayon
+    aire = math.pi * (rayon ** 2)
+    return aire
+
+# Exemple d'appel de la fonction
+print(aire_cercle(3))  # Doit afficher environ 28.27
+print(aire_cercle(5))  # Doit afficher environ 78.54
+```
+
+
+## Explication  
+Cette fonction `aire_cercle` est conçue pour calculer l'aire d'un cercle à partir de son rayon. Voici comment elle fonctionne :  
+1. **Importation de la bibliothèque math** : Cette ligne importe la bibliothèque `math` qui contient la valeur de π.  
+2. **Définition de la fonction** : La fonction `aire_cercle` prend un argument `rayon`.  
+3. **Calcul de l'aire** : L'aire est calculée en utilisant la formule $\text{aire} = \pi \times \text{rayon}^2$. La bibliothèque `math.pi` fournit la valeur de π.  
+4. **Retour de la valeur** : La fonction retourne le résultat du calcul.  
+
+L'utilisation d'une fonction pour ce calcul présente plusieurs avantages :  
+- **Modularité** : Le calcul est encapsulé dans une fonction, ce qui le rend réutilisable ailleurs dans le programme.  
+- **Lisibilité** : Le nom de la fonction `aire_cercle` indique clairement son but, ce qui rend le code plus facile à comprendre.  
+- **Simplicité** : Un appel simple `aire_cercle(3)` suffit pour obtenir l'aire d'un cercle de rayon 3, sans avoir à répéter le calcul.  
+
+Cette fonction peut être appelée plusieurs fois avec différents rayons pour obtenir différentes aires, ce qui montre son utilité pour des calculs répétés.  

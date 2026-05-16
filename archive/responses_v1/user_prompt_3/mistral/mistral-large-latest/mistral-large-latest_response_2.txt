@@ -1,0 +1,193 @@
+Voici une série progressive de 3 exercices sur les fonctions en Python, centrée sur un contexte de **gestion de budget personnel** (vie courante). La progression suit les contraintes demandées : même contexte, étayage décroissant, et complexité croissante.
+
+---
+
+## Exercice 1 : Calculer le solde après une dépense (Introduction)
+**Étayage fort** – Consignes très guidées, exemples détaillés.
+
+---
+
+### 1. Consignes
+**Contexte**
+Tu gères ton argent de poche et tu veux créer un programme pour calculer ton solde après une dépense. Par exemple, si tu as 50 € et que tu achètes un livre à 12 €, ton solde sera de 38 €.
+
+**Objectif**
+Écrire une fonction `calculer_solde` qui :
+- prend en entrée ton **solde actuel** (nombre décimal) et le **montant de la dépense** (nombre décimal),
+- retourne le **nouveau solde** après la dépense.
+
+**Étapes**
+1. Définir une fonction nommée `calculer_solde` avec deux paramètres : `solde_actuel` et `depense`.
+2. Calculer le nouveau solde en soustrayant la dépense au solde actuel.
+3. Retourner le résultat du calcul.
+
+**Exemples d’appels**
+```python
+# Si tu as 50 € et que tu dépenses 12 €
+print(calculer_solde(50, 12))  # Affiche 38.0
+
+# Si tu as 25.50 € et que tu dépenses 7.20 €
+print(calculer_solde(25.50, 7.20))  # Affiche 18.3
+```
+
+---
+
+### 2. Code de base
+```python
+# Appels de la fonction pour vérifier son fonctionnement
+print(calculer_solde(100, 30))      # Doit afficher 70.0
+print(calculer_solde(15.75, 5.25))  # Doit afficher 10.5
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_solde(solde_actuel, depense):
+    return solde_actuel - depense
+
+# Appels de test
+print(calculer_solde(100, 30))      # Affiche 70.0
+print(calculer_solde(15.75, 5.25))  # Affiche 10.5
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : Calculer le solde restant après une dépense.
+- **Paramètres** :
+  - `solde_actuel` : Le montant d'argent disponible avant la dépense.
+  - `depense` : Le montant à soustraire.
+- **Valeur retournée** : Le nouveau solde (`solde_actuel - depense`).
+- **Intérêt** : Cette fonction évite de répéter le calcul à chaque fois et peut être réutilisée pour différentes dépenses.
+
+---
+
+## Exercice 2 : Calculer le solde après plusieurs dépenses (Entraînement)
+**Étayage moyen** – Moins d’étapes intermédiaires, mais même contexte.
+
+---
+
+### 1. Consignes
+**Contexte**
+Tu veux maintenant calculer ton solde après **plusieurs dépenses** dans la journée. Par exemple, si tu as 100 € et que tu fais 3 dépenses de 10 €, 15 € et 5 €, ton solde final sera de 70 €.
+
+**Objectif**
+Écrire une fonction `calculer_solde_total` qui :
+- prend en entrée ton **solde initial** (nombre décimal) et **une liste de dépenses** (plusieurs montants),
+- retourne le **solde final** après toutes les dépenses.
+
+**Exemples d’appels**
+```python
+# Solde initial de 100 €, dépenses de 10 €, 15 € et 5 €
+print(calculer_solde_total(100, [10, 15, 5]))  # Affiche 70.0
+
+# Solde initial de 50 €, dépenses de 5 € et 3.50 €
+print(calculer_solde_total(50, [5, 3.50]))     # Affiche 41.5
+```
+
+---
+
+### 2. Code de base
+```python
+# Appels de la fonction pour vérifier son fonctionnement
+print(calculer_solde_total(200, [20, 30, 10]))  # Doit afficher 140.0
+print(calculer_solde_total(75.50, [10, 2.50]))  # Doit afficher 63.0
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_solde_total(solde_initial, depenses):
+    solde = solde_initial
+    for montant in depenses:
+        solde = solde - montant
+    return solde
+
+# Appels de test
+print(calculer_solde_total(200, [20, 30, 10]))  # Affiche 140.0
+print(calculer_solde_total(75.50, [10, 2.50]))  # Affiche 63.0
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : Calculer le solde après plusieurs dépenses en soustrayant chaque montant successivement.
+- **Paramètres** :
+  - `solde_initial` : Le montant de départ.
+  - `depenses` : Une liste de montants à soustraire (ex: `[10, 15, 5]`).
+- **Valeur retournée** : Le solde final après toutes les dépenses.
+- **Intérêt** : La fonction gère automatiquement plusieurs dépenses sans avoir à les soustraire une par une manuellement.
+
+---
+
+## Exercice 3 : Calculer le solde avec économies et dépenses (Approfondissement)
+**Étayage faible** – Plus d’autonomie, même contexte étendu.
+
+---
+
+### 1. Consignes
+**Contexte**
+Tu veux maintenant gérer à la fois tes **dépenses** et tes **économies** (par exemple, de l’argent reçu pour ton anniversaire). Par exemple, si tu as 50 €, que tu dépenses 20 € et que tu reçois 30 €, ton solde final sera de 60 €.
+
+**Objectif**
+Écrire une fonction `calculer_solde_final` qui :
+- prend en entrée ton **solde initial**, une **liste de dépenses** et une **liste d’économies**,
+- retourne le **solde final** après toutes les opérations.
+
+**Exemples d’appels**
+```python
+# Solde initial de 50 €, dépenses de 20 €, économies de 30 €
+print(calculer_solde_final(50, [20], [30]))  # Affiche 60.0
+
+# Solde initial de 100 €, dépenses de 10 € et 5 €, économies de 20 €
+print(calculer_solde_final(100, [10, 5], [20]))  # Affiche 105.0
+```
+
+---
+
+### 2. Code de base
+```python
+# Appels de la fonction pour vérifier son fonctionnement
+print(calculer_solde_final(80, [10, 5], [15]))  # Doit afficher 80.0
+print(calculer_solde_final(30, [5], [10, 20]))  # Doit afficher 55.0
+```
+
+---
+
+### 3. Solution
+```python
+def calculer_solde_final(solde_initial, depenses, economies):
+    solde = solde_initial
+    for montant in depenses:
+        solde = solde - montant
+    for montant in economies:
+        solde = solde + montant
+    return solde
+
+# Appels de test
+print(calculer_solde_final(80, [10, 5], [15]))      # Affiche 80.0
+print(calculer_solde_final(30, [5], [10, 20]))      # Affiche 55.0
+```
+
+---
+
+### 4. Explication
+- **Rôle de la fonction** : Calculer le solde final en soustrayant les dépenses et en ajoutant les économies.
+- **Paramètres** :
+  - `solde_initial` : Le montant de départ.
+  - `depenses` : Liste des montants à soustraire.
+  - `economies` : Liste des montants à ajouter.
+- **Valeur retournée** : Le solde final après toutes les opérations.
+- **Intérêt** : La fonction combine deux types d’opérations (dépenses et économies) en une seule étape, ce qui simplifie la gestion du budget.
+
+---
+
+### Notes pédagogiques
+- **Progression** :
+  - Exercice 1 : Fonction simple avec 2 paramètres.
+  - Exercice 2 : Introduction des listes (sans les nommer explicitement) pour gérer plusieurs dépenses.
+  - Exercice 3 : Combinaison de deux listes (dépenses et économies) pour un calcul plus complet.
+- **Étayage** : Les consignes deviennent moins détaillées, et le code de base est minimal dans l’exercice 3.
+- **Contexte** : Le thème du budget personnel est maintenu pour donner du sens aux calculs.

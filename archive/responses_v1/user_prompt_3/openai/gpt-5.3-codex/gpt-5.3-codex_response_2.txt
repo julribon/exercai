@@ -1,0 +1,189 @@
+## Consignes  
+### Exercice 1 — Introduction (étayage fort)  
+**Contexte (vie courante)**  
+Tu aides une petite boulangerie à calculer rapidement le prix total d’un achat.  
+Pour éviter de répéter le même calcul dans tout le programme, on veut créer une fonction.
+
+**Consigne générale**  
+Crée une fonction nommée **calculer_total** qui calcule le montant total à payer à partir :
+- du prix d’un article,
+- de la quantité achetée.
+
+**Étapes à suivre**  
+1. Crée la fonction `calculer_total`.  
+2. Prévois deux paramètres :  
+   - le prix d’un article (en euros),  
+   - la quantité d’articles.  
+3. Dans la fonction, calcule le total avec la multiplication :  
+   - total = prix × quantité  
+4. Retourne le résultat avec `return`.  
+5. Dans le programme principal, appelle la fonction plusieurs fois.  
+6. Affiche les résultats avec `print()`.
+
+**Résultat attendu**  
+La fonction doit **retourner un nombre** représentant le prix total à payer.
+
+**Exemples d’appels attendus**  
+- `calculer_total(1.2, 3)` retourne `3.6`  
+- `calculer_total(2.5, 4)` retourne `10.0`  
+- `calculer_total(0.95, 6)` retourne `5.7`
+
+--------------------------------------------------------------------------------
+
+## Code de base  
+```python
+# Exercice 1 - Introduction
+
+def calculer_total(prix_article, quantite):
+    # À compléter :
+    # 1) calculer le total
+    # 2) retourner le total
+    pass
+
+# Appels de test
+print(calculer_total(1.2, 3))   # attendu : 3.6
+print(calculer_total(2.5, 4))   # attendu : 10.0
+print(calculer_total(0.95, 6))  # attendu : 5.7
+```
+
+## Solution
+```python
+# Exercice 1 - Solution
+
+def calculer_total(prix_article, quantite):
+    total = prix_article * quantite
+    return total
+
+print(calculer_total(1.2, 3))
+print(calculer_total(2.5, 4))
+print(calculer_total(0.95, 6))
+```
+  
+## Explication  
+La fonction `calculer_total` sert à regrouper un calcul utile : multiplier un prix par une quantité.  
+- Les **paramètres** sont `prix_article` et `quantite`.  
+- La fonction **retourne** `total`, le montant à payer.  
+
+Intérêt : au lieu de réécrire `prix * quantité` partout, on appelle simplement la fonction. Le code est plus clair, plus modulaire, et plus facile à réutiliser.
+
+## Consignes  
+### Exercice 2 — Entraînement (étayage moyen)  
+**Contexte (vie courante)**  
+La boulangerie veut maintenant ajouter des frais fixes d’emballage pour certaines commandes.
+
+**Consigne générale**  
+Écris une fonction nommée **calculer_total** qui calcule le montant final d’un achat avec :
+- le prix d’un article,
+- la quantité,
+- un coût d’emballage fixe ajouté à la fin.
+
+**Étapes à suivre**  
+1. Crée la fonction `calculer_total`.  
+2. Calcule le sous-total (prix × quantité).  
+3. Ajoute le coût d’emballage au sous-total.  
+4. Retourne le montant final.  
+5. Vérifie avec les appels proposés.
+
+**Résultat attendu**  
+La fonction retourne un nombre : **total final = (prix × quantité) + emballage**.
+
+**Exemples d’appels**  
+- `calculer_total(1.2, 3, 0.5)` retourne `4.1`  
+- `calculer_total(2.0, 5, 1.0)` retourne `11.0`  
+- `calculer_total(0.9, 10, 0.0)` retourne `9.0`
+
+--------------------------------------------------------------------------------
+
+## Code de base  
+```python
+# Exercice 2 - Entraînement
+
+def calculer_total(prix_article, quantite, emballage):
+    # À compléter
+    pass
+
+print(calculer_total(1.2, 3, 0.5))  # attendu : 4.1
+print(calculer_total(2.0, 5, 1.0))  # attendu : 11.0
+print(calculer_total(0.9, 10, 0.0)) # attendu : 9.0
+```
+
+## Solution
+```python
+# Exercice 2 - Solution
+
+def calculer_total(prix_article, quantite, emballage):
+    sous_total = prix_article * quantite
+    total_final = sous_total + emballage
+    return total_final
+
+print(calculer_total(1.2, 3, 0.5))
+print(calculer_total(2.0, 5, 1.0))
+print(calculer_total(0.9, 10, 0.0))
+```
+  
+## Explication  
+La fonction `calculer_total` est réutilisée avec un besoin un peu plus riche.  
+- `prix_article` et `quantite` servent à calculer le sous-total.  
+- `emballage` est un coût fixe ajouté.  
+- La valeur **retournée** est le total final de la commande.  
+
+On garde la même logique de modularité : un seul bloc de code pour faire le calcul, réutilisable pour plusieurs commandes.
+
+## Consignes  
+### Exercice 3 — Approfondissement (étayage faible)  
+**Contexte (vie courante)**  
+La boulangerie applique parfois une remise fixe (en euros) sur le montant total de la commande.
+
+**Consigne générale**  
+Crée une fonction nommée **calculer_total** pour obtenir le montant à payer à partir de :
+- prix d’un article,
+- quantité,
+- coût d’emballage,
+- remise fixe.
+
+La fonction doit retourner le total final de la commande.
+
+**Indication minimale**  
+Le calcul attendu suit cette idée :  
+montant final = (prix × quantité) + emballage - remise
+
+**Exemples d’appels (vérification)**  
+- `calculer_total(2.0, 4, 1.0, 0.5)` retourne `8.5`  
+- `calculer_total(1.5, 6, 0.0, 1.0)` retourne `8.0`  
+- `calculer_total(3.0, 2, 0.5, 0.0)` retourne `6.5`
+
+--------------------------------------------------------------------------------
+
+## Code de base  
+```python
+# Exercice 3 - Approfondissement
+
+def calculer_total(prix_article, quantite, emballage):
+    # Compléter la fonction pour tenir compte de la remise fixe
+    pass
+
+print(calculer_total(2.0, 4, 1.0, 0.5))
+print(calculer_total(1.5, 6, 0.0, 1.0))
+print(calculer_total(3.0, 2, 0.5, 0.0))
+```
+
+## Solution
+```python
+# Exercice 3 - Solution
+
+def calculer_total(prix_article, quantite, emballage, remise):
+    montant = (prix_article * quantite) + emballage - remise
+    return montant
+
+print(calculer_total(2.0, 4, 1.0, 0.5))
+print(calculer_total(1.5, 6, 0.0, 1.0))
+print(calculer_total(3.0, 2, 0.5, 0.0))
+```
+  
+## Explication  
+Dans cette version, la fonction `calculer_total` centralise encore le calcul du paiement, avec un paramètre supplémentaire.  
+- `prix_article`, `quantite`, `emballage` construisent le montant de base.  
+- `remise` diminue ce montant.  
+- La fonction **retourne** le montant final.  
+
+Même objectif que dans les exercices précédents : écrire une fonction réutilisable pour éviter la répétition des calculs et rendre le programme plus lisible.

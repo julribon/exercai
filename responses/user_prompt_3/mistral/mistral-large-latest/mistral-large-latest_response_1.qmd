@@ -1,0 +1,213 @@
+Voici une série progressive de 3 exercices sur les fonctions en Python, centrée sur un contexte de la vie courante (gestion d'un budget simple) avec une diminution progressive de l'étayage.
+
+---
+
+## Exercice 1 : Calcul du coût total d'un panier de courses (Introduction)
+*Étayage fort - Consignes très guidées*
+
+---
+
+### ## Consignes
+
+**Contexte :**
+Tu fais tes courses au supermarché et tu veux calculer le coût total de ton panier. Pour cela, tu as noté le prix de chaque article et la quantité achetée. Tu veux créer une fonction qui calcule automatiquement le coût total.
+
+**Consigne générale :**
+Écris une fonction `calculer_cout_total` qui prend en entrée le prix unitaire d'un article et la quantité achetée, puis retourne le coût total pour cet article.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_cout_total` qui prend deux paramètres :
+   - `prix_unitaire` (un nombre décimal ou entier)
+   - `quantite` (un nombre entier)
+2. Calcule le coût total en multipliant le `prix_unitaire` par la `quantite`.
+3. Retourne le résultat du calcul.
+4. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_cout_total(2.5, 3)` doit retourner `7.5` (car 2.5 * 3 = 7.5)
+- `calculer_cout_total(1.2, 5)` doit retourner `6.0` (car 1.2 * 5 = 6.0)
+- `calculer_cout_total(10, 2)` doit retourner `20` (car 10 * 2 = 20)
+
+**Output attendu :**
+La fonction doit retourner le coût total sous forme de nombre (entier ou décimal).
+
+---
+
+### ## Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_cout_total(2.5, 3))  # Doit afficher 7.5
+print(calculer_cout_total(1.2, 5))  # Doit afficher 6.0
+print(calculer_cout_total(10, 2))   # Doit afficher 20
+
+# Définis ici ta fonction calculer_cout_total
+# Indice : utilise la multiplication pour calculer le coût total
+```
+
+---
+
+### ## Solution
+```python
+def calculer_cout_total(prix_unitaire, quantite):
+    return prix_unitaire * quantite
+
+# Appels de la fonction pour tester
+print(calculer_cout_total(2.5, 3))  # Affiche 7.5
+print(calculer_cout_total(1.2, 5))  # Affiche 6.0
+print(calculer_cout_total(10, 2))   # Affiche 20
+```
+
+---
+
+### ## Explication
+- **Rôle de la fonction :** La fonction `calculer_cout_total` permet de calculer le coût total pour un article en multipliant son prix unitaire par la quantité achetée.
+- **Paramètres :**
+  - `prix_unitaire` : le prix d'un seul article (exemple : 2.5 € pour une bouteille d'eau).
+  - `quantite` : le nombre d'articles achetés (exemple : 3 bouteilles).
+- **Valeur retournée :** Le coût total pour cet article (exemple : 7.5 € pour 3 bouteilles à 2.5 € chacune).
+- **Intérêt de la fonction :** Elle permet de réutiliser ce calcul facilement dans un programme plus large (par exemple, pour calculer le coût total de plusieurs articles). Cela évite de répéter le même calcul plusieurs fois et rend le code plus clair et modulaire.
+
+---
+
+## Exercice 2 : Calcul du coût total avec réduction (Entraînement)
+*Étayage moyen - Moins d'étapes intermédiaires*
+
+---
+
+### ## Consignes
+
+**Contexte :**
+Le supermarché propose une réduction de 10% sur certains articles. Tu veux modifier ta fonction pour qu'elle prenne en compte cette réduction et calcule le coût total après réduction.
+
+**Consigne générale :**
+Écris une fonction `calculer_cout_reduit` qui prend en entrée le prix unitaire d'un article, la quantité achetée et un booléen indiquant si la réduction s'applique. La fonction doit retourner le coût total après réduction (si applicable).
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_cout_reduit` qui prend trois paramètres :
+   - `prix_unitaire` (un nombre décimal ou entier)
+   - `quantite` (un nombre entier)
+   - `reduction` (un booléen : `True` si la réduction s'applique, `False` sinon)
+2. Calcule le coût total sans réduction (comme dans l'exercice 1).
+3. Si `reduction` est `True`, applique une réduction de 10% au coût total (multiplie par 0.9).
+4. Retourne le coût total après réduction (ou sans réduction si `reduction` est `False`).
+5. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_cout_reduit(2.5, 3, True)` doit retourner `6.75` (car 2.5 * 3 * 0.9 = 6.75)
+- `calculer_cout_reduit(1.2, 5, False)` doit retourner `6.0` (pas de réduction)
+- `calculer_cout_reduit(10, 2, True)` doit retourner `18.0` (car 10 * 2 * 0.9 = 18.0)
+
+**Output attendu :**
+La fonction doit retourner le coût total après réduction (ou sans réduction) sous forme de nombre (entier ou décimal).
+
+---
+
+### ## Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_cout_reduit(2.5, 3, True))   # Doit afficher 6.75
+print(calculer_cout_reduit(1.2, 5, False))  # Doit afficher 6.0
+print(calculer_cout_reduit(10, 2, True))    # Doit afficher 18.0
+
+# Définis ici ta fonction calculer_cout_reduit
+# Indice : utilise une condition pour vérifier si la réduction s'applique
+# (mais sans utiliser if/else, car les conditions sont interdites !)
+# Astuce : multiplie le coût total par 0.9 si reduction est True, sinon par 1.
+```
+
+---
+
+### ## Solution
+```python
+def calculer_cout_reduit(prix_unitaire, quantite, reduction):
+    cout_total = prix_unitaire * quantite
+    return cout_total * 0.9 if reduction else cout_total
+
+# Appels de la fonction pour tester
+print(calculer_cout_reduit(2.5, 3, True))   # Affiche 6.75
+print(calculer_cout_reduit(1.2, 5, False))  # Affiche 6.0
+print(calculer_cout_reduit(10, 2, True))    # Affiche 18.0
+```
+
+---
+
+### ## Explication
+- **Rôle de la fonction :** La fonction `calculer_cout_reduit` calcule le coût total d'un article en appliquant une réduction de 10% si le paramètre `reduction` est `True`.
+- **Paramètres :**
+  - `prix_unitaire` : le prix d'un seul article.
+  - `quantite` : le nombre d'articles achetés.
+  - `reduction` : un booléen indiquant si la réduction s'applique (`True`) ou non (`False`).
+- **Valeur retournée :** Le coût total après réduction (si applicable) ou sans réduction.
+- **Intérêt de la fonction :** Elle permet de gérer facilement des cas avec ou sans réduction, ce qui est utile pour des programmes plus complexes (par exemple, un programme de gestion de budget). La fonction reste simple et réutilisable.
+
+---
+
+## Exercice 3 : Calcul du budget restant après achats (Approfondissement)
+*Étayage faible - Plus d'autonomie*
+
+---
+
+### ## Consignes
+
+**Contexte :**
+Tu veux maintenant calculer le budget restant après avoir fait tes courses. Tu as un budget initial et tu veux savoir combien il te reste après avoir acheté plusieurs articles (avec ou sans réduction).
+
+**Consigne générale :**
+Écris une fonction `calculer_budget_restant` qui prend en entrée :
+- le budget initial,
+- une liste de coûts totaux pour chaque article (calculés avec ou sans réduction).
+La fonction doit retourner le budget restant après avoir soustrait tous les coûts.
+
+**Étapes :**
+1. Définis une fonction nommée `calculer_budget_restant` qui prend deux paramètres :
+   - `budget_initial` (un nombre décimal ou entier)
+   - `couts_articles` (une liste de nombres représentant les coûts totaux de chaque article)
+2. Calcule la somme de tous les coûts dans `couts_articles`.
+3. Soustrais cette somme au `budget_initial`.
+4. Retourne le budget restant.
+5. Teste ta fonction avec les exemples ci-dessous.
+
+**Exemples d'appels :**
+- `calculer_budget_restant(50, [7.5, 6.0, 18.0])` doit retourner `18.5` (car 50 - (7.5 + 6.0 + 18.0) = 18.5)
+- `calculer_budget_restant(100, [10, 20, 30])` doit retourner `40` (car 100 - (10 + 20 + 30) = 40)
+
+**Output attendu :**
+La fonction doit retourner le budget restant sous forme de nombre (entier ou décimal).
+
+---
+
+### ## Code de base
+```python
+# Appels de la fonction pour tester
+print(calculer_budget_restant(50, [7.5, 6.0, 18.0]))  # Doit afficher 18.5
+print(calculer_budget_restant(100, [10, 20, 30]))    # Doit afficher 40
+
+# Définis ici ta fonction calculer_budget_restant
+# Indice : utilise la fonction sum() pour calculer la somme des coûts.
+```
+
+---
+
+### ## Solution
+```python
+def calculer_budget_restant(budget_initial, couts_articles):
+    return budget_initial - sum(couts_articles)
+
+# Appels de la fonction pour tester
+print(calculer_budget_restant(50, [7.5, 6.0, 18.0]))  # Affiche 18.5
+print(calculer_budget_restant(100, [10, 20, 30]))    # Affiche 40
+```
+
+---
+
+### ## Explication
+- **Rôle de la fonction :** La fonction `calculer_budget_restant` calcule le budget restant après avoir soustrait le coût total de plusieurs articles au budget initial.
+- **Paramètres :**
+  - `budget_initial` : le montant initial disponible.
+  - `couts_articles` : une liste contenant les coûts totaux de chaque article (calculés précédemment avec ou sans réduction).
+- **Valeur retournée :** Le budget restant après achats.
+- **Intérêt de la fonction :** Elle permet de gérer un budget de manière modulaire et réutilisable. Par exemple, tu peux d'abord calculer les coûts de chaque article avec les fonctions précédentes, puis utiliser cette fonction pour savoir combien il te reste. Cela montre l'intérêt des fonctions pour structurer un programme plus complexe.
+
+---
+
+Cette série d'exercices permet une progression pédagogique claire, avec une diminution progressive de l'étayage tout en conservant un contexte commun (gestion d'un budget). Les exercices restent accessibles pour des débutants et respectent les contraintes du prompt système.

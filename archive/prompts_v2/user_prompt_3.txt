@@ -1,0 +1,13 @@
+## Exemple 3
+
+Objectifs :
+- introduire, entraîner puis approfondir la notion de fonction,
+- permettre à l’élève d’écrire, d’appeler et de comprendre une fonction,
+- améliorer progressivement l’autonomie de l’élève.
+
+Paramètres :
+- type d’exercice : série d’exercices,
+- étayage : étayage fort,
+- contexte : contexte de la vie courante,
+- nombre d'exercices: 3,
+- progression : croissante.

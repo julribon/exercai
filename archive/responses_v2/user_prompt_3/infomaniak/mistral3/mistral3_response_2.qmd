@@ -1,0 +1,110 @@
+Voici une série de 3 exercices sur la notion de fonction en Python, avec un étayage fort et un contexte de la vie courante. La progression est croissante en termes de complexité et de diminution de l'étayage.
+
+---
+
+title: "Exercice 1 : Calcul du prix total d'un panier"
+format: html
+---
+
+## Consignes
+Vous êtes dans un magasin et vous souhaitez calculer le prix total de votre panier. Vous avez un panier contenant plusieurs articles, et vous voulez connaître le prix total à payer.
+
+Écrivez une fonction nommée `calculer_prix_total` qui prend en paramètres le prix d'un article et la quantité d'articles achetés, et qui retourne le prix total à payer.
+
+Exemples :
+- Si le prix d'un article est 10 et la quantité est 3, le prix total est 30.
+- Si le prix d'un article est 5 et la quantité est 4, le prix total est 20.
+
+## Scaffold
+```python
+# Écrivez votre fonction ici
+# Appelez votre fonction avec les exemples donnés
+```
+
+## Solution
+```python
+def calculer_prix_total(prix_article, quantite):
+    """Calcule le prix total d'un panier en fonction du prix d'un article et de la quantité."""
+    prix_total = prix_article * quantite
+    return prix_total
+
+# Appels de la fonction
+print(calculer_prix_total(10, 3))  # Output: 30
+print(calculer_prix_total(5, 4))   # Output: 20
+```
+
+## Explication
+La fonction `calculer_prix_total` prend deux paramètres : `prix_article` et `quantite`. Elle calcule le prix total en multipliant le prix d'un article par la quantité d'articles achetés. La valeur retournée est le prix total. Les fonctions permettent de structurer le code en modules réutilisables, ce qui facilite la maintenance et la compréhension du programme.
+
+---
+
+title: "Exercice 2 : Calcul de la remise sur un achat"
+format: html
+---
+
+## Consignes
+Vous êtes dans un magasin et vous souhaitez calculer le montant de la remise sur un achat. Vous avez un prix total et un taux de remise en pourcentage.
+
+Écrivez une fonction nommée `calculer_remise` qui prend en paramètres le prix total et le taux de remise, et qui retourne le montant de la remise.
+
+Exemples :
+- Si le prix total est 100 et le taux de remise est 10, le montant de la remise est 10.
+- Si le prix total est 200 et le taux de remise est 15, le montant de la remise est 30.
+
+## Scaffold
+```python
+# Écrivez votre fonction ici
+# Appelez votre fonction avec les exemples donnés
+```
+
+## Solution
+```python
+def calculer_remise(prix_total, taux_remise):
+    """Calcule le montant de la remise en fonction du prix total et du taux de remise."""
+    montant_remise = prix_total * (taux_remise / 100)
+    return montant_remise
+
+# Appels de la fonction
+print(calculer_remise(100, 10))  # Output: 10.0
+print(calculer_remise(200, 15))  # Output: 30.0
+```
+
+## Explication
+La fonction `calculer_remise` prend deux paramètres : `prix_total` et `taux_remise`. Elle calcule le montant de la remise en multipliant le prix total par le taux de remise divisé par 100. La valeur retournée est le montant de la remise. Les fonctions permettent de structurer le code en modules réutilisables, ce qui facilite la maintenance et la compréhension du programme.
+
+---
+
+title: "Exercice 3 : Calcul du prix final après remise"
+format: html
+---
+
+## Consignes
+Vous êtes dans un magasin et vous souhaitez calculer le prix final à payer après avoir appliqué une remise. Vous avez un prix total et un taux de remise en pourcentage.
+
+Écrivez une fonction nommée `calculer_prix_final` qui prend en paramètres le prix total et le taux de remise, et qui retourne le prix final à payer après remise.
+
+Exemples :
+- Si le prix total est 100 et le taux de remise est 10, le prix final est 90.
+- Si le prix total est 200 et le taux de remise est 15, le prix final est 170.
+
+## Scaffold
+```python
+# Écrivez votre fonction ici
+# Appelez votre fonction avec les exemples donnés
+```
+
+## Solution
+```python
+def calculer_prix_final(prix_total, taux_remise):
+    """Calcule le prix final à payer après remise en fonction du prix total et du taux de remise."""
+    montant_remise = prix_total * (taux_remise / 100)
+    prix_final = prix_total - montant_remise
+    return prix_final
+
+# Appels de la fonction
+print(calculer_prix_final(100, 10))  # Output: 90.0
+print(calculer_prix_final(200, 15))  # Output: 170.0
+```
+
+## Explication
+La fonction `calculer_prix_final` prend deux paramètres : `prix_total` et `taux_remise`. Elle calcule d'abord le montant de la remise en multipliant le prix total par le taux de remise divisé par 100. Ensuite, elle soustrait le montant de la remise du prix total pour obtenir le prix final. La valeur retournée est le prix final. Les fonctions permettent de structurer le code en modules réutilisables, ce qui facilite la maintenance et la compréhension du programme.

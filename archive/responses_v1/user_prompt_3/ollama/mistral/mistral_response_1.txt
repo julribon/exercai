@@ -1,0 +1,99 @@
+ Voici la génération d'un exercice de série pour apprendre à écrire des fonctions en Python, suivant vos consignes.
+
+## Exercices sur les fonctions en Python : série progression pédagogique (3 exercices)
+
+### 1. Consignes
+
+**Calculer le prix total d'un ensemble de produits avec une taxe de TVA (20%) appliquée.**
+
+Dans la vie courante, il est souvent nécessaire de calculer le prix total d'un ensemble de produits en tenant compte d'une taxe de TVA. Cette taxe est généralement de 20%. Ecrivez une fonction `prix_total()` qui prend en paramètre la liste des prix des produits et retourne le prix total avec la TVA incluse.
+
+**Exemples d'appels :**
+```python
+print(prix_total([10.5, 25.37]))  # output attendu: 18.6435 (20% de TVA)
+print(prix_total([99.95, 129.99, 49.99]))  # output attendu: 199.937 (20% de TVA)
+```
+**Code de base**
+```python
+# Ajouter votre code de base ici en remplaçant la ligne commentée par votre solution
+prix_total = lambda prices : sum(prices) * 1.2
+
+# Test de l'exemple d'appel
+print(prix_total([10.5, 25.37]))
+```
+**Solution**
+```python
+def prix_total(prices):
+    return sum(prices) * 1.2
+
+# Test de l'exemple d'appel
+print(prix_total([10.5, 25.37]))
+```
+**Explication**
+La fonction `prix_total()` prend en paramètre une liste de prix et retourne leur somme avec la TVA incluse. Cela peut être calculé multipliant simplement le résultat obtenu par la somme des prix par un facteur de 1,2 (TVA de 20%).
+
+---
+### 2. Consignes
+
+**Calculer le prix total d'un ensemble de produits avec une taxe de TVA (20%) appliquée.**
+
+Dans la vie courante, il est souvent nécessaire de calculer le prix total d'un ensemble de produits en tenant compte d'une taxe de TVA. Cette taxe est généralement de 20%. Ecrivez une fonction `prix_total()` qui prend en paramètre la liste des prix des produits et retourne le prix total avec la TVA incluse.
+
+**Exemples d'appels :**
+```python
+print(prix_total([10.5, 25.37]))  # output attendu: 18.6435 (20% de TVA)
+print(prix_total([99.95, 129.99, 49.99]))  # output attendu: 199.937 (20% de TVA)
+```
+**Code de base**
+```python
+def prix_total(prices):
+    return sum(prices) * 1.2
+
+# Test de l'exemple d'appel
+print(prix_total([10.5, 25.37]))
+```
+**Solution (sans étapes intermédiaires)**
+```python
+def prix_total(prices):
+    return sum(prices) * 1.2
+
+# Test de l'exemple d'appel
+print(prix_total([10.5, 25.37]))
+```
+**Explication**
+La fonction `prix_total()` prend en paramètre une liste de prix et retourne leur somme avec la TVA incluse. Cela peut être calculé multipliant simplement le résultat obtenu par la somme des prix par un facteur de 1,2 (TVA de 20%).
+
+---
+### 3. Consignes
+
+**Calculer le prix total d'un ensemble de produits avec une taxe de TVA (20%) appliquée.**
+
+Dans la vie courante, il est souvent nécessaire de calculer le prix total d'un ensemble de produits en tenant compte d'une taxe de TVA. Cette taxe est généralement de 20%. Ecrivez une fonction `prix_total()` qui prend en paramètre la liste des prix des produits et retourne le prix total avec la TVA incluse.
+
+**Exemples d'appels :**
+```python
+print(prix_total([10.5, 25.37]))  # output attendu: 18.6435 (20% de TVA)
+print(prix_total([99.95, 129.99, 49.99]))  # output attendu: 199.937 (20% de TVA)
+```
+**Code de base**
+```python
+def prix_total(prices):
+    return sum(prices) * 1.2
+
+# Test de l'exemple d'appel
+print(prix_total([10.5, 25.37]))
+```
+**Solution (avec plus d'autonomie pour l'élève)**
+```python
+def prix_total(prices):
+    total = sum(prices)
+    taxe = total * 0.2
+    return total + taxe
+
+# Test de l'exemple d'appel
+print(prix_total([10.5, 25.37]))
+```
+**Explication**
+La fonction `prix_total()` prend en paramètre une liste de prix et retourne leur somme avec la TVA incluse. Le prix total peut être calculé par addition de l'impôt sur la valeur ajoutée (TVA) à la somme des prix.
+
+---

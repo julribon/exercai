@@ -1,0 +1,37 @@
+### Exemple 2: Calcul de la température en degrés Celsius à partir de la température en Fahrenheit
+
+**Consignes (étayage absent)**
+Calculez la température en degrés Celsius à partir de la température en Fahrenheit. Utilisez une fonction pour effectuer ce calcul.
+
+### Scaffold
+```python
+def celsius(fahrenheit):
+    # Votre code ici
+```
+
+### Solution
+```python
+def celsius(fahrenheit):
+    return (fahrenheit - 32) * 5/9
+```
+
+### Explication
+La fonction `celsius` prend un argument `fahrenheit` qui représente la température en degrés Fahrenheit. Elle retourne la température équivalente en degrés Celsius en utilisant la formule de conversion suivante:
+\[ \text{Celsius} = \left( \frac{\text{Fahrenheit} - 32}{9/5} \right) \]
+Cette formule convertit les degrés Fahrenheit en degrés Celsius. Le calcul est effectué en une seule ligne dans la fonction, ce qui illustre l'utilité d'une fonction pour encapsuler un calcul réutilisable.
+
+**Utilisation de la fonction :**
+```python
+# Exemple d'appel de la fonction
+temp_fahrenheit = 68  # 68°F
+temp_celsius = celsius(temp_fahrenheit)
+print(f"La température en degrés Celsius est {temp_celsius:.2f}°C")
+```
+Ce code appelle la fonction `celsius` avec la valeur 68 pour obtenir la température en degrés Celsius, puis l'imprime avec deux décimales.
+
+**Rôle de la fonction :**
+La fonction `celsius` permet de centraliser le calcul de conversion, ce qui rend le code plus lisible et plus facile à maintenir. Elle peut être réutilisée chaque fois qu'il est nécessaire de convertir des températures, sans avoir à recopier la formule à chaque fois. Cela illustre l'un des principaux avantages des fonctions : la modularité et la réutilisation du code. 
+
+---
+
+Ce format respecte les consignes du prompt système. Le niveau d'étayage est absent, ce qui signifie que l'élève doit écrire la fonction et l'utiliser sans aucune aide supplémentaire dans les consignes. Le contexte scientifique (conversion de température) est donné pour ajouter un sens à l'exercice, sans surcharger inutilement l'énoncé. La solution et l'explication fournissent les éléments nécessaires pour comprendre la structure de la fonction et son utilisation.

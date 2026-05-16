@@ -1,0 +1,25 @@
+
+# Prompt utilisateur (sous-prompt)
+
+## Exemple 2 – Génération d’un exercice d’approfondissement avec étayage faible
+
+Génère un exercice unitaire sur les fonctions en Python pour des élèves débutants, en appliquant les paramètres suivants :
+
+Différentiation et étayage : 
+ - étayage moyen  
+ - moins d’étapes intermédiaires.
+ - code de base limité  
+
+Progression pédagogique : 
+- exercice d’approfondissement  
+- l’élève doit mobiliser ses connaissances avec davantage d’autonomie   
+
+Contextualisation :
+- contexte scientifique
+
+Contraintes :
+- la fonction doit avoir une utilité réelle dans le programme (réutilisation ou structuration),
+- l’exercice doit rester accessible pour un débutant,
+- l’algorithme reste simple tout en nécessitant une réflexion.
+
+Respecte strictement la structure définie dans le prompt système.

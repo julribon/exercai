@@ -1,0 +1,222 @@
+Voici une série de 3 exercices progressifs sur la notion de fonction en Python, avec un étayage décroissant et un contexte de la vie courante.
+
+---
+
+---
+title: "Exercice 1 : Calculer le prix total d'une commande"
+format: html
+---
+
+## Consignes
+Tu travailles dans une épicerie et tu dois calculer le prix total d'une commande en fonction du prix unitaire d'un produit et de la quantité achetée.
+
+**Objectif** : Créer une fonction qui calcule le prix total d'une commande.
+
+**Instructions détaillées** :
+1. Définis une fonction nommée `calculer_prix_total` qui prend deux paramètres :
+   - `prix_unitaire` (un nombre décimal ou entier)
+   - `quantite` (un nombre entier)
+2. Dans le corps de la fonction, calcule le prix total en multipliant le prix unitaire par la quantité.
+3. Retourne le résultat du calcul.
+4. Teste ta fonction avec les exemples suivants :
+   - Un client achète 3 kg de pommes à 2,50 € le kg. Quel est le prix total ?
+   - Un client achète 5 bouteilles d'eau à 0,80 € la bouteille. Quel est le prix total ?
+
+**Exemples d'utilisation** :
+```python
+print(calculer_prix_total(2.5, 3))  # Doit afficher 7.5
+print(calculer_prix_total(0.8, 5))  # Doit afficher 4.0
+```
+
+## Scaffold
+```python
+# Définis la fonction calculer_prix_total avec les paramètres prix_unitaire et quantite
+def calculer_prix_total(prix_unitaire, quantite):
+    # Calcule le prix total en multipliant prix_unitaire par quantite
+    prix_total = ...
+    # Retourne le résultat
+    return ...
+
+# Teste la fonction avec les exemples donnés
+print(calculer_prix_total(2.5, 3))
+print(calculer_prix_total(0.8, 5))
+```
+
+## Solution
+```python
+# Fonction qui calcule le prix total d'une commande
+def calculer_prix_total(prix_unitaire, quantite):
+    prix_total = prix_unitaire * quantite
+    return prix_total
+
+# Appels de la fonction pour vérifier son bon fonctionnement
+print(calculer_prix_total(2.5, 3))  # Affiche 7.5
+print(calculer_prix_total(0.8, 5))  # Affiche 4.0
+```
+
+## Explication
+Dans cet exercice, nous avons créé une fonction nommée `calculer_prix_total` qui prend deux paramètres :
+- `prix_unitaire` : le prix d'un seul article (par exemple, 2,50 € pour 1 kg de pommes).
+- `quantite` : le nombre d'articles achetés (par exemple, 3 kg de pommes).
+
+Le corps de la fonction calcule le prix total en multipliant ces deux valeurs (`prix_unitaire * quantite`). Le résultat est ensuite retourné grâce au mot-clé `return`.
+
+Cette fonction permet de **réutiliser** le même calcul pour différentes commandes sans avoir à réécrire le code. Par exemple, on peut l'appeler pour des pommes, de l'eau ou tout autre produit en changeant simplement les arguments.
+
+---
+
+---
+title: "Exercice 2 : Calculer le montant d'une réduction"
+format: html
+---
+
+## Consignes
+Tu travailles toujours dans la même épicerie, et tu dois maintenant calculer le montant d'une réduction appliquée à une commande. La réduction est de 10% si le prix total dépasse 20 €.
+
+**Objectif** : Créer une fonction qui calcule le montant de la réduction.
+
+**Instructions détaillées** :
+1. Définis une fonction nommée `calculer_reduction` qui prend un seul paramètre :
+   - `prix_total` (un nombre décimal ou entier)
+2. Dans le corps de la fonction :
+   - Vérifie si le `prix_total` est supérieur à 20 €.
+   - Si c'est le cas, calcule la réduction (10% du prix total).
+   - Sinon, la réduction est de 0 €.
+3. Retourne le montant de la réduction.
+4. Teste ta fonction avec les exemples suivants :
+   - Une commande de 25 €. Quelle est la réduction ?
+   - Une commande de 15 €. Quelle est la réduction ?
+
+**Exemples d'utilisation** :
+```python
+print(calculer_reduction(25))  # Doit afficher 2.5
+print(calculer_reduction(15))  # Doit afficher 0
+```
+
+## Scaffold
+```python
+# Définis la fonction calculer_reduction avec le paramètre prix_total
+def calculer_reduction(prix_total):
+    # Si le prix_total est supérieur à 20, calcule 10% de réduction
+    if ...:
+        reduction = ...
+    # Sinon, la réduction est de 0
+    else:
+        reduction = ...
+    # Retourne le montant de la réduction
+    return ...
+
+# Teste la fonction avec les exemples donnés
+print(calculer_reduction(25))
+print(calculer_reduction(15))
+```
+
+## Solution
+```python
+# Fonction qui calcule le montant d'une réduction
+def calculer_reduction(prix_total):
+    if prix_total > 20:
+        reduction = prix_total * 0.10
+    else:
+        reduction = 0
+    return reduction
+
+# Appels de la fonction pour vérifier son bon fonctionnement
+print(calculer_reduction(25))  # Affiche 2.5
+print(calculer_reduction(15))  # Affiche 0
+```
+
+## Explication
+Dans cet exercice, nous avons créé une fonction nommée `calculer_reduction` qui prend un seul paramètre :
+- `prix_total` : le montant total de la commande avant réduction.
+
+Le corps de la fonction utilise une condition pour vérifier si le `prix_total` dépasse 20 €. Si c'est le cas, elle calcule 10% de réduction (`prix_total * 0.10`). Sinon, la réduction est de 0 €. Le résultat est retourné avec `return`.
+
+Cette fonction illustre l'**utilité des fonctions** pour éviter de répéter du code et pour structurer un programme. Par exemple, on pourrait réutiliser cette fonction dans un autre programme pour calculer des réductions sur des commandes en ligne.
+
+---
+
+---
+title: "Exercice 3 : Calculer le prix final après réduction"
+format: html
+---
+
+## Consignes
+Pour finir, tu dois calculer le prix final d'une commande après application de la réduction (si elle existe). Tu vas réutiliser les fonctions créées précédemment.
+
+**Objectif** : Créer une fonction qui calcule le prix final après réduction.
+
+**Instructions** :
+1. Définis une fonction nommée `calculer_prix_final` qui prend deux paramètres :
+   - `prix_unitaire` (un nombre décimal ou entier)
+   - `quantite` (un nombre entier)
+2. Dans le corps de la fonction :
+   - Calcule le prix total en utilisant la fonction `calculer_prix_total`.
+   - Calcule la réduction en utilisant la fonction `calculer_reduction`.
+   - Soustrais la réduction du prix total pour obtenir le prix final.
+3. Retourne le prix final.
+4. Teste ta fonction avec les exemples suivants :
+   - Un client achète 3 kg de pommes à 2,50 € le kg. Quel est le prix final ?
+   - Un client achète 5 bouteilles d'eau à 0,80 € la bouteille. Quel est le prix final ?
+
+**Exemples d'utilisation** :
+```python
+print(calculer_prix_final(2.5, 3))  # Doit afficher 7.5 (pas de réduction)
+print(calculer_prix_final(8, 3))    # Doit afficher 21.6 (réduction de 2.4 €)
+```
+
+## Scaffold
+```python
+# Réutilise les fonctions calculer_prix_total et calculer_reduction
+def calculer_prix_final(prix_unitaire, quantite):
+    # Calcule le prix total avec calculer_prix_total
+    prix_total = ...
+    # Calcule la réduction avec calculer_reduction
+    reduction = ...
+    # Calcule le prix final en soustrayant la réduction
+    prix_final = ...
+    # Retourne le prix final
+    return ...
+
+# Teste la fonction avec les exemples donnés
+print(calculer_prix_final(2.5, 3))
+print(calculer_prix_final(8, 3))
+```
+
+## Solution
+```python
+# Fonction qui calcule le prix total d'une commande
+def calculer_prix_total(prix_unitaire, quantite):
+    return prix_unitaire * quantite
+
+# Fonction qui calcule le montant d'une réduction
+def calculer_reduction(prix_total):
+    if prix_total > 20:
+        return prix_total * 0.10
+    else:
+        return 0
+
+# Fonction qui calcule le prix final après réduction
+def calculer_prix_final(prix_unitaire, quantite):
+    prix_total = calculer_prix_total(prix_unitaire, quantite)
+    reduction = calculer_reduction(prix_total)
+    prix_final = prix_total - reduction
+    return prix_final
+
+# Appels de la fonction pour vérifier son bon fonctionnement
+print(calculer_prix_final(2.5, 3))  # Affiche 7.5
+print(calculer_prix_final(8, 3))    # Affiche 21.6
+```
+
+## Explication
+Dans cet exercice, nous avons créé une fonction `calculer_prix_final` qui réutilise les deux fonctions précédentes (`calculer_prix_total` et `calculer_reduction`). Voici comment elle fonctionne :
+1. Elle calcule d'abord le prix total avec `calculer_prix_total(prix_unitaire, quantite)`.
+2. Elle calcule ensuite la réduction avec `calculer_reduction(prix_total)`.
+3. Elle soustrait la réduction du prix total pour obtenir le prix final.
+
+Cet exercice montre l'**intérêt des fonctions** pour :
+- **Structurer le code** : chaque fonction a une responsabilité claire.
+- **Réutiliser du code** : on évite de réécrire les mêmes calculs.
+- **Faciliter la maintenance** : si on veut changer le taux de réduction, il suffit de modifier la fonction `calculer_reduction`.
+
+---

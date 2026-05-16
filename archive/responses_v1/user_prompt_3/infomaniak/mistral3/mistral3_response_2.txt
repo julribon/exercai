@@ -1,0 +1,243 @@
+## Exercice 1 : Calcul du prix total avec étayage fort
+
+### Consignes
+
+#### Titre : Calcul du prix total d'un panier de courses
+
+#### Contexte
+Vous travaillez dans un supermarché et vous devez calculer le prix total d'un panier de courses. Vous avez besoin d'une fonction qui prend en compte le prix unitaire d'un produit et la quantité achetée.
+
+#### Consigne générale
+Créez une fonction qui calcule le prix total d'un produit en fonction de son prix unitaire et de la quantité achetée.
+
+#### Étapes du développement
+1. Identifiez les informations nécessaires pour calculer le prix total.
+2. Définissez une fonction nommée `calculer_prix_total`.
+3. La fonction doit prendre deux paramètres : `prix_unitaire` et `quantite`.
+4. La fonction doit retourner le prix total calculé.
+
+#### Output attendu
+La fonction doit retourner le prix total du produit.
+
+#### Exemples d’appels de la fonction
+```python
+calculer_prix_total(2.5, 3)  # Doit retourner 7.5
+calculer_prix_total(10.0, 2)  # Doit retourner 20.0
+```
+
+---
+
+## Code de base
+
+```python
+# Définissez la fonction calculer_prix_total ici
+# La fonction doit prendre deux paramètres : prix_unitaire et quantite
+
+# Exemple d'appel de la fonction
+prix_total = calculer_prix_total(2.5, 3)
+print("Le prix total est :", prix_total)
+
+# Autre exemple d'appel de la fonction
+prix_total = calculer_prix_total(10.0, 2)
+print("Le prix total est :", prix_total)
+```
+
+---
+
+## Solution
+
+```python
+def calculer_prix_total(prix_unitaire, quantite):
+    return prix_unitaire * quantite
+
+# Exemple d'appel de la fonction
+prix_total = calculer_prix_total(2.5, 3)
+print("Le prix total est :", prix_total)
+
+# Autre exemple d'appel de la fonction
+prix_total = calculer_prix_total(10.0, 2)
+print("Le prix total est :", prix_total)
+```
+
+---
+
+## Explication
+
+#### Rôle de la fonction
+La fonction `calculer_prix_total` permet de calculer le prix total d'un produit en multipliant le prix unitaire par la quantité achetée. Cela permet de réutiliser cette logique dans différents contextes sans avoir à réécrire le code à chaque fois.
+
+#### Rôle des paramètres
+- `prix_unitaire` : le prix d'une seule unité du produit.
+- `quantite` : le nombre d'unités achetées.
+
+#### Valeur retournée
+La fonction retourne le prix total calculé en multipliant `prix_unitaire` par `quantite`.
+
+#### Intérêt de la fonction
+Cette fonction est utile pour automatiser le calcul du prix total dans un programme de gestion de panier de courses. Elle permet de modulariser le code et de le rendre plus lisible et maintenable.
+
+---
+
+## Exercice 2 : Calcul du prix total avec étayage moyen
+
+### Consignes
+
+#### Titre : Calcul du prix total avec remise
+
+#### Contexte
+Vous travaillez toujours dans le même supermarché, mais cette fois, vous devez calculer le prix total d'un panier de courses en tenant compte d'une remise.
+
+#### Consigne générale
+Créez une fonction qui calcule le prix total d'un produit en fonction de son prix unitaire, de la quantité achetée et d'une remise.
+
+#### Étapes du développement
+1. Identifiez les informations nécessaires pour calculer le prix total avec remise.
+2. Définissez une fonction nommée `calculer_prix_total_remise`.
+3. La fonction doit prendre trois paramètres : `prix_unitaire`, `quantite`, et `remise`.
+4. La fonction doit retourner le prix total calculé après application de la remise.
+
+#### Output attendu
+La fonction doit retourner le prix total du produit après application de la remise.
+
+#### Exemples d’appels de la fonction
+```python
+calculer_prix_total_remise(2.5, 3, 0.1)  # Doit retourner 6.75
+calculer_prix_total_remise(10.0, 2, 0.2)  # Doit retourner 14.4
+```
+
+---
+
+## Code de base
+
+```python
+# Définissez la fonction calculer_prix_total_remise ici
+# La fonction doit prendre trois paramètres : prix_unitaire, quantite, remise
+
+# Exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise(2.5, 3, 0.1)
+print("Le prix total avec remise est :", prix_total)
+
+# Autre exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise(10.0, 2, 0.2)
+print("Le prix total avec remise est :", prix_total)
+```
+
+---
+
+## Solution
+
+```python
+def calculer_prix_total_remise(prix_unitaire, quantite, remise):
+    prix_total = prix_unitaire * quantite
+    return prix_total * (1 - remise)
+
+# Exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise(2.5, 3, 0.1)
+print("Le prix total avec remise est :", prix_total)
+
+# Autre exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise(10.0, 2, 0.2)
+print("Le prix total avec remise est :", prix_total)
+```
+
+---
+
+## Explication
+
+#### Rôle de la fonction
+La fonction `calculer_prix_total_remise` permet de calculer le prix total d'un produit en tenant compte d'une remise. Cela permet de réutiliser cette logique dans différents contextes sans avoir à réécrire le code à chaque fois.
+
+#### Rôle des paramètres
+- `prix_unitaire` : le prix d'une seule unité du produit.
+- `quantite` : le nombre d'unités achetées.
+- `remise` : le taux de remise à appliquer.
+
+#### Valeur retournée
+La fonction retourne le prix total calculé après application de la remise.
+
+#### Intérêt de la fonction
+Cette fonction est utile pour automatiser le calcul du prix total avec remise dans un programme de gestion de panier de courses. Elle permet de modulariser le code et de le rendre plus lisible et maintenable.
+
+---
+
+## Exercice 3 : Calcul du prix total avec étayage faible
+
+### Consignes
+
+#### Titre : Calcul du prix total avec remise et taxes
+
+#### Contexte
+Vous travaillez toujours dans le même supermarché, mais cette fois, vous devez calculer le prix total d'un panier de courses en tenant compte d'une remise et des taxes.
+
+#### Consigne générale
+Créez une fonction qui calcule le prix total d'un produit en fonction de son prix unitaire, de la quantité achetée, d'une remise et des taxes.
+
+#### Étapes du développement
+1. Identifiez les informations nécessaires pour calculer le prix total avec remise et taxes.
+2. Définissez une fonction nommée `calculer_prix_total_remise_taxes`.
+3. La fonction doit prendre quatre paramètres : `prix_unitaire`, `quantite`, `remise`, et `taux_taxes`.
+4. La fonction doit retourner le prix total calculé après application de la remise et des taxes.
+
+#### Output attendu
+La fonction doit retourner le prix total du produit après application de la remise et des taxes.
+
+#### Exemples d’appels de la fonction
+```python
+calculer_prix_total_remise_taxes(2.5, 3, 0.1, 0.05)  # Doit retourner 7.09
+calculer_prix_total_remise_taxes(10.0, 2, 0.2, 0.1)  # Doit retourner 15.84
+```
+
+---
+
+## Code de base
+
+```python
+# Définissez la fonction calculer_prix_total_remise_taxes ici
+# La fonction doit prendre quatre paramètres : prix_unitaire, quantite, remise, taux_taxes
+
+# Exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise_taxes(2.5, 3, 0.1, 0.05)
+print("Le prix total avec remise et taxes est :", prix_total)
+
+# Autre exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise_taxes(10.0, 2, 0.2, 0.1)
+print("Le prix total avec remise et taxes est :", prix_total)
+```
+
+---
+
+## Solution
+
+```python
+def calculer_prix_total_remise_taxes(prix_unitaire, quantite, remise, taux_taxes):
+    prix_total = prix_unitaire * quantite
+    prix_avec_remise = prix_total * (1 - remise)
+    return prix_avec_remise * (1 + taux_taxes)
+
+# Exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise_taxes(2.5, 3, 0.1, 0.05)
+print("Le prix total avec remise et taxes est :", prix_total)
+
+# Autre exemple d'appel de la fonction
+prix_total = calculer_prix_total_remise_taxes(10.0, 2, 0.2, 0.1)
+print("Le prix total avec remise et taxes est :", prix_total)
+```
+
+---
+
+## Explication
+
+#### Rôle de la fonction
+La fonction `calculer_prix_total_remise_taxes` permet de calculer le prix total d'un produit en tenant compte d'une remise et des taxes. Cela permet de réutiliser cette logique dans différents contextes sans avoir à réécrire le code à chaque fois.
+
+#### Rôle des paramètres
+- `prix_unitaire` : le prix d'une seule unité du produit.
+- `quantite` : le nombre d'unités achetées.
+- `remise` : le taux de remise à appliquer.
+- `taux_taxes` : le taux de taxes à appliquer.
+
+#### Valeur retournée
+La fonction retourne le prix total calculé après application de la remise et des taxes.
+
+#### Intérêt de la fonction
+Cette fonction est utile pour automatiser le calcul du prix total avec remise et taxes dans un programme de gestion de panier de courses. Elle permet de modulariser le code et de le rendre plus lisible et maintenable.

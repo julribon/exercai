@@ -1,0 +1,101 @@
+ ## Exercice 1 - Introduction à la programmation avec des fonctions en Python
+
+### Consignes
+
+Votre mission est d'écrire une fonction simple en Python qui permettra de calculer la surface d'un rectangle donné. Le programme devra demander l'entrée de deux paramètres : `longueur` et `largeur`. La fonction calculera la surface en multipliant les valeurs des deux entrées puis affichera le résultat.
+
+#### Étapes du développement
+1. Créer une nouvelle fonction nommée `surface_rectangle` qui acceptera deux paramètres : `longueur` et `largeur`.
+2. Calculer la surface en multipliant les valeurs des deux entrées.
+3. Afficher le résultat obtenu.
+4. Exemples d'appels de la fonction avec différents exemples d'entrées (par exemple: longueur = 5 et largeur = 7).
+
+### Code de base
+```python
+longueur = ...
+largeur = ...
+surface = ...
+print(...)
+```
+
+### Solution
+```python
+def surface_rectangle(longueur, largeur):
+    surface = longueur * largeur
+    print("La surface du rectangle est", surface)
+
+longueur = 5
+largeur = 7
+surface_rectangle(longueur, largeur)
+```
+
+### Explication
+Le rôle de la fonction `surface_rectangle` est d'accepter deux paramètres et de calculer et afficher la surface d'un rectangle. Les deux paramètres representent la longueur et la largeur du rectangle respectivement. La valeur retournée par la fonction est la surface du rectangle.
+
+L'utilisation d'une fonction est intéressante car elle permet de structurer le code de manière modulaire et facilite sa réutilisation dans un programme plus grand.
+
+## Exercice 2 - Ecriture de fonctions en Python
+
+### Consignes
+
+Votre mission est d'écrire une fonction nommée `afficher_nom` qui permettra à l'utilisateur de saisir son propre nom et d'obtenir un message personnalisé. Le programme devra demander l'entrée du nom à l'utilisateur, stocker ce nom dans une variable puis utiliser cette variable pour afficher un message personnalisé.
+
+#### Étapes du développement
+1. Créer une nouvelle fonction nommée `afficher_nom`.
+2. Demander au l'utilisateur de saisir son nom.
+3. Stocker le nom dans une variable.
+4. Utiliser cette variable pour afficher un message personnalisé à l'utilisateur.
+5. Exemples d'appels de la fonction avec différents exemples de noms (par exemple: nom = "Jean").
+
+### Code de base
+```python
+nom = ...
+print(...)
+```
+
+### Solution
+```python
+def afficher_nom():
+    nom = input("Quel est votre nom ? ")
+    print("Salut", nom)
+
+afficher_nom()
+```
+
+### Explication
+Le rôle de la fonction `afficher_nom` est d'accepter aucun paramètre et de demander à l'utilisateur son propre nom. Elle utilise cette entrée pour afficher un message personnalisé à l'utilisateur. L'utilisation de la fonction est intéressante car elle permet de structurer le code de manière modulaire, de récupérer une entrée utilisateur et d'utiliser cette entrée dans le programme.
+
+## Exercice 3 - Fonctions avec paramètres facultatifs en Python
+
+### Consignes
+
+Votre mission est d'écrire une fonction nommée `greeting` qui permettra à l'utilisateur de saisir son propre nom et d'obtenir un message personnalisé. Le programme devra demander si l'utilisateur veut saisir son propre nom (paramètre facultatif). Si oui, le programme demandera le nom à l'utilisateur, stockera ce nom dans une variable puis utiliser cette variable pour afficher un message personnalisé à l'utilisateur.
+
+#### Étapes du développement
+1. Créer une nouvelle fonction nommée `greeting`.
+2. Demander au l'utilisateur s'il veut saisir son propre nom (paramètre facultatif).
+3. Si oui, demander au l'utilisateur de saisir son nom.
+4. Stocker le nom dans une variable.
+5. Utiliser cette variable pour afficher un message personnalisé à l'utilisateur.
+6. Exemples d'appels de la fonction avec différents exemples de paramètres (par exemple: greeting("Jean") et greeting()).
+
+### Code de base
+```python
+nom = ...
+print(...)
+```
+
+### Solution
+```python
+def greeting(nom=""):
+    if nom == "":
+        print("Salut anonyme !")
+    else:
+        print("Salut", nom)
+
+greeting()
+greeting("Jean")
+```
+
+### Explication
+Le rôle de la fonction `greeting` est d'accepter un paramètre facultatif (le nom de l'utilisateur) et de demander à l'utilisateur s'il veut saisir son propre nom. Elle utilise cette entrée pour afficher un message personnalisé à l'utilisateur. L'utilisation d'une fonction avec paramètre facultatif est intéressante car elle permet de structurer le code de manière modulaire, de récupérer une entrée utilisateur optionnelle et d'utiliser cette entrée dans le programme.

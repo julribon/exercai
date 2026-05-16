@@ -1,0 +1,58 @@
+## Consignes
+### Calcul de l'aire d'un rectangle
+
+Vous allez créer une fonction qui calcule l'aire d'un rectangle.
+
+L'aire d'un rectangle est donnée par la formule suivante :
+\[ \text{aire} = \text{longueur} \times \text{largeur} \]
+
+#### Étapes à suivre :
+1. Créez une fonction nommée `calculer_aire_rectangle` qui prend deux paramètres : `longueur` et `largeur`.
+2. Dans cette fonction, calculez l'aire du rectangle en multipliant la longueur par la largeur.
+3. La fonction doit retourner l'aire calculée.
+4. Utilisez cette fonction dans un programme pour calculer l'aire de plusieurs rectangles et affichez les résultats.
+
+#### Exemples d'appels de la fonction :
+- `calculer_aire_rectangle(5, 3)` doit retourner `15`
+- `calculer_aire_rectangle(10, 4)` doit retourner `40`
+
+---
+
+## Code de base
+```python
+# Définissez ici la fonction calculer_aire_rectangle
+# ...
+
+# Exemples d'utilisation de la fonction
+print(calculer_aire_rectangle(5, 3))  # Doit afficher 15
+print(calculer_aire_rectangle(10, 4))  # Doit afficher 40
+```
+
+---
+
+## Solution
+```python
+def calculer_aire_rectangle(longueur, largeur):
+    aire = longueur * largeur
+    return aire
+
+# Exemples d'utilisation de la fonction
+print(calculer_aire_rectangle(5, 3))  # Affiche 15
+print(calculer_aire_rectangle(10, 4))  # Affiche 40
+```
+
+---
+
+## Explication
+### Rôle de la fonction
+La fonction `calculer_aire_rectangle` permet de calculer l'aire d'un rectangle en utilisant la formule mathématique de base. Elle prend deux paramètres, `longueur` et `largeur`, et retourne le produit de ces deux valeurs.
+
+### Rôle des paramètres
+- `longueur` : représente la longueur du rectangle.
+- `largeur` : représente la largeur du rectangle.
+
+### Valeur retournée
+La fonction retourne l'aire du rectangle, qui est le produit de la longueur et de la largeur.
+
+### Intérêt de la fonction
+L'utilisation de cette fonction permet de modulariser le code. Au lieu de répéter le calcul de l'aire à plusieurs endroits dans le programme, vous pouvez simplement appeler la fonction `calculer_aire_rectangle` avec les valeurs appropriées. Cela rend le code plus lisible, plus facile à maintenir et à réutiliser.

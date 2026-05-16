@@ -1,0 +1,146 @@
+## Consignes
+
+### Calculer l'indice de masse corporelle (IMC)
+
+#### Contexte
+
+En médecine et en nutrition, l'**indice de masse corporelle** (IMC) est un indicateur utilisé pour évaluer la corpulence d'une personne. Il se calcule à partir de la masse (en kilogrammes) et de la taille (en mètres) d'un individu, selon la formule suivante :
+
+> **IMC = masse / (taille × taille)**
+
+Un médecin souhaite disposer d'un outil simple pour calculer rapidement l'IMC de ses patients et afficher un message personnalisé pour chacun d'eux.
+
+---
+
+#### Consigne générale
+
+Écris un programme Python qui calcule l'IMC de plusieurs patients et affiche les résultats de manière claire et personnalisée.
+
+---
+
+#### Étapes de développement
+
+1. **Définir la fonction `calculer_imc`**
+   - La fonction reçoit la masse et la taille d'un patient en paramètres.
+   - Elle calcule l'IMC à partir de ces deux valeurs.
+   - Elle retourne la valeur de l'IMC arrondie à **deux décimales**.
+   - Consulte la documentation de la fonction `round()` si nécessaire.
+
+2. **Utiliser la fonction dans le programme**
+   - Appelle la fonction pour chaque patient listé ci-dessous.
+   - Affiche le résultat sous la forme :
+     ```
+     Patient [prénom] — IMC : [valeur]
+     ```
+
+---
+
+#### Patients à traiter
+
+| Prénom  | Masse (kg) | Taille (m) |
+|---------|------------|------------|
+| Alice   | 68         | 1.72       |
+| Bruno   | 95         | 1.80       |
+| Carla   | 52         | 1.65       |
+
+---
+
+#### Exemples d'appels attendus
+
+```
+calculer_imc(68, 1.72)  →  23.0
+calculer_imc(95, 1.80)  →  29.32
+calculer_imc(52, 1.65)  →  19.1
+```
+
+---
+
+#### Output attendu
+
+```
+Patient Alice — IMC : 23.0
+Patient Bruno — IMC : 29.32
+Patient Carla — IMC : 19.1
+```
+
+---
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Étape 1 : Définis ici la fonction calculer_imc
+# Elle prend deux paramètres et retourne l'IMC arrondi à 2 décimales.
+
+...
+
+
+# Étape 2 : Utilise la fonction pour chaque patient et affiche le résultat.
+
+print("Patient Alice — IMC :", calculer_imc(68, 1.72))
+print("Patient Bruno — IMC :", calculer_imc(95, 1.80))
+print("Patient Carla — IMC :", calculer_imc(52, 1.65))
+```
+
+---
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+# Étape 1 : Définition de la fonction calculer_imc
+def calculer_imc(masse, taille):
+    imc = masse / (taille * taille)
+    return round(imc, 2)
+
+
+# Étape 2 : Utilisation de la fonction pour chaque patient
+print("Patient Alice — IMC :", calculer_imc(68, 1.72))
+print("Patient Bruno — IMC :", calculer_imc(95, 1.80))
+print("Patient Carla — IMC :", calculer_imc(52, 1.65))
+```
+
+**Output produit :**
+```
+Patient Alice — IMC : 23.0
+Patient Bruno — IMC : 29.32
+Patient Carla — IMC : 19.1
+```
+
+---
+--------------------------------------------------------------------------------
+
+## Explication
+
+### Rôle de la fonction
+
+La fonction `calculer_imc` encapsule le calcul de l'indice de masse corporelle. Elle regroupe dans un bloc nommé et réutilisable une opération qui aurait pu être répétée trois fois dans le programme. Grâce à elle, le calcul est défini **une seule fois** et appliqué autant de fois que nécessaire.
+
+---
+
+### Rôle des paramètres
+
+| Paramètre | Type    | Description                          |
+|-----------|---------|--------------------------------------|
+| `masse`   | `float` | La masse du patient, en kilogrammes  |
+| `taille`  | `float` | La taille du patient, en mètres      |
+
+Les paramètres permettent à la fonction de s'adapter à chaque patient sans être réécrite. Ce sont des **variables locales** à la fonction : elles reçoivent leurs valeurs au moment de l'appel.
+
+---
+
+### Valeur retournée
+
+La fonction retourne un nombre décimal (`float`) correspondant à l'IMC arrondi à deux décimales, grâce à la fonction built-in `round()`. Cette valeur peut ensuite être utilisée directement dans une instruction `print()` ou stockée dans une variable.
+
+---
+
+### Intérêt du point de vue de la modularité et de la réutilisation
+
+Sans fonction, le calcul de l'IMC devrait être **recopié** pour chaque patient, ce qui alourdit le code et augmente le risque d'erreur. Avec la fonction `calculer_imc`, le programme devient :
+
+- **modulaire** : le calcul est isolé dans un bloc indépendant du reste du programme ;
+- **réutilisable** : la même fonction est appelée trois fois avec des données différentes ;
+- **maintenable** : si la formule devait changer, il suffit de modifier la fonction en un seul endroit.
+
+Cet exercice illustre une situation concrète où la fonction apporte une vraie valeur structurelle au programme, au-delà du simple calcul.

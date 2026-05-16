@@ -1,0 +1,37 @@
+---
+title: "Calculer une vitesse moyenne"
+format: html
+---
+
+## Consignes  
+En sciences, on utilise souvent des calculs répétés pour exploiter des mesures.  
+Écris une fonction qui calcule une vitesse moyenne à partir d'une distance et d'une durée, puis utilise-la dans un programme.
+
+Résultats attendus :
+
+- pour une distance de `100` et une durée de `20`, le programme affiche `5.0`
+- pour une distance de `42` et une durée de `6`, le programme affiche `7.0`
+
+## Scaffold  
+```python
+```
+
+## Solution
+```python
+def calculer_vitesse(distance, duree):
+    return distance / duree
+
+print(calculer_vitesse(100, 20))
+print(calculer_vitesse(42, 6))
+```
+  
+## Explication  
+La fonction `calculer_vitesse` est définie avec deux paramètres : `distance` et `duree`.
+
+- Le nom de la fonction est `calculer_vitesse`.
+- Sa signature est `def calculer_vitesse(distance, duree):`
+- Son corps contient l'opération `distance / duree`.
+- La valeur retournée est le résultat de cette division.
+
+Cette fonction permet de regrouper un calcul dans un bloc réutilisable.  
+Au lieu d’écrire plusieurs fois la même division, on appelle la fonction avec des valeurs différentes.

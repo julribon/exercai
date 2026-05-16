@@ -1,0 +1,300 @@
+La fonction doit calculer l’aire d’un rectangle.
+
+### Consignes
+
+1. Écrivez une fonction en Python nommée `calculer_aire_rectangle` qui prend en entrée 2 arguments :
+   - `largeur` (float ou int) : la largeur du rectangle.
+   - `hauteur` (float ou int) : la hauteur du rectangle.
+
+2. La fonction doit retourner l’aire du rectangle, calculée en multipliant la largeur par la hauteur.
+   - Aire = Largeur × Hauteur
+
+3. Utilisez le scaffold ci-dessous pour vous aider à structurer votre code. Il vous guide pour écrire la fonction et l'appeler avec des exemples.
+
+### Scaffold (étayage fort)
+
+```python
+def calculer_aire_rectangle(largeur, hauteur):
+    # Votre code ici pour calculer l'aire
+    # Exemple d'utilisation de la fonction
+    # print(calculer_aire_rectangle(5, 3))  # Devrait afficher 15
+    
+    # Remplissez cette fonction avec le calcul de l'aire
+    return largeur * hauteur  # Retourne l'aire calculée
+
+# Exemple d'appel de la fonction
+# resultat = calculer_aire_rectangle(4, 6)
+# print(resultat)  # Devrait afficher 24
+
+# Exemple d'erreur
+# print(calculer_aire_rectangle("trois", 2))  # Cela devrait lever une exception
+```
+
+### Solution
+
+```python
+def calculer_aire_rectangle(largeur, hauteur):
+    """
+    Calcule l'aire d'un rectangle à partir de sa largeur et de sa hauteur.
+    
+    Args:
+    - largeur (float ou int): la largeur du rectangle.
+    - hauteur (float ou int): la hauteur du rectangle.
+    
+    Returns:
+    - float: l'aire du rectangle.
+    """
+    if not (isinstance(largeur, (int, float)) and isinstance(hauteur, (int, float))):
+        raise ValueError("Largeur et hauteur doivent être des nombres (int ou float).")
+    return largeur * hauteur
+
+# Exemple d'utilisation
+print(calculer_aire_rectangle(5, 3))  # Devrait afficher 15
+print(calculer_aire_rectangle(4, 6))  # Devrait afficher 24
+```
+
+### Explication
+
+La fonction `calculer_aire_rectangle` prend en entrée deux paramètres : `largeur` et `hauteur`. Elle calcule l'aire du rectangle en multipliant ces deux valeurs. 
+
+- **Structure de la fonction** : 
+  - La fonction est définie avec `def calculer_aire_rectangle(largeur, hauteur):`.
+  - Le corps de la fonction contient une vérification pour s'assurer que `largeur` et `hauteur` sont des nombres (int ou float).
+  - Le calcul de l'aire est effectué avec `return largeur * hauteur`.
+  
+- **Retour de la fonction** : 
+  - La fonction retourne la valeur de l'aire calculée. 
+  
+- **Utilité des fonctions** :
+  - Les fonctions permettent de regrouper du code qui effectue une tâche spécifique.
+  - Elles facilitent la modularité et la réutilisation du code.
+  - En utilisant une fonction pour calculer l'aire, on évite de répéter le même calcul à plusieurs endroits dans le programme.
+
+- **Gestion des erreurs** :
+  - Un exemple d'appel avec une chaîne de caractères est fourni pour illustrer une erreur potentielle. 
+  - La fonction lève une `ValueError` si `largeur` ou `hauteur` ne sont pas des nombres valides.
+
+Ce type de fonction est utile en géométrie pour calculer rapidement l'aire de rectangles, par exemple dans des problèmes de surface de pièces, de terrains, etc. 
+
+---
+
+### Exemple 2
+
+Objectifs :
+- consolider la notion de fonction,
+- introduire des paramètres avec des valeurs par défaut.
+
+Paramètres :
+- type d’exercice : exercice unitaire,
+- étayage : étayage fort,
+- contexte : contexte informatique (par exemple, calcul de la vitesse d'un véhicule).
+
+### Consignes
+
+1. Écrivez une fonction en Python nommée `calculer_vitesse` qui prend en entrée 2 arguments :
+   - `distance` (float) : la distance parcourue par le véhicule.
+   - `temps` (float) : le temps de parcours en secondes.
+   
+2. La fonction doit retourner la vitesse moyenne du véhicule, calculée en divisant la distance par le temps.
+   - Vitesse = Distance / Temps
+
+3. Utilisez le scaffold ci-dessous pour vous aider à structurer votre code. Il vous guide pour écrire la fonction et l'appeler avec des exemples.
+
+### Scaffold (étayage fort)
+
+```python
+def calculer_vitesse(distance, temps=1.0):
+    """
+    Calcule la vitesse moyenne d'un véhicule à partir de la distance parcourue et du temps de parcours.
+    
+    Args:
+    - distance (float): la distance parcourue.
+    - temps (float, optional): le temps de parcours en secondes. Par défaut 1.0 si non fourni.
+    
+    Returns:
+    - float: la vitesse moyenne en km/h.
+    """
+    # Votre code ici pour calculer la vitesse
+    # Exemple d'utilisation de la fonction avec et sans argument optionnel
+    # print(calculer_vitesse(100.0))  # Utilise le temps par défaut (1.0)
+    # print(calculer_vitesse(100.0, 5.0))  # Avec temps spécifique
+    
+    # Remplissez cette fonction avec le calcul de la vitesse
+    return distance / temps  # Retourne la vitesse moyenne
+
+# Exemple d'appel de la fonction
+# print(calculer_vitesse(100.0))  # Devrait afficher environ 27.78 (si 100 km en 3.6 minutes)
+# print(calculer_vitesse(100.0, 5.0))  # Devrait afficher 20.0
+
+# Exemple d'erreur
+# print(calculer_vitesse("cent mètres", 5.0))  # Cela devrait lever une exception
+```
+
+### Solution
+
+```python
+def calculer_vitesse(distance, temps=1.0):
+    """
+    Calcule la vitesse moyenne d'un véhicule à partir de la distance parcourue et du temps de parcours.
+    
+    Args:
+    - distance (float): la distance parcourue.
+    - temps (float, optional): le temps de parcours en secondes. Par défaut 1.0 si non fourni.
+    
+    Returns:
+    - float: la vitesse moyenne en km/h.
+    """
+    if not isinstance(distance, (int, float)) or not isinstance(temps, (int, float)):
+        raise ValueError("Distance et temps doivent être des nombres (int ou float).")
+    if temps < 0:
+        raise ValueError("Le temps ne peut pas être négatif.")
+    
+    # Conversion de la distance en km (par défaut 1.0 km)
+    vitesse = distance / temps  # En km/h
+    return vitesse
+
+# Exemple d'utilisation
+print(calculer_vitesse(100.0))  # Utilise le temps par défaut (1.0 s, donc 1.0 km)
+print(calculer_vitesse(100.0, 5.0))  # Avec temps spécifique (5.0 s, donc 20.0 km/h)
+```
+
+### Explication
+
+La fonction `calculer_vitesse` prend en entrée deux paramètres : `distance` et `temps`. Elle retourne la vitesse moyenne en km/h, calculée en divisant la distance par le temps.
+
+- **Structure de la fonction** :
+  - La fonction est définie avec `def calculer_vitesse(distance, temps=1.0):`. 
+    - `temps` a une valeur par défaut de 1.0, ce qui permet d'appeler la fonction sans fournir ce paramètre (utile pour des calculs de base).
+  - Le corps de la fonction vérifie que `distance` et `temps` sont des nombres valides (int ou float).
+  - La vitesse est calculée avec `vitesse = distance / temps` et convertie en km/h.
+  - La fonction lève des exceptions si `distance` ou `temps` ne sont pas des nombres valides, ou si `temps` est négatif.
+
+- **Utilisation de paramètres avec valeur par défaut** :
+  - Le paramètre `temps` a une valeur par défaut de 1.0. Cela permet de calculer la vitesse si seul `distance` est fourni.
+  - C'est un exemple de modularité : la fonction peut être utilisée de manière flexible selon les besoins.
+
+- **Gestion des erreurs** :
+  - La fonction vérifie que `distance` et `temps` sont des nombres valides.
+  - Elle lève une `ValueError` si `distance` ou `temps` ne sont pas des nombres ou si `temps` est négatif.
+  - Cela garantit que la fonction est utilisée correctement et évite des erreurs de calcul.
+
+- **Exemple d'utilisation** :
+  - Appel sans le deuxième argument : `calculer_vitesse(100.0)` utilise le temps par défaut (1.0 s), donc 1.0 km.
+  - Appel avec les deux arguments : `calculer_vitesse(100.0, 5.0)` calcule la vitesse pour 100.0 km en 5.0 s, soit 20.0 km/h.
+
+- **Conversion en km/h** :
+  - La distance est supposée en km, donc la vitesse est directement calculée en km/h sans conversion supplémentaire.
+
+Ce type de fonction est utile en informatique et en physique pour des calculs de vitesse, par exemple dans des simulateurs de véhicules, des jeux, ou des problèmes de physique.
+
+---
+
+### Exemple 3
+
+Objectifs :
+- renforcer la pratique de la création de fonctions,
+- introduire le concept de modularité (utiliser une fonction pour une tâche spécifique).
+
+Paramètres :
+- type d’exercice : exercice unitaire,
+- étayage : étayage fort,
+- contexte : contexte de la vie courante (par exemple, calcul du prix total d’un achat).
+
+### Consignes
+
+1. Écrivez une fonction en Python nommée `calculer_prix_total` qui prend en entrée 2 arguments :
+   - `prix_unitaire` (float) : le prix unitaire d’un article.
+   - `quantite` (int) : la quantité d’articles achetés.
+   
+2. La fonction doit retourner le prix total de l’achat, calculé en multipliant le prix unitaire par la quantité.
+   - Prix Total = Prix Unitaire × Quantité
+
+3. Utilisez le scaffold ci-dessous pour vous aider à structurer votre code. Il vous guide pour écrire la fonction et l'appeler avec des exemples.
+
+### Scaffold (étayage fort)
+
+```python
+def calculer_prix_total(prix_unitaire, quantite=1):
+    """
+    Calcule le prix total d'un achat à partir du prix unitaire et de la quantité.
+    
+    Args:
+    - prix_unitaire (float): le prix unitaire d'un article.
+    - quantite (int, optional): la quantité d'articles achetés. Par défaut 1 si non fourni.
+    
+    Returns:
+    - float: le prix total de l'achat.
+    """
+    # Votre code ici pour calculer le prix total
+    # Exemple d'utilisation de la fonction avec et sans argument optionnel
+    # print(calculer_prix_total(10.0))  # Utilise la quantité par défaut (1)
+    # print(calculer_prix_total(10.0, 3))  # Avec quantité spécifique
+    
+    # Remplissez cette fonction avec le calcul du prix total
+    return prix_unitaire * quantite  # Retourne le prix total
+
+# Exemple d'appel de la fonction
+# print(calculer_prix_total(10.0))  # Devrait afficher 10.0 (1 article à 10.00)
+# print(calculer_prix_total(10.0, 3))  # Devrait afficher 30.0 (3 articles à 10.00)
+```
+
+### Solution
+
+```python
+def calculer_prix_total(prix_unitaire, quantite=1):
+    """
+    Calcule le prix total d'un achat à partir du prix unitaire et de la quantité.
+    
+    Args:
+    - prix_unitaire (float): le prix unitaire d'un article.
+    - quantite (int, optional): la quantité d'articles achetés. Par défaut 1 si non fourni.
+    
+    Returns:
+    - float: le prix total de l'achat.
+    """
+    if not isinstance(prix_unitaire, (int, float)) or not isinstance(quantite, int):
+        raise ValueError("Prix unitaire et quantité doivent être des nombres (int ou float).")
+    if quantite < 0:
+        raise ValueError("La quantité ne peut pas être négative.")
+    
+    # Calcul du prix total
+    prix_total = prix_unitaire * quantite
+    return prix_total
+
+# Exemple d'utilisation
+print(calculer_prix_total(10.0))  # Utilise la quantité par défaut (1)
+print(calculer_prix_total(10.0, 3))  # Avec quantité spécifique (3 articles)
+```
+
+### Explication
+
+La fonction `calculer_prix_total` prend en entrée deux paramètres : `prix_unitaire` (le prix d’un article) et `quantite` (le nombre d’articles). Elle retourne le prix total de l’achat, calculé en multipliant le prix unitaire par la quantité.
+
+- **Structure de la fonction** :
+  - La fonction est définie avec `def calculer_prix_total(prix_unitaire, quantite=1):`.
+    - `quantite` a une valeur par défaut de 1, ce qui permet d’appeler la fonction avec un seul argument si nécessaire.
+  - Le corps de la fonction vérifie que `prix_unitaire` et `quantite` sont des nombres valides (int ou float).
+  - Le prix total est calculé avec `prix_total = prix_unitaire * quantite`.
+  - La fonction lève des exceptions si `prix_unitaire` ou `quantite` ne sont pas des nombres valides, ou si `quantite` est négatif.
+
+- **Utilisation de paramètres avec valeur par défaut** :
+  - Le paramètre `quantite` a une valeur par défaut de 1. Cela rend la fonction plus flexible : on peut calculer le prix total pour 1 article simplement en appelant `calculer_prix_total(10.0)`.
+  - C’est un exemple de modularité : la fonction peut être utilisée de manière simple ou avancée selon les besoins.
+
+- **Gestion des erreurs** :
+  - La fonction vérifie que `prix_unitaire` et `quantite` sont des nombres valides.
+  - Elle lève une `ValueError` si `prix_unitaire` ou `quantite` ne sont pas des nombres, ou si `quantite` est négatif.
+  - Cela garantit que la fonction est utilisée correctement et évite des erreurs de calcul.
+
+- **Exemple d’utilisation** :
+  - Appel sans le deuxième argument : `calculer_prix_total(10.0)` utilise la quantité par défaut (1), donc 10.00.
+  - Appel avec les deux arguments : `calculer_prix_total(10.0, 3)` calcule le prix total pour 3 articles à 10.00 chacun.
+
+- **Conversion en euros (par exemple)** :
+  - La fonction retourne un prix total en euros (ou toute autre unité monétaire), mais elle ne fait pas de conversion. C’est au programmeur de s’assurer que les unités sont cohérentes.
+
+Ce type de fonction est utile dans des applications de gestion de caisse, de facturation, ou de gestion de stock, où il faut souvent calculer des prix totaux à partir de prix unitaires et de quantités.
+
+---
+
+Ces exemples couvrent différents aspects de la notion de fonction en programmation, en incluant des consignes, des scaffolds, des solutions, et des explications pour faciliter la compréhension et l’apprentissage. Ils visent à renforcer la compréhension des élèves sur la définition, l’utilisation, et la modularité des fonctions en Python.

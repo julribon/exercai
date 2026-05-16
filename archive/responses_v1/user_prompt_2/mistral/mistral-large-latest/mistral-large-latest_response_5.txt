@@ -1,0 +1,87 @@
+Voici un exercice d'approfondissement sur les fonctions en Python, avec un étayage moyen et un contexte scientifique, conforme à vos demandes :
+
+---
+
+## Consignes
+### **Calcul de l'énergie cinétique**
+
+En physique, l'énergie cinétique d'un objet en mouvement est donnée par la formule :
+**E = 0.5 × m × v²**
+où :
+- **E** est l'énergie cinétique (en Joules),
+- **m** est la masse de l'objet (en kilogrammes),
+- **v** est la vitesse de l'objet (en mètres par seconde).
+
+**Consigne :**
+Crée une fonction nommée `calculer_energie_cinetique` qui calcule l'énergie cinétique d'un objet à partir de sa masse et de sa vitesse.
+
+**Étapes :**
+1. Définis une fonction `calculer_energie_cinetique` prenant deux paramètres : `masse` et `vitesse`.
+2. Calcule l'énergie cinétique en utilisant la formule donnée.
+3. Retourne le résultat du calcul.
+
+**Exemples d'appels :**
+```python
+# Un vélo de 10 kg roulant à 5 m/s
+print(calculer_energie_cinetique(10, 5))  # Affiche 125.0
+
+# Une voiture de 1000 kg roulant à 20 m/s
+print(calculer_energie_cinetique(1000, 20))  # Affiche 200000.0
+```
+
+**Remarque :**
+- La fonction doit retourner un nombre flottant (float).
+- Pense à utiliser l'opérateur `**` pour élever la vitesse au carré.
+
+---
+
+## Code de base
+```python
+# Complète la fonction ci-dessous
+def calculer_energie_cinetique(masse, vitesse):
+    # À toi de coder ici !
+
+# Tests (ne pas modifier)
+print(calculer_energie_cinetique(10, 5))      # Doit afficher 125.0
+print(calculer_energie_cinetique(1000, 20))   # Doit afficher 200000.0
+print(calculer_energie_cinetique(2, 3.5))     # Doit afficher 12.25
+```
+
+---
+
+## Solution
+```python
+def calculer_energie_cinetique(masse, vitesse):
+    energie = 0.5 * masse * (vitesse ** 2)
+    return energie
+
+# Tests
+print(calculer_energie_cinetique(10, 5))      # Affiche 125.0
+print(calculer_energie_cinetique(1000, 20))   # Affiche 200000.0
+print(calculer_energie_cinetique(2, 3.5))     # Affiche 12.25
+```
+
+---
+
+## Explication
+### **Rôle de la fonction**
+La fonction `calculer_energie_cinetique` permet de calculer l'énergie cinétique d'un objet en mouvement, une grandeur fondamentale en physique. Elle prend en entrée deux paramètres (`masse` et `vitesse`) et retourne l'énergie cinétique correspondante.
+
+### **Paramètres et valeur retournée**
+- **Paramètres :**
+  - `masse` (float ou int) : masse de l'objet en kilogrammes.
+  - `vitesse` (float ou int) : vitesse de l'objet en mètres par seconde.
+- **Valeur retournée :**
+  - Un nombre flottant (`float`) représentant l'énergie cinétique en Joules.
+
+### **Intérêt de la fonction**
+- **Modularité :** La fonction encapsule le calcul de l'énergie cinétique, ce qui permet de réutiliser ce code facilement dans un programme plus large (par exemple, pour comparer l'énergie de plusieurs objets).
+- **Réutilisation :** Une fois définie, la fonction peut être appelée autant de fois que nécessaire avec différents jeux de paramètres, sans avoir à réécrire la formule.
+- **Clarté :** Le nom de la fonction et des paramètres rend le code plus lisible et compréhensible, même pour quelqu'un qui ne connaît pas la formule physique.
+
+---
+
+**Adaptations pédagogiques :**
+- **Étayage moyen :** Le code de base est minimal (seulement la structure de la fonction et les tests), mais les exemples d'appels et la formule sont fournis pour guider l'élève.
+- **Approche scientifique :** Le contexte physique donne du sens à l'exercice et montre une application concrète des fonctions en programmation.
+- **Autonomie :** L'élève doit mobiliser ses connaissances sur les fonctions (définition, paramètres, retour) et les opérations mathématiques de base.

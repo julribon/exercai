@@ -1,0 +1,97 @@
+## Consignes
+
+### Calcul de l'indice de masse corporelle (IMC)
+
+**Contexte**
+
+En sciences de la santé, l'indice de masse corporelle (IMC) est un indicateur utilisé pour estimer la corpulence d'une personne à partir de sa taille et de sa masse. Il est calculé selon la formule :
+
+$$IMC = \frac{masse}{taille^2}$$
+
+où la masse est exprimée en kilogrammes (kg) et la taille en mètres (m).
+
+Un laboratoire souhaite analyser les données de plusieurs patients. Pour éviter de répéter le calcul à chaque fois, on va construire une fonction réutilisable.
+
+**Consigne générale**
+
+Écris une fonction qui calcule l'IMC d'une personne, puis utilise-la pour analyser les données de trois patients.
+
+**À réaliser**
+
+1. Crée une fonction nommée `calculer_imc` qui prend en entrée la masse (en kg) et la taille (en m), et qui retourne la valeur de l'IMC arrondie à 2 décimales (tu peux utiliser la fonction built-in `round`).
+2. Utilise cette fonction pour calculer et afficher l'IMC de trois patients avec des valeurs différentes.
+
+**Résultat attendu (exemple)**
+
+```
+IMC du patient 1 : 22.86
+IMC du patient 2 : 27.76
+IMC du patient 3 : 19.49
+```
+
+**Exemples d'appels**
+
+- `calculer_imc(70, 1.75)` retourne `22.86`
+- `calculer_imc(85, 1.75)` retourne `27.76`
+- `calculer_imc(55, 1.68)` retourne `19.49`
+
+--------------------------------------------------------------------------------
+
+## Code de base
+
+```python
+# Définis ici ta fonction calculer_imc
+
+# Utilise la fonction pour les trois patients
+# Patient 1 : 70 kg, 1.75 m
+# Patient 2 : 85 kg, 1.75 m
+# Patient 3 : 55 kg, 1.68 m
+```
+
+--------------------------------------------------------------------------------
+
+## Solution
+
+```python
+def calculer_imc(masse, taille):
+    imc = masse / (taille ** 2)
+    return round(imc, 2)
+
+# Utilisation de la fonction pour trois patients
+imc1 = calculer_imc(70, 1.75)
+imc2 = calculer_imc(85, 1.75)
+imc3 = calculer_imc(55, 1.68)
+
+print("IMC du patient 1 :", imc1)
+print("IMC du patient 2 :", imc2)
+print("IMC du patient 3 :", imc3)
+```
+
+--------------------------------------------------------------------------------
+
+## Explication
+
+**Rôle de la fonction**
+
+La fonction `calculer_imc` encapsule la formule scientifique de l'IMC. Elle permet d'effectuer ce calcul à partir de deux données numériques sans avoir à réécrire la formule à chaque utilisation.
+
+**Rôle des paramètres**
+
+- `masse` : représente la masse du patient en kilogrammes (nombre réel).
+- `taille` : représente la taille du patient en mètres (nombre réel).
+
+Ces deux paramètres permettent de rendre la fonction **générique** : elle fonctionne pour n'importe quel patient, quelles que soient ses mesures.
+
+**Valeur retournée**
+
+La fonction retourne un seul nombre réel : la valeur de l'IMC arrondie à 2 décimales. Le fait de **retourner** la valeur (plutôt que de l'afficher directement dans la fonction) permet de la réutiliser ailleurs dans le programme, par exemple pour la stocker dans une variable ou la comparer.
+
+**Intérêt de la fonction : modularité et réutilisation**
+
+Dans cet exercice, la fonction est appelée **trois fois** avec des valeurs différentes. Sans la fonction, il aurait fallu recopier la formule `masse / (taille ** 2)` et l'arrondi à trois endroits du programme. La fonction :
+
+- évite la duplication de code,
+- centralise la formule : si elle doit être corrigée un jour, un seul endroit est à modifier,
+- rend le programme plus lisible : `calculer_imc(70, 1.75)` exprime clairement l'intention, contrairement à une formule brute.
+
+C'est exactement le rôle d'une fonction : transformer une opération répétitive en un **outil réutilisable**.

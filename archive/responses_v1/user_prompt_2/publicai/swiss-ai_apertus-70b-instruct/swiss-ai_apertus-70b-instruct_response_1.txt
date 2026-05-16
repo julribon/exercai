@@ -1,0 +1,78 @@
+L'objectif pédagogique de cet exercice est de permettre à l'élève de mettre en pratique ses connaissances sur les fonctions en Python tout en mobilisant ses compétences de manière autonome, dans un contexte scientifique.
+
+## 1. Consignes
+
+### Problématique
+
+Un laboratoire scientifique souhaite mesurer la masse d’un échantillon de matière en fonction de son volume. Pour cela, il faut connaître la densité de la matière. La densité est calculée en divisant la masse par le volume. Cependant, pour simplifier, on considérera que la densité de l’échantillon est connue (par exemple, 1000 kg/m³ pour l’eau) et on souhaite calculer la masse à partir du volume donné.
+
+### Tâche
+
+Écrire une fonction en Python nommée `calcul_masse` qui prend en paramètre le volume de l’échantillon (en m³) et retourne la masse correspondante (en kg). La densité de l’échantillon est supposée être constante et égale à 1000 kg/m³.
+
+### Étapes
+
+1. **Définir la fonction** `calcul_masse` avec un paramètre `volume` et une valeur de retour (retourne la masse calculée).
+2. **Implémenter l’algorithme** à l’intérieur de la fonction pour calculer la masse à partir du volume et de la densité.
+3. **Utiliser la fonction** dans un programme simple qui demande à l’utilisateur d’entrer le volume de l’échantillon et affiche la masse calculée.
+
+### Exemples d’appels
+
+- Si le volume est 0.05 m³, la masse est 50 kg.
+- Si le volume est 0.025 m³, la masse est 25 kg.
+
+### Solution attendue
+
+```python
+def calcul_masse(volume):
+    # Ici, le code pour calculer la masse à partir du volume et de la densité
+    # La densité est supposée être 1000 kg/m³
+    densité = 1000  # kg/m³
+    return volume * densité  # Calcul de la masse
+```
+
+### Explication attendue
+
+- **Rôle de la fonction** : La fonction `calcul_masse` permet de calculer la masse d’un échantillon de matière en fonction de son volume, en utilisant une densité constante.
+- **Modularité** : La fonction encapsule le calcul, ce qui permet de réutiliser le code pour différents volumes sans réécrire l’algorithme.
+- **Intérêt de la fonction** : Elle permet de séparer la logique de calcul de la masse de la logique du programme principal, facilitant ainsi la maintenance et la compréhension du code.
+
+## 2. Code de base
+
+```python
+# Code de base pour le programme principal
+density = 1000  # kg/m³, densité de l'eau (exemple)
+
+# Appel de la fonction pour calculer la masse
+def calcul_masse(volume):
+    return volume * density  # Simple implémentation
+
+# Demande à l'utilisateur d'entrer le volume
+volume = float(input("Entrez le volume en m³: "))
+
+# Appel de la fonction et affichage du résultat
+print(f"La masse calculée est : {calcul_masse(volume)} kg")
+```
+
+## 3. Solution
+
+```python
+def calcul_masse(volume):
+    return volume * 1000  # Densité de l'eau (1000 kg/m³)
+```
+
+### Explication de la solution
+
+- La fonction `calcul_masse` prend un paramètre `volume` (le volume de l’échantillon en m³).
+- Elle utilise la densité constante de l’eau (1000 kg/m³) pour calculer la masse.
+- La masse est calculée en multipliant le volume par la densité.
+
+## 4. Explication
+
+- **Rôle de la fonction** : La fonction `calcul_masse` permet de calculer la masse d’un échantillon en fonction de son volume, en utilisant une densité constante. Cela facilite la réutilisation du code pour différents volumes sans avoir à recalculer la densité à chaque fois.
+- **Modularité** : La fonction encapsule le calcul de la masse, ce qui sépare la logique de calcul de la logique du programme principal. Cela rend le code plus clair, plus facile à maintenir et à tester.
+- **Réutilisation** : La fonction peut être utilisée dans différents contextes où il est nécessaire de calculer la masse à partir du volume, en modifiant simplement la valeur de la densité si nécessaire.
+
+---
+
+Ce modèle respecte les consignes fournies. Il propose un exercice d’approfondissement avec un étayage moyen, un contexte scientifique, et met l’accent sur la modularité et la réutilisation de la fonction. La solution attendue est simple et directement applicable par l’élève, tout en nécessitant une réflexion sur l’intérêt d’utiliser une fonction pour encapsuler un calcul.

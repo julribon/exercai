@@ -1,0 +1,114 @@
+Voici une série de trois exercices sur les fonctions en Python, avec un étayage fort et un contexte de la vie courante. La progression est croissante en termes de complexité et de diminution de l'étayage.
+
+---
+
+```python
+title: "Exercice 1 : Calcul du prix total avec remise"
+format: html
+---
+
+## Consignes
+Vous êtes dans un magasin et vous souhaitez calculer le prix total d'un achat après avoir appliqué une remise.
+
+1. Créez une fonction nommée `calcul_prix_total` qui prend deux arguments : `prix_original` et `remise`.
+2. La fonction doit calculer le prix total après avoir appliqué la remise et retourner ce prix.
+3. Utilisez la fonction pour calculer le prix total pour un prix original de 100 euros avec une remise de 10%, puis pour un prix original de 200 euros avec une remise de 20%.
+
+## Scaffold
+```python
+# Créez la fonction calcul_prix_total ici
+# Appelez la fonction avec les arguments appropriés
+```
+
+## Solution
+```python
+def calcul_prix_total(prix_original, remise):
+    prix_total = prix_original * (1 - remise / 100)
+    return prix_total
+
+# Appels de la fonction
+prix_total1 = calcul_prix_total(100, 10)
+prix_total2 = calcul_prix_total(200, 20)
+print("Prix total avec 10% de remise:", prix_total1)
+print("Prix total avec 20% de remise:", prix_total2)
+```
+
+## Explication
+La fonction `calcul_prix_total` prend deux arguments : `prix_original` et `remise`. Elle calcule le prix total après avoir appliqué la remise en multipliant le prix original par (1 - remise / 100). La valeur retournée est le prix total après remise. Les appels de la fonction montrent comment utiliser cette fonction pour calculer le prix total pour différents prix originaux et remises.
+
+---
+
+```python
+title: "Exercice 2 : Conversion de température"
+format: html
+---
+
+## Consignes
+Vous souhaitez convertir des températures de Celsius en Fahrenheit.
+
+1. Créez une fonction nommée `convertir_celsius_en_fahrenheit` qui prend un argument : `temperature_celsius`.
+2. La fonction doit convertir la température en Fahrenheit en utilisant la formule : Fahrenheit = (Celsius * 9/5) + 32.
+3. Utilisez la fonction pour convertir 0°C, 100°C et -40°C en Fahrenheit.
+
+## Scaffold
+```python
+# Créez la fonction convertir_celsius_en_fahrenheit ici
+# Appelez la fonction avec les arguments appropriés
+```
+
+## Solution
+```python
+def convertir_celsius_en_fahrenheit(temperature_celsius):
+    temperature_fahrenheit = (temperature_celsius * 9/5) + 32
+    return temperature_fahrenheit
+
+# Appels de la fonction
+fahrenheit1 = convertir_celsius_en_fahrenheit(0)
+fahrenheit2 = convertir_celsius_en_fahrenheit(100)
+fahrenheit3 = convertir_celsius_en_fahrenheit(-40)
+print("0°C en Fahrenheit:", fahrenheit1)
+print("100°C en Fahrenheit:", fahrenheit2)
+print("-40°C en Fahrenheit:", fahrenheit3)
+```
+
+## Explication
+La fonction `convertir_celsius_en_fahrenheit` prend un argument : `temperature_celsius`. Elle convertit la température en Fahrenheit en utilisant la formule (Celsius * 9/5) + 32. La valeur retournée est la température en Fahrenheit. Les appels de la fonction montrent comment utiliser cette fonction pour convertir différentes températures de Celsius en Fahrenheit.
+
+---
+
+```python
+title: "Exercice 3 : Calcul de la surface d'un rectangle"
+format: html
+---
+
+## Consignes
+Vous souhaitez calculer la surface d'un rectangle.
+
+1. Créez une fonction nommée `calculer_surface_rectangle` qui prend deux arguments : `longueur` et `largeur`.
+2. La fonction doit calculer la surface du rectangle et retourner cette surface.
+3. Utilisez la fonction pour calculer la surface de rectangles de dimensions 5x10, 3x7 et 8x4.
+
+## Scaffold
+```python
+# Créez la fonction calculer_surface_rectangle ici
+# Appelez la fonction avec les arguments appropriés
+```
+
+## Solution
+```python
+def calculer_surface_rectangle(longueur, largeur):
+    surface = longueur * largeur
+    return surface
+
+# Appels de la fonction
+surface1 = calculer_surface_rectangle(5, 10)
+surface2 = calculer_surface_rectangle(3, 7)
+surface3 = calculer_surface_rectangle(8, 4)
+print("Surface du rectangle 5x10:", surface1)
+print("Surface du rectangle 3x7:", surface2)
+print("Surface du rectangle 8x4:", surface3)
+```
+
+## Explication
+La fonction `calculer_surface_rectangle` prend deux arguments : `longueur` et `largeur`. Elle calcule la surface du rectangle en multipliant la longueur par la largeur. La valeur retournée est la surface du rectangle. Les appels de la fonction montrent comment utiliser cette fonction pour calculer la surface de rectangles de différentes dimensions.
+```
